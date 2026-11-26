@@ -41,163 +41,163 @@ INSERT INTO products (id, category_id, brand_id, name, slug, sku, short_descript
 (1, 1, 3, 'Recycled Cotton Tote', 'recycled-cotton-tote', 'ALG-001', 'A roomy everyday tote in recycled cotton for events and retail handouts.', 'The Recycled Cotton Tote is built for Alqoud Gifts welcome kits and exhibition bags. It has long handles, a flat base and a large front panel for a one-colour or full-colour logo.', 'Material: Recycled cotton canvas
 Capacity: 18 litres
 Handle drop: 28 cm
-Print area: 25 x 25 cm', 35.00, 1, 1, '2026-10-17 09:00:00'),
+Print area: 25 x 25 cm', 3.000, 1, 1, '2026-10-17 09:00:00'),
 (2, 1, 3, 'Bamboo Desk Organiser', 'bamboo-desk-organiser', 'ALG-002', 'A compact bamboo caddy that keeps pens, cards and clips in one place.', 'The Bamboo Desk Organiser suits new-joiner desks and client gifts. The grain is left visible so a small engraved mark sits cleanly on the front rail.', 'Material: Bamboo
 Compartments: 3
 Footprint: 20 x 10 cm
-Finish: Natural oil', 48.00, 0, 1, '2026-10-18 09:00:00'),
+Finish: Natural oil', 5.000, 0, 1, '2026-10-18 09:00:00'),
 (3, 1, 3, 'Cork Notebook Set', 'cork-notebook-set', 'ALG-003', 'A cork-cover notebook paired with a matching recycled-paper insert.', 'The Cork Notebook Set is a simple writing gift with a soft cover that debosses well. The insert is refillable, so the cover stays in use after the first meeting.', 'Cover: Cork
 Size: A5
 Pages: 96 lined
-Closure: Elastic band', 42.00, 0, 1, '2026-10-19 09:00:00'),
+Closure: Elastic band', 4.500, 0, 1, '2026-10-19 09:00:00'),
 (4, 2, 2, 'Wireless Charging Pad', 'wireless-charging-pad', 'ALG-004', 'A slim pad for phones that charge without a cable on the desk.', 'The Wireless Charging Pad is a practical technology gift for client meetings and staff kits. A logo can sit in the centre ring without covering the coil.', 'Input: USB-C
 Output: 10 W
 Indicator: Soft LED
-Cable: 1 m included', 89.00, 1, 1, '2026-10-20 09:00:00'),
+Cable: 1 m included', 9.000, 1, 1, '2026-10-20 09:00:00'),
 (5, 2, 2, 'Metal USB Flash Drive', 'metal-usb-flash-drive', 'ALG-005', 'A metal flash drive for press kits, proposals and event files.', 'The Metal USB Flash Drive is small enough for a lanyard and solid enough to engrave. It is sold in three capacities so a campaign can match the file size.', 'Interface: USB-A
 Body: Aluminium
 Cap: Swivel
-Engraving: One side', 29.00, 0, 1, '2026-10-21 09:00:00'),
+Engraving: One side', 3.000, 0, 1, '2026-10-21 09:00:00'),
 (6, 2, 2, 'Mini Bluetooth Speaker', 'mini-bluetooth-speaker', 'ALG-006', 'A pocket speaker for offsites, showrooms and outdoor team days.', 'The Mini Bluetooth Speaker pairs quickly and has a fabric grille that takes a small woven label or print. It is intended as a higher-value technology gift.', 'Playback: Up to 8 hours
 Range: 10 metres
 Water resistance: Light splash
-Charging: USB-C', 120.00, 0, 1, '2026-10-22 09:00:00'),
+Charging: USB-C', 12.500, 0, 1, '2026-10-22 09:00:00'),
 (7, 2, 2, '14 Inch Laptop Sleeve', '14-inch-laptop-sleeve', 'ALG-007', 'A padded sleeve that protects a 14 inch laptop in a commuter bag.', 'The 14 Inch Laptop Sleeve uses a felt lining and a zip closure. The front panel is kept plain so a centred logo stays readable.', 'Fits: 14 inch laptops
 Padding: 8 mm
 Closure: Zip
-Lining: Felt', 75.00, 0, 1, '2026-10-23 09:00:00'),
+Lining: Felt', 7.500, 0, 1, '2026-10-23 09:00:00'),
 (8, 3, 1, 'Matte Steel Bottle', 'matte-steel-bottle', 'ALG-008', 'A double-wall steel bottle for daily use in the office or on the move.', 'The Matte Steel Bottle is the core drinkware piece in the sample shop. The powder coat hides fingerprints and gives print and laser marks a clean edge.', 'Material: Stainless steel
 Wall: Double wall
 Lid: Screw cap with carry loop
-Care: Hand wash', 55.00, 1, 1, '2026-10-24 09:00:00'),
+Care: Hand wash', 5.500, 1, 1, '2026-10-24 09:00:00'),
 (9, 3, 1, 'Ceramic Mug', 'ceramic-mug', 'ALG-009', 'A 350 ml ceramic mug for meeting rooms and staff kitchens.', 'The Ceramic Mug has a glossy glaze and a C-handle. It is planned for a wrap print or a single logo opposite the handle.', 'Material: Stoneware
 Capacity: 350 ml
 Care: Dishwasher safe
-Print: Front or wrap', 28.00, 0, 1, '2026-10-25 09:00:00'),
+Print: Front or wrap', 3.000, 0, 1, '2026-10-25 09:00:00'),
 (10, 3, 1, 'Double Wall Tumbler', 'double-wall-tumbler', 'ALG-010', 'A tumbler with a sip lid for desks, site visits and car cup holders.', 'The Double Wall Tumbler keeps a hot or cold drink separated from the outer wall. The sleeve area is left clear for a name or logo.', 'Capacity: 400 ml
 Lid: Slide sip lid
 Wall: Double wall
-Base: Non-slip ring', 42.00, 0, 1, '2026-10-26 09:00:00'),
+Base: Non-slip ring', 4.500, 0, 1, '2026-10-26 09:00:00'),
 (11, 3, 1, 'Glass Carafe Set', 'glass-carafe-set', 'ALG-011', 'A one litre carafe with two tasting glasses for hospitality suites.', 'The Glass Carafe Set is a tabletop gift for boardrooms and partner visits. A small etched mark on the carafe replaces a large printed logo.', 'Carafe: 1 litre glass
 Glasses: 2 x 250 ml
 Stopper: Solid wood
-Marking: Etch on carafe', 95.00, 0, 1, '2026-10-27 09:00:00'),
+Marking: Etch on carafe', 10.000, 0, 1, '2026-10-27 09:00:00'),
 (12, 4, 1, 'Brass Ballpoint Pen', 'brass-ballpoint-pen', 'ALG-012', 'A weighted brass pen for signing folders and executive kits.', 'The Brass Ballpoint Pen writes with a smooth click action and can be laser-marked on the clip or barrel. It is refillable after the first insert runs out.', 'Material: Brass
 Action: Click
 Refill: Standard ballpoint
-Marking: Barrel or clip', 36.00, 0, 1, '2026-10-28 09:00:00'),
+Marking: Barrel or clip', 3.500, 0, 1, '2026-10-28 09:00:00'),
 (13, 4, 1, 'Hardcover Journal', 'hardcover-journal', 'ALG-013', 'An A5 hardcover journal with a ribbon and an elastic closure.', 'The Hardcover Journal is a quiet gift for workshops and planning days. The cover cloth takes foil stamping, and the first page can carry a short welcome line.', 'Size: A5
 Pages: 192 lined
 Paper: 100 gsm
-Extras: Ribbon and elastic', 32.00, 1, 1, '2026-10-29 09:00:00'),
+Extras: Ribbon and elastic', 3.500, 1, 1, '2026-10-29 09:00:00'),
 (14, 5, 1, 'Classic Polo Shirt', 'classic-polo-shirt', 'ALG-014', 'A cotton pique polo for staff uniforms, volunteers and client events.', 'The Classic Polo Shirt uses a rib collar and a three-button placket. Embroidery sits on the left chest, with an optional mark on the sleeve.', 'Fabric: Cotton pique
 Fit: Regular
 Placket: 3 button
-Decoration: Embroidery', 79.00, 0, 1, '2026-10-30 09:00:00'),
+Decoration: Embroidery', 8.000, 0, 1, '2026-10-30 09:00:00'),
 (15, 5, 1, 'Cotton Cap', 'cotton-cap', 'ALG-015', 'A six-panel cotton cap with a pre-curved brim.', 'The Cotton Cap is an easy headwear add-on for outdoor events. The front panel is structured so embroidery stays flat.', 'Panels: 6
 Closure: Fabric strap
 Brim: Pre-curved
-Decoration: Front embroidery', 29.00, 0, 1, '2026-10-31 09:00:00'),
+Decoration: Front embroidery', 3.000, 0, 1, '2026-10-31 09:00:00'),
 (16, 5, 1, 'Fleece Zip Jacket', 'fleece-zip-jacket', 'ALG-016', 'A mid-layer fleece for cooler event days and site walkthroughs.', 'The Fleece Zip Jacket has a full zip, two zip pockets and a stand collar. A small chest mark is enough; large prints are better on the back.', 'Fabric: Polyester fleece
 Pockets: 2 zip pockets
 Cuffs: Elastic
-Decoration: Chest or back', 145.00, 0, 1, '2026-11-01 09:00:00'),
+Decoration: Chest or back', 15.000, 0, 1, '2026-11-01 09:00:00'),
 (17, 6, 2, 'Retractable Banner Stand', 'retractable-banner-stand', 'ALG-017', 'A single-sided banner stand for reception desks and small booths.', 'The Retractable Banner Stand packs into the included bag and sets up without tools. The graphic is a separate print, so the hardware can be reused.', 'Graphic size: 85 x 200 cm
 Base: Aluminium cassette
 Pole: Telescopic
-Bag: Included', 180.00, 0, 1, '2026-11-02 09:00:00'),
+Bag: Included', 18.500, 0, 1, '2026-11-02 09:00:00'),
 (18, 6, 2, 'Lanyard and Badge Set', 'lanyard-and-badge-set', 'ALG-018', 'A dyed lanyard with a badge holder for delegates and staff.', 'The Lanyard and Badge Set is priced for large conference runs. The strap can be printed on one or both sides, and the holder fits a standard insert.', 'Width: 20 mm
 Safety: Breakaway clip
 Holder: Clear portrait
-Print: One or both sides', 18.00, 0, 1, '2026-11-03 09:00:00'),
+Print: One or both sides', 2.000, 0, 1, '2026-11-03 09:00:00'),
 (19, 7, 1, 'Welcome Desk Set', 'welcome-desk-set', 'ALG-019', 'A notebook, pen and mug packed together for a first-week welcome.', 'The Welcome Desk Set groups three everyday pieces in one box. Alqoud Gifts sample copy on the belly band can be replaced with the client name.', 'Includes: Journal, pen and mug
 Box: Rigid mailer
 Band: Printed belly band
-Lead time note: Allow time for marking', 110.00, 1, 1, '2026-11-04 09:00:00'),
+Lead time note: Allow time for marking', 11.500, 1, 1, '2026-11-04 09:00:00'),
 (20, 7, 2, 'Traveller Gift Box', 'traveller-gift-box', 'ALG-020', 'A sleeve, passport wallet and tumbler packed for people who travel for work.', 'The Traveller Gift Box is a higher-value set for offsites and partner trips. Each item can share one logo treatment so the set feels consistent.', 'Includes: Sleeve, wallet and tumbler
 Box: Magnetic lid
 Insert: Recycled paper
-Branding: Shared logo mark', 160.00, 0, 1, '2026-11-05 09:00:00'),
+Branding: Shared logo mark', 16.500, 0, 1, '2026-11-05 09:00:00'),
 (21, 7, 1, 'Executive Stationery Set', 'executive-stationery-set', 'ALG-021', 'A pen, card holder and journal in a presentation box.', 'The Executive Stationery Set is aimed at leadership gifts and contract signings. The box lid has space for a short foil line.', 'Includes: Pen, card holder and journal
 Box: Hinged lid
 Lining: Suede-feel
-Marking: Foil on lid', 135.00, 0, 1, '2026-11-06 09:00:00'),
+Marking: Foil on lid', 14.000, 0, 1, '2026-11-06 09:00:00'),
 (22, 8, 1, 'Crystal Rectangle Award', 'crystal-rectangle-award', 'ALG-022', 'A clear optical crystal block for annual awards and retirements.', 'The Crystal Rectangle Award is polished on the faces and frosted on the engraving panel. Names and a short citation are engraved, not printed.', 'Material: Optical crystal
 Engraving: Front panel
 Base: Integrated
-Packing: Gift carton', 90.00, 0, 1, '2026-11-07 09:00:00'),
+Packing: Gift carton', 9.500, 0, 1, '2026-11-07 09:00:00'),
 (23, 8, 1, 'Walnut Plaque', 'walnut-plaque', 'ALG-023', 'A walnut plaque with a metal plate for service awards.', 'The Walnut Plaque hangs or stands. The plate is printed or engraved with the recipient, the date and a one-line reason for the award.', 'Body: Walnut
 Plate: Brushed metal
 Display: Wall or easel
-Plate colour: Silver tone', 75.00, 0, 1, '2026-11-08 09:00:00'),
+Plate colour: Silver tone', 7.500, 0, 1, '2026-11-08 09:00:00'),
 (24, 9, 2, 'Cabin Duffel', 'cabin-duffel', 'ALG-024', 'A cabin-sized duffel with a shoe pocket for short work trips.', 'The Cabin Duffel has carry handles and a detachable shoulder strap. A woven label or embroidery works better than a large screen print on this fabric.', 'Volume: 35 litres
 Pocket: Shoe pocket
 Strap: Detachable
-Fabric: Recycled polyester', 165.00, 0, 1, '2026-11-09 09:00:00'),
+Fabric: Recycled polyester', 17.000, 0, 1, '2026-11-09 09:00:00'),
 (25, 9, 2, 'RFID Passport Wallet', 'rfid-passport-wallet', 'ALG-025', 'A slim wallet that holds a passport, cards and a boarding pass.', 'The RFID Passport Wallet blocks casual card skimming and closes with a snap. Debossed initials or a small logo fit the front cover.', 'Holds: Passport and 4 cards
 Closure: Snap
 Lining: RFID blocking
-Marking: Deboss', 45.00, 1, 1, '2026-11-10 09:00:00'),
+Marking: Deboss', 4.500, 1, 1, '2026-11-10 09:00:00'),
 (26, 10, 1, 'Leather Card Holder', 'leather-card-holder', 'ALG-026', 'A four-card holder that slips into a jacket pocket.', 'The Leather Card Holder is a small personal gift with a smooth front for foil or blind deboss. It is not a full wallet, so the gift stays light.', 'Capacity: 4 cards
 Material: PU leather
 Closure: Open sides
-Marking: Front cover', 38.00, 0, 1, '2026-11-11 09:00:00'),
+Marking: Front cover', 4.000, 0, 1, '2026-11-11 09:00:00'),
 (27, 10, 1, 'Compact Umbrella', 'compact-umbrella', 'ALG-027', 'A folding umbrella with a sleeve for conference bags.', 'The Compact Umbrella opens to a standard canopy and folds into a matching sleeve. A logo can be printed on a canopy panel and on the sleeve.', 'Fold: 3 stage
 Canopy: Pongee
 Handle: Soft grip
-Sleeve: Included', 32.00, 0, 1, '2026-11-12 09:00:00'),
+Sleeve: Included', 3.500, 0, 1, '2026-11-12 09:00:00'),
 (28, 11, 2, 'Round Button Badge', 'round-button-badge', 'ALG-028', 'A pin-back button for campaigns that need a high quantity.', 'The Round Button Badge is a classic giveaway for registrations and school or community days. Artwork should stay simple so it reads at arm''s length.', 'Back: Metal pin
 Face: Mylar coated
 Packing: Bulk bag
-Artwork: Full colour', 6.00, 0, 1, '2026-11-13 09:00:00'),
+Artwork: Full colour', 0.950, 0, 1, '2026-11-13 09:00:00'),
 (29, 11, 2, 'Round Stress Ball', 'round-stress-ball', 'ALG-029', 'A soft round stress ball for desks and exhibition bowls.', 'The Round Stress Ball is inexpensive, light to ship and easy to print in one colour. It works best as a high-volume promotional giveaway.', 'Material: Polyurethane foam
 Shape: Round
 Print: One colour
-Packing: Bulk', 8.00, 0, 1, '2026-11-14 09:00:00'),
+Packing: Bulk', 1.000, 0, 1, '2026-11-14 09:00:00'),
 (30, 11, 2, 'Stylus Keyring', 'stylus-keyring', 'ALG-030', 'A metal keyring with a soft stylus tip for touch screens.', 'The Stylus Keyring is a small add-on for lanyards and conference wallets. Laser marking on the barrel stays readable at this size.', 'Tip: Soft stylus
 Ring: Split ring
 Body: Metal
-Marking: Laser', 12.00, 0, 1, '2026-11-15 09:00:00'),
+Marking: Laser', 1.500, 0, 1, '2026-11-15 09:00:00'),
 (31, 12, 1, 'Year-End Celebration Box', 'year-end-celebration-box', 'ALG-031', 'A seasonal box with a tumbler, notebook and wrapped sweets.', 'The Year-End Celebration Box is a sample seasonal gift for December client drops. The outer sleeve can carry the year and a short thank-you line.', 'Includes: Tumbler, notebook and sweets
 Sleeve: Seasonal print
 Sweets: Individually wrapped
-Box: Rigid', 120.00, 0, 1, '2026-11-16 09:00:00'),
+Box: Rigid', 12.500, 0, 1, '2026-11-16 09:00:00'),
 (32, 12, 1, 'Celebration Lapel Pin Set', 'celebration-lapel-pin-set', 'ALG-032', 'A pair of lapel pins for staff to wear during a celebration week.', 'The Celebration Lapel Pin Set ships as two pins on a card. The shape in this sample is a simple circle so a monogram stays clear.', 'Quantity: 2 pins
 Backing: Butterfly clutch
 Card: Printed
-Finish: Plated', 22.00, 0, 1, '2026-11-17 09:00:00'),
+Finish: Plated', 2.500, 0, 1, '2026-11-17 09:00:00'),
 (33, 13, 2, 'Reflective Safety Vest', 'reflective-safety-vest', 'ALG-033', 'A lightweight vest with reflective bands for site tours and road events.', 'The Reflective Safety Vest is for visitors and crews who need to be seen. A logo can be printed on the chest if it does not cover the reflective bands.', 'Fabric: Polyester mesh
 Closure: Front zip
 Bands: Reflective
-Standard note: Confirm local site rules before use', 35.00, 0, 1, '2026-11-18 09:00:00'),
+Standard note: Confirm local site rules before use', 3.500, 0, 1, '2026-11-18 09:00:00'),
 (34, 13, 2, 'Multi-tool Keychain', 'multi-tool-keychain', 'ALG-034', 'A pocket multi-tool with a knife-free bit set for everyday fixes.', 'The Multi-tool Keychain includes a small set of bits and a carabiner. It avoids a blade so it is easier to hand out at events. The body can be laser-marked.', 'Tools: Screw bits and opener
 Blade: None
 Clip: Carabiner
-Marking: Laser on body', 40.00, 0, 1, '2026-11-19 09:00:00'),
+Marking: Laser on body', 4.000, 0, 1, '2026-11-19 09:00:00'),
 (35, 14, 1, 'Engraved Metal Card', 'engraved-metal-card', 'ALG-035', 'A metal contact card engraved with a name, role and phone number.', 'The Engraved Metal Card is a customized alternative to a paper business card. Each card is marked to order, so the sample shop treats the line as a made-to-brief gift.', 'Material: Stainless steel
 Size: Card size
 Engraving: Front face
-Edge: Brushed', 48.00, 1, 1, '2026-11-20 09:00:00'),
+Edge: Brushed', 5.000, 1, 1, '2026-11-20 09:00:00'),
 (36, 14, 1, 'Photo Frame with Plate', 'photo-frame-with-plate', 'ALG-036', 'A desk frame with a metal plate for a name, date or short message.', 'The Photo Frame with Plate is for retirements, project completions and team photos. The plate is separate from the image so the message can be set without reprinting the photo.', 'Opening: Glass
 Stand: Desk strut
 Plate: Engraved metal
-Backing: Easy open', 70.00, 0, 1, '2026-11-21 09:00:00'),
+Backing: Easy open', 7.000, 0, 1, '2026-11-21 09:00:00'),
 (37, 15, 3, 'Gym Drawstring Bag', 'gym-drawstring-bag', 'ALG-037', 'A light drawstring bag for kits, towels and event fitness days.', 'The Gym Drawstring Bag is easy to pack flat and print in one or two colours. It is part of the active-lifestyle range rather than a heavy travel bag.', 'Fabric: Polyester
 Closure: Drawcord
 Pocket: Front slip
-Print: One or two colours', 25.00, 0, 1, '2026-11-22 09:00:00'),
+Print: One or two colours', 2.500, 0, 1, '2026-11-22 09:00:00'),
 (38, 15, 3, 'Stainless Sports Bottle', 'stainless-sports-bottle', 'ALG-038', 'A sports bottle with a flip spout for training and wellness events.', 'The Stainless Sports Bottle is lighter in the hand than the desk bottle and uses a sports lid. A wrap print works around the centre band.', 'Lid: Flip spout
 Body: Stainless steel
 Carry: None
-Care: Hand wash', 40.00, 0, 1, '2026-11-23 09:00:00'),
+Care: Hand wash', 4.000, 0, 1, '2026-11-23 09:00:00'),
 (39, 16, 1, 'Still Water Labelled Case', 'still-water-labelled-case', 'ALG-039', 'A case of still water with a custom label for meetings and receptions.', 'The Still Water Labelled Case uses a plain bottle so the label does the branding. Labels in this sample are full colour and wrap most of the bottle.', 'Water: Still
 Bottle: 330 ml
 Label: Full colour wrap
-Storage: Cool and dry', 45.00, 0, 1, '2026-11-24 09:00:00'),
+Storage: Cool and dry', 4.500, 0, 1, '2026-11-24 09:00:00'),
 (40, 16, 1, 'Sparkling Water Labelled Case', 'sparkling-water-labelled-case', 'ALG-040', 'A case of sparkling water with the same label system as the still water.', 'The Sparkling Water Labelled Case gives hospitality teams a second option without a second label design. Bottle size and case counts match the still water line.', 'Water: Sparkling
 Bottle: 330 ml
 Label: Full colour wrap
-Storage: Cool and dry', 52.00, 1, 1, '2026-11-25 09:00:00');
+Storage: Cool and dry', 5.500, 1, 1, '2026-11-25 09:00:00');
 
 INSERT INTO product_images (product_id, image_path, alt_text, sort_order, is_primary) VALUES
 (1, 'images/products/recycled-cotton-tote-1.jpg', 'Recycled Cotton Tote, main view', 0, 1),

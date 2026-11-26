@@ -438,8 +438,8 @@ function product_card(array $row): array
         'slug' => (string) $row['slug'],
         'sku' => (string) $row['sku'],
         'short_description' => (string) $row['short_description'],
-        'price' => number_format((float) $row['price'], 2, '.', ''),
-        'currency' => 'AED',
+        'price' => number_format((float) $row['price'], 3, '.', ''),
+        'currency' => 'BHD',
         'is_new' => (int) $row['is_new'] === 1,
         'image' => $row['image'] !== null ? (string) $row['image'] : null,
         'category' => [

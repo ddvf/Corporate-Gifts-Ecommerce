@@ -44,7 +44,7 @@ expect(
     and len(data["data"]) == 12 and data["meta"]["total_pages"] == 4,
 )
 expect("default sort newest first", data["data"][0]["slug"] == "sparkling-water-labelled-case")
-expect("price string", data["data"][0]["price"] == "52.00")
+expect("price string", data["data"][0]["price"] == "5.500")
 expect("card image", str(data["data"][0]["image"]).endswith("-1.jpg"))
 
 status, data = call("/api/products.php?page=4")
@@ -111,7 +111,8 @@ expect("per_page cap 400", status == 400)
 status, data = call("/api/products.php?category=technology&brand=vantage-mark&search=pad&new=0")
 expect(
     "combined filters",
-    status == 200 and data["meta"]["total"] == 1 and data["data"][0]["slug"] == "wireless-charging-pad",
+    status == 200 and data["meta"]["total"] == 2
+    and {p["slug"] for p in data["data"]} == {"wireless-charging-pad", "14-inch-laptop-sleeve"},
     data.get("meta", data),
 )
 

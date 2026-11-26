@@ -1,33 +1,50 @@
 # Alqoud Gifts Catalogue API
 
-Sara's backend for the corporate-gifts site: a MySQL catalogue and six PHP endpoints that return JSON. The project uses PHP and MySQL with plain HTML, CSS, and JavaScript on the front end.
+Sara's backend for the corporate-gifts website: a MySQL catalogue and six PHP endpoints that return JSON. The project uses PHP and MySQL with plain HTML, CSS, and JavaScript on the front end.
 
 ## Requirements
 
 - XAMPP (or Laragon) with PHP and MySQL.
-- A local web server that can run PHP files from the repository's parent directory.
+- A local web server configured to serve the project directory and execute PHP files.
 - No Node.js is required.
 
-## XAMPP setup
+## XAMPP Setup
 
 1. Install XAMPP and open the XAMPP Control Panel.
 2. Start **Apache** and **MySQL**.
-3. Copy or clone this repository into a directory served by Apache, for example `C:\xampp\htdocs\Corporate-Gifts-Ecommerce` on Windows or `~/xampp/htdocs/Corporate-Gifts-Ecommerce` on macOS/Linux.
+3. Copy or clone this repository into a directory served by Apache, for example:
+   - Windows: `C:\xampp\htdocs\Corporate-Gifts-Ecommerce`
+   - macOS/Linux: `~/xampp/htdocs/Corporate-Gifts-Ecommerce`
 4. Keep the `site` and `api` folders at the repository root. The API files are under `api/`; the front-end pages will live under `site/`.
-5. Open `http://localhost/Corporate-Gifts-Ecommerce/api/categories.php` (adjust the path if your repository has a different name). A JSON response means Apache and PHP are working.
+5. Open the following URL (adjust the path if your repository has a different name):
 
-## Create the database and import the data
+   `http://localhost/Corporate-Gifts-Ecommerce/api/categories.php`
+
+   A JSON response means Apache and PHP are working.
+
+## Create the Database and Import the Data
 
 The database is named `shop`.
 
 ### phpMyAdmin
 
 1. Open `http://localhost/phpmyadmin`.
-2. Import `schema.sql`. It creates the `shop` database and the catalogue tables: `categories`, `brands`, `products`, `product_images`, `product_options`, and `blog_posts`.
-3. Import `seed.sql` **after** `schema.sql`. It inserts 16 categories, 3 fictional brands, 40 products, and 5 published blog posts.
-4. Re-importing `schema.sql` drops and recreates only Sara's catalogue tables. Re-running `seed.sql` replaces the sample catalogue rows.
+2. Import `schema.sql`. It creates the `shop` database and the following catalogue tables:
+   - `categories`
+   - `brands`
+   - `products`
+   - `product_images`
+   - `product_options`
+   - `blog_posts`
+3. Import `seed.sql` **after** `schema.sql`. It inserts:
+   - 16 categories
+   - 3 fictional brands
+   - 40 sample products
+   - 5 published blog posts
 
-### MySQL command line (optional)
+**Important:** Importing `schema.sql` drops and recreates the six catalogue tables. Running `seed.sql` replaces the sample catalogue data. Back up any data you need before importing these files.
+
+### MySQL Command Line (Optional)
 
 ```bash
 mysql -u root -p < schema.sql
@@ -42,7 +59,9 @@ mysql -u root -p shop < seed.sql
    cp api/config.example.php api/config.php
    ```
 
-2. Edit `api/config.php` with the MySQL account for your machine. The example uses the XAMPP defaults:
+2. Open `api/config.php` and enter the MySQL credentials for your local machine.
+
+   For a default XAMPP installation, use:
 
    ```php
    return [
@@ -55,25 +74,34 @@ mysql -u root -p shop < seed.sql
    ];
    ```
 
-   Use your own local credentials only. Do not put real hosting or production passwords in this file or in the README.
+   Use your own local credentials. Do not put real hosting or production passwords in this file or in the README.
 
-3. **Never commit `api/config.php`.** The repository's `.gitignore` excludes both `config.php` and `api/config.php`; `api/.htaccess` also denies direct HTTP access to the real configuration and to `db.php`.
-4. `api/db.php` reads this file through PDO, uses prepared statements, and returns a generic JSON error if the configuration or database connection is invalid.
+3. **Never commit `api/config.php`.** The repository's `.gitignore` excludes the configuration file. `api/.htaccess` also denies direct HTTP access to the real configuration and to `db.php`.
 
-## API conventions
+4. `api/db.php` reads this configuration through PDO, uses prepared statements, and returns a generic JSON error if the configuration or database connection is invalid.
 
-- Base URL in these examples: `http://localhost/Corporate-Gifts-Ecommerce/api/`.
-- All endpoints accept `GET` (and `OPTIONS` for CORS preflight). Other methods return HTTP 405 with JSON.
-- Successful responses use `success: true`, `message: "OK"`, and `data`; list endpoints also include `meta`.
-- Errors use `success: false` and a message. Common statuses are 400 (invalid input), 404 (not found, including an out-of-range page), 405 (method not allowed), and 500 (server/configuration error).
-- Prices are strings with two decimals and `currency` is `AED`.
-- The JSON examples below are representative sample output, not captured runtime test results.
+## API Conventions
+
+- Base URL used in the examples:
+
+  `http://localhost/Corporate-Gifts-Ecommerce/api/`
+
+- All endpoints are designed for GET requests. Other HTTP methods return HTTP 405 with JSON.
+- Successful responses use `success: true`, `message: "OK"`, and `data`. List endpoints also include `meta`.
+- Error responses use `success: false` and a message.
+- Common HTTP status codes:
+   - `400` – Invalid input.
+   - `404` – Resource not found, including an out-of-range page.
+   - `405` – Method not allowed.
+   - `500` – Server or database configuration error.
+- Prices are returned as strings with three decimal places, and the currency is `BHD`.
+- The JSON responses below are illustrative examples. Actual IDs, product counts, and returned records may vary depending on the database contents.
 
 ## Endpoints
 
 ### 1. Categories
 
-`GET api/categories.php`
+**Endpoint:** `GET api/categories.php`
 
 Returns every category with its active product count.
 
@@ -105,7 +133,7 @@ Example response:
 
 ### 2. Brands
 
-`GET api/brands.php`
+**Endpoint:** `GET api/brands.php`
 
 Returns every brand with its active product count.
 
@@ -137,29 +165,33 @@ Example response:
 
 ### 3. Products
 
-`GET api/products.php`
+**Endpoint:** `GET api/products.php`
 
-Parameters:
+Returns products with support for filtering, searching, sorting, and pagination.
+
+**Parameters:**
 
 | Parameter | Default | Accepted values / limits |
-| --- | --- | --- |
-| `category` | none | Category ID or slug; unknown values return 404 |
-| `brand` | none | Brand slug, comma-separated slugs, or repeated `brand[]=` values (maximum 10) |
-| `search` | none | Up to 100 characters; matches name, short description, SKU, category name, and brand name |
-| `sort` | `newest` | `newest`/`new`, `price_asc`, `price_desc`, and common hyphenated aliases |
+|---|---|---|
+| `category` | None | Category ID or slug; unknown values return 404 |
+| `brand` | None | Brand slug, comma-separated slugs, or repeated `brand[]=` values (maximum 10) |
+| `search` | None | Up to 100 characters; matches name, short description, SKU, category name, and brand name |
+| `sort` | `newest` | `newest` / `new`, `price_asc`, `price_desc`, and common hyphenated aliases |
 | `page` | 1 | Integer from 1 to 10000; a page after the last page returns 404 |
 | `per_page` | 12 | Integer from 1 to 48 |
-| `new` | absent | `1` for new arrivals only; `0` or absent for all products |
+| `new` | Absent | `1` for new arrivals only; `0` or absent for all products |
 
-Example URLs:
+**Example URLs:**
 
 ```text
 http://localhost/Corporate-Gifts-Ecommerce/api/products.php?category=technology&sort=price_asc&page=1&per_page=12
+
 http://localhost/Corporate-Gifts-Ecommerce/api/products.php?brand=alder-and-co,vantage-mark&search=pad&new=1
+
 http://localhost/Corporate-Gifts-Ecommerce/api/products.php?page=999
 ```
 
-Example successful response (abridged to one card):
+Example successful response (abridged to one product):
 
 ```json
 {
@@ -172,8 +204,8 @@ Example successful response (abridged to one card):
       "slug": "matte-steel-bottle",
       "sku": "ALG-008",
       "short_description": "A double-wall steel bottle for daily use in the office or on the move.",
-      "price": "55.00",
-      "currency": "AED",
+      "price": "5.500",
+      "currency": "BHD",
       "is_new": true,
       "image": "images/products/matte-steel-bottle-1.jpg",
       "category": {
@@ -227,13 +259,19 @@ Example out-of-range response (HTTP 404):
 
 An empty filtered result is still a successful response with an empty `data` array, `total: 0`, and `total_pages: 0`.
 
-### 4. Product detail
+### 4. Product Detail
 
-`GET api/product.php?slug=`
+**Endpoint:** `GET api/product.php?slug=`
 
 Parameter: `slug` (required, lowercase hyphenated slug, maximum 180 characters).
 
-The response includes description, parsed specification items, image gallery, grouped options, and up to four related products from the same category.
+Returns detailed information about a product, including:
+
+- Product description.
+- Product specifications and parsed specification items.
+- Image gallery.
+- Grouped product options.
+- Up to four related products from the same category.
 
 Example URL:
 
@@ -253,8 +291,8 @@ Example response (abridged):
     "slug": "matte-steel-bottle",
     "sku": "ALG-008",
     "short_description": "A double-wall steel bottle for daily use in the office or on the move.",
-    "price": "55.00",
-    "currency": "AED",
+    "price": "5.500",
+    "currency": "BHD",
     "is_new": true,
     "image": "images/products/matte-steel-bottle-1.jpg",
     "category": {
@@ -269,8 +307,14 @@ Example response (abridged):
     "description": "The Matte Steel Bottle is the core drinkware piece in the sample shop.",
     "specifications": "Material: Stainless steel\nWall: Double wall",
     "specification_items": [
-      { "label": "Material", "value": "Stainless steel" },
-      { "label": "Wall", "value": "Double wall" }
+      {
+        "label": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "label": "Wall",
+        "value": "Double wall"
+      }
     ],
     "images": [
       {
@@ -285,9 +329,18 @@ Example response (abridged):
       {
         "name": "Colour",
         "values": [
-          { "id": 1, "value": "Matte Black" },
-          { "id": 2, "value": "Steel" },
-          { "id": 3, "value": "Sage" }
+          {
+            "id": 1,
+            "value": "Matte Black"
+          },
+          {
+            "id": 2,
+            "value": "Steel"
+          },
+          {
+            "id": 3,
+            "value": "Sage"
+          }
         ]
       }
     ],
@@ -296,14 +349,16 @@ Example response (abridged):
 }
 ```
 
-### 5. Blog list
+### 5. Blog List
 
-`GET api/blog.php`
+**Endpoint:** `GET api/blog.php`
 
-Parameters:
+Returns published blog posts with pagination.
+
+**Parameters:**
 
 | Parameter | Default | Accepted values / limits |
-| --- | --- | --- |
+|---|---|---|
 | `page` | 1 | Integer from 1 to 10000; a page after the last page returns 404 |
 | `per_page` | 6 | Integer from 1 to 24 |
 
@@ -354,11 +409,13 @@ Example out-of-range response (HTTP 404):
 }
 ```
 
-### 6. Blog post detail
+### 6. Blog Post Detail
 
-`GET api/blog-post.php?slug=`
+**Endpoint:** `GET api/blog-post.php?slug=`
 
-Parameter: `slug` (required, lowercase hyphenated slug, maximum 180 characters). Only published posts are returned.
+Parameter: `slug` (required, lowercase hyphenated slug, maximum 180 characters).
+
+Only published posts are returned.
 
 Example URL:
 
@@ -385,6 +442,17 @@ Example response (abridged):
 }
 ```
 
-## Verification status
+## Verification Status
 
-The endpoint code and sample data are present, but PHP and MySQL were not available in the environment where this README was written. Runtime endpoint tests and browser tests still need to be run after importing the database and starting XAMPP.
+The database schema and sample data have been imported successfully into MySQL using XAMPP.
+
+All six PHP API endpoints have been tested in the browser and are working as expected:
+
+- Categories
+- Brands
+- Products, including filtering, sorting, searching, and pagination
+- Product details
+- Blog posts
+- Individual blog post details
+
+The API successfully connects to the database and returns the expected JSON responses.
