@@ -1,6 +1,6 @@
 # Alqoud Gifts Catalogue API
 
-Sara's backend for the corporate-gifts website: a MySQL catalogue and six PHP endpoints that return JSON. The project uses PHP and MySQL with plain HTML, CSS, and JavaScript on the front end.
+Sara's backend implementation for the Alqoud corporate-gifts website, including a MySQL product catalogue and six PHP API endpoints that return JSON responses.
 
 ## Requirements
 
@@ -444,9 +444,9 @@ Example response (abridged):
 
 ## Verification Status
 
-The database schema and sample data have been imported successfully into MySQL using XAMPP.
+The database schema and sample data have been successfully imported into MySQL using XAMPP.
 
-All six PHP API endpoints have been tested in the browser and are working as expected:
+All six PHP API endpoints have been tested using the browser and Postman and are working as expected:
 
 - Categories
 - Brands
@@ -455,4 +455,4 @@ All six PHP API endpoints have been tested in the browser and are working as exp
 - Blog posts
 - Individual blog post details
 
-The API successfully connects to the database and returns the expected JSON responses.
+Error handling and input validation have also been tested. The API successfully connects to the database and returns the expected JSON responses.
