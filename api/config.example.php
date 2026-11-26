@@ -10,7 +10,7 @@ return [
     'host' => '127.0.0.1',
     'port' => 3306,
     'dbname' => 'shop',
-    'username' => 'YOUR_DB_USERNAME',
-    'password' => 'YOUR_DB_PASSWORD',
+    'username' => 'root',
+    'password' => '',
     'charset' => 'utf8mb4',
 ];
