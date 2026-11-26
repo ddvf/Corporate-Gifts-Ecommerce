@@ -1,0 +1,130 @@
+-- Alqoud Gifts catalogue schema (Sara: database, products API, blog API).
+-- Database name required by the project plan: shop
+--
+-- These six tables are the shared catalogue. Other interns add their own tables
+-- (cart, orders, users, reviews, and form storage) without renaming these columns.
+--
+-- Re-importing this file drops and recreates only the tables below.
+
+CREATE DATABASE IF NOT EXISTS shop
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE shop;
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS product_options;
+DROP TABLE IF EXISTS product_images;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS blog_posts;
+DROP TABLE IF EXISTS brands;
+DROP TABLE IF EXISTS categories;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE categories (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(150) NOT NULL,
+  slug VARCHAR(160) NOT NULL,
+  description TEXT NULL,
+  image_path VARCHAR(255) NULL,
+  sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_categories_slug (slug),
+  KEY idx_categories_sort (sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE brands (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(150) NOT NULL,
+  slug VARCHAR(160) NOT NULL,
+  description TEXT NULL,
+  logo_path VARCHAR(255) NULL,
+  sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_brands_slug (slug),
+  KEY idx_brands_sort (sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE products (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  category_id INT UNSIGNED NOT NULL,
+  brand_id INT UNSIGNED NOT NULL,
+  name VARCHAR(200) NOT NULL,
+  slug VARCHAR(180) NOT NULL,
+  sku VARCHAR(64) NOT NULL,
+  short_description VARCHAR(500) NOT NULL,
+  description TEXT NOT NULL,
+  specifications TEXT NULL,
+  price DECIMAL(10, 2) NOT NULL,
+  is_new TINYINT(1) NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_products_slug (slug),
+  UNIQUE KEY uq_products_sku (sku),
+  KEY idx_products_category (category_id),
+  KEY idx_products_brand (brand_id),
+  KEY idx_products_new_created (is_new, created_at),
+  KEY idx_products_active_created (is_active, created_at),
+  KEY idx_products_price (price),
+  CONSTRAINT fk_products_category
+    FOREIGN KEY (category_id) REFERENCES categories (id),
+  CONSTRAINT fk_products_brand
+    FOREIGN KEY (brand_id) REFERENCES brands (id),
+  CONSTRAINT chk_products_price_nonnegative CHECK (price >= 0),
+  CONSTRAINT chk_products_is_new CHECK (is_new IN (0, 1)),
+  CONSTRAINT chk_products_is_active CHECK (is_active IN (0, 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE product_images (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  product_id INT UNSIGNED NOT NULL,
+  image_path VARCHAR(255) NOT NULL,
+  alt_text VARCHAR(200) NULL,
+  sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+  is_primary TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_product_images_product (product_id, is_primary, sort_order),
+  CONSTRAINT fk_product_images_product
+    FOREIGN KEY (product_id) REFERENCES products (id)
+    ON DELETE CASCADE,
+  CONSTRAINT chk_product_images_primary CHECK (is_primary IN (0, 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE product_options (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  product_id INT UNSIGNED NOT NULL,
+  option_name VARCHAR(80) NOT NULL,
+  option_value VARCHAR(80) NOT NULL,
+  sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_product_option (product_id, option_name, option_value),
+  KEY idx_product_options_product (product_id, sort_order),
+  CONSTRAINT fk_product_options_product
+    FOREIGN KEY (product_id) REFERENCES products (id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE blog_posts (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(200) NOT NULL,
+  slug VARCHAR(180) NOT NULL,
+  excerpt VARCHAR(500) NOT NULL,
+  content MEDIUMTEXT NOT NULL,
+  image_path VARCHAR(255) NULL,
+  author VARCHAR(120) NOT NULL,
+  is_published TINYINT(1) NOT NULL DEFAULT 0,
+  published_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_blog_posts_slug (slug),
+  KEY idx_blog_posts_published (is_published, published_at),
+  CONSTRAINT chk_blog_posts_published CHECK (is_published IN (0, 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,5 @@
+# Local database credentials. Commit config.example.php, never the real file.
+.idea/
+IT_Interns_Full_Site_PHP_Task_Plan.PDF
+config.php
+api/config.php

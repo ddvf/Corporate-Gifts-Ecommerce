@@ -1,0 +1,11 @@
+# Apache 2.4 (XAMPP). Public endpoints stay reachable.
+# Credentials and the shared bootstrap are not meant to be requested directly.
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "config.example.php">
+    Require all denied
+</Files>
+<Files "db.php">
+    Require all denied
+</Files>
