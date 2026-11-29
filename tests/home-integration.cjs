@@ -7,6 +7,8 @@ const home = root + '/site/index.html';
 async function checkTheme(page, active) {
   await page.locator('main h1:visible').first().waitFor();
   const theme = await page.evaluate(async () => {
+    // A newly navigated page can have a ready font set before its first text layout.
+    await Promise.all([document.fonts.load('700 32px Fraunces'), document.fonts.load('400 16px Manrope')]);
     await document.fonts.ready;
     return {
       heading: getComputedStyle(document.querySelector('main h1')).fontFamily,
