@@ -14,9 +14,11 @@ One page that sets the look of the whole site. The values live as CSS variables 
 | Alt background | #F3F5F4 | Alternate sections |
 | Line | #DDE3E1 | Borders and dividers |
 
+
 ## Fonts
-- Headings: serif display face, weight 600 to 700
-- Body: clean sans-serif, weights 400 to 800
+- Headings: Fraunces (serif, falls back to Georgia), weights 600 and 700
+- Body: Manrope (sans-serif, falls back to system-ui), weights 400 to 800
+- Both fonts are loaded from `assets/fonts/` with `@font-face` and `font-display: swap`
 - Small text 14px, body 16px, large 20px
 - Section titles 26 to 36px, hero title 35 to 64px (fluid)
 - Body line length stays under 70 characters
