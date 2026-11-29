@@ -1,38 +1,72 @@
-/* home.js - fills the home page sections. */
-document.addEventListener('DOMContentLoaded', async () => {
-  const $ = id => document.getElementById(id);
+import { $, api, categoryURL, el, imageManifest, money, route } from './js/common.js';
 
-  // Carousel images (replace with your own files in assets/img)
-  const slides = ['car1', 'car2', 'car3', 'car4'];
-  $('track').innerHTML = slides.map(s =>
-    `<img src="https://picsum.photos/seed/${s}/800/600" alt="Branded gift example">`).join('');
-  const step = () => $('track').clientWidth;
-  $('prev').onclick = () => $('track').scrollBy({ left: -step() });
-  $('next').onclick = () => $('track').scrollBy({ left: step() });
+const slides = [
+  ['choose-gifts', 'A selection of corporate gifts'],
+  ['sustainable-gifting', 'A reusable canvas gift bag'],
+  ['logo-placement', 'Two pens with space for branding'],
+  ['conference-merchandise', 'Business gifts at a team meeting']
+];
+const track = $('#track');
+for (const [photo, alt] of slides) {
+  track.append(el('img', { src: `assets/catalogue/${photo}.webp`, alt, loading: 'lazy', decoding: 'async', width: 800, height: 600 }));
+}
+function moveSlide(direction) {
+  const current = Math.round(track.scrollLeft / track.clientWidth);
+  const next = (current + direction + slides.length) % slides.length;
+  track.scrollTo({ left: next * track.clientWidth });
+}
+$('#prev').addEventListener('click', () => moveSlide(-1));
+$('#next').addEventListener('click', () => moveSlide(1));
 
-  // Top categories
-  $('cat-title').innerHTML = SectionTitle('Top categories', 'Our most popular gift collections.');
-  const cats = await getData('categories', '../api/categories.php');
-  $('cat-grid').innerHTML = cats.map(c =>
-    Card({ image: c.image, title: c.name, href: `shop.html?cat=${encodeURIComponent(c.slug)}` })).join('');
+const previews = imageManifest().then(records => new Map(Object.values(records).map(item => [item.image, item.preview])));
+async function populate(id, title, subtitle, request, render) {
+  const grid = $('#' + id + '-grid');
+  $('#' + id + '-title').innerHTML = SectionTitle(title, subtitle);
+  grid.setAttribute('aria-busy', 'true');
+  try {
+    const { data } = await request;
+    grid.replaceChildren();
+    if (data.length) await render(grid, data);
+    else grid.append(el('p', { text: 'No items to display yet.' }));
+  } catch {
+    grid.replaceChildren(el('p', { role: 'status', text: title + ' are temporarily unavailable.' }));
+  } finally {
+    grid.setAttribute('aria-busy', 'false');
+  }
+}
 
-  // New arrivals
-  $('new-title').innerHTML = SectionTitle('New arrivals', 'Just added to the shop.');
-  const prods = await getData('products', '../api/products.php?new=1');
-  $('new-grid').innerHTML = prods.map(p =>
-    Card({ image: p.image, title: p.name, subtitle: `BHD ${Number(p.price).toFixed(2)}`,
-           href: `product.html?id=${encodeURIComponent(p.id)}` })).join('');
+async function renderCards(grid, cards) {
+  const photos = await previews;
+  grid.innerHTML = cards.map(card => Card({ ...card, preview: photos.get(card.image) })).join('');
+}
 
-  // Top brands
-  $('brand-title').innerHTML = SectionTitle('Top brands', 'Brands we work with.');
-  const brands = await getData('brands', '../api/brands.php');
-  $('brand-grid').innerHTML = brands.map(b => `<div class="brand">${
-    b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy">` : esc(b.name)}</div>`).join('');
+populate('cat', 'Top categories', 'Explore gifts by category.', api('categories.php'), (grid, categories) =>
+  renderCards(grid, categories.slice(0, 8).map(c => ({ title: c.name, image: c.image, href: categoryURL(c.slug) }))));
 
-  // Newsletter form (front end only for now)
-  $('sub-form').addEventListener('submit', e => {
-    e.preventDefault();
-    $('sub-msg').textContent = 'Thanks, you are subscribed.';
-    e.target.reset();
-  });
+populate('new', 'New arrivals', 'Just added to the shop.', api('products.php', { new: 1, per_page: 4 }), (grid, products) =>
+  renderCards(grid, products.map(p => ({ title: p.name, image: p.image, subtitle: money(p.price, p.currency),
+    href: route('product-link.php', { slug: p.slug }) }))));
+
+populate('brand', 'Top brands', 'Brands we work with.', api('brands.php'), (grid, brands) => {
+  for (const brand of brands) grid.append(el('a', { class: 'brand', text: brand.name, href: route('all-products.html', { brand: brand.slug }) }));
+});
+
+$('#sub-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button');
+  if (submit.disabled) return;
+  submit.disabled = true;
+  const status = $('#sub-msg');
+  try {
+    const reply = await fetch('../api/newsletter.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: $('#sub-email').value.trim() }) });
+    if ([404, 410].includes(reply.status)) { status.textContent = 'Newsletter signup is coming soon.'; return; }
+    const result = await reply.json();
+    if (!reply.ok || !result.success) throw new Error();
+    status.textContent = 'Thanks, you are subscribed.';
+    form.reset();
+  } catch {
+    status.textContent = 'Signup is temporarily unavailable. Please try again later.';
+  } finally { submit.disabled = false; }
 });

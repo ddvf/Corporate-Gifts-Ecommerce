@@ -15,26 +15,27 @@ function notify(control, message) {
   notice.hideTimer = setTimeout(() => notice.remove(), 4500);
 }
 
-async function cartPageReady(control) {
+async function pageReady(control, path = cartPage, label = 'The cart') {
   try {
-    let response = await fetch(cartPage, { method: 'HEAD', cache: 'no-store' });
+    let response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
     if (response.status === 405 || response.status === 501) {
-      response = await fetch(cartPage, { cache: 'no-store' });
+      response = await fetch(path, { cache: 'no-store' });
     }
     if (response.ok) return true;
     if ([404, 410].includes(response.status)) {
-      notify(control, comingSoon);
+      notify(control, `${label} is coming soon.`);
       return false;
     }
   } catch {
     // An unreachable page must also stop the add before the cart is changed.
   }
-  notify(control, 'The cart is temporarily unavailable.');
+  notify(control, `${label} is temporarily unavailable.`);
   return false;
 }
 
-export async function openCart(control) {
-  if (await cartPageReady(control)) location.assign(cartPage);
+export async function openTeamPage(link) {
+  const path = link.getAttribute('href');
+  if (await pageReady(link, path, link.dataset.teamPage)) location.assign(path);
 }
 
 export function addToCartForm(product, cardQuantity) {
@@ -67,7 +68,7 @@ export function addToCartForm(product, cardQuantity) {
   });
   const picker = el('fieldset', { class: 'quantity-picker' }, el('legend', { text: 'Qty' }),
     el('div', { class: 'quantity-stepper' }, decrease, quantity, increase));
-  const control = el('button', { type: 'submit', class: 'buy-button', text: 'Add to cart' });
+  const control = el('button', { type: 'submit', class: 'btn buy-button', text: 'Add to cart' });
   const form = el('form', { class: 'add-to-cart' }, picker, control);
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -76,7 +77,7 @@ export function addToCartForm(product, cardQuantity) {
     control.disabled = true;
     picker.disabled = true;
     try {
-      if (!await cartPageReady(control)) return;
+      if (!await pageReady(control)) return;
       const response = await fetch('../api/cart.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

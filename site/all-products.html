@@ -6,18 +6,21 @@
   <title>All products | Alqoud Gifts</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="css/storefront.css">
 </head>
 <body data-page="catalogue">
   <a class="skip" href="#main">Skip to content</a>
-  <header id="site-header"></header>
+  <div id="site-header"></div>
   <main id="main">
     <section id="directory" class="directory">
-      <div class="container directory-intro">
-        <h1>All Products</h1>
-        <p>Find branded gifts for your team, clients and events.</p>
-        <div class="directory-search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="collection-search" aria-label="Find a category or product" placeholder="Find a category or product"></div>
-        <div id="category-jumps" aria-label="Filter categories" class="category-jumps"></div>
+      <div class="directory-banner">
+        <div class="container directory-intro">
+          <h1>All Products</h1>
+          <p>Find branded gifts for your team, clients and events.</p>
+          <div class="directory-search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="collection-search" aria-label="Find a category or product" placeholder="Find a category or product"></div>
+          <div id="category-jumps" aria-label="Filter categories" class="category-jumps"></div>
+        </div>
       </div>
       <div class="container directory-body">
         <div class="directory-caption"><h2>Shop by category</h2><a class="browse-link" href="#catalogue">Browse all products <span aria-hidden="true">↗</span></a></div>
@@ -50,8 +53,9 @@
       </section>
     </div>
   </main>
-  <footer id="site-footer"></footer>
+  <div id="site-footer"></div>
   <noscript>Enable JavaScript to browse Alqoud’s catalogue and blog.</noscript>
+  <script src="components.js" defer></script>
   <script type="module" src="js/shell.js"></script>
   <script type="module" src="js/catalogue.js"></script>
 </body>

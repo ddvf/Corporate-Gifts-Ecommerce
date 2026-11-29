@@ -160,7 +160,7 @@ function renderDirectory() {
     const categoryHref = categoryURL(category.slug);
     const list = el('ul', { class: 'directory-products' }, ...matches.slice(0, 4).map(p =>
       el('li', {}, el('a', { href: 'product-link.php?slug=' + encodeURIComponent(p.slug) }, p.name, el('span', { 'aria-hidden': 'true', text: '›' })))));
-    const card = el('article', { class: 'directory-card' });
+    const card = el('article', { class: 'directory-card card' });
     if (cover) card.append(el('a', { class: 'directory-photo', href: categoryHref, 'aria-label': title }, imageNode(images[cover.slug]?.image || cover.image, '', '', cards.length < 3, {
       preview: images[cover.slug]?.preview, sizes: '(max-width: 480px) 116px, (max-width: 800px) 140px, 224px'
     })));

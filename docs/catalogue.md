@@ -4,13 +4,14 @@ Serve the repository root using PHP and the MySQL setup in the [setup guide](../
 
 | Page | Example |
 | --- | --- |
+| Home | `site/index.html` |
 | Category directory | `site/all-products.html` |
 | All products | `site/all-products.html?brand=vantage-mark&sort=price_asc` |
 | Category | `site/category.html?slug=technology` |
 | Journal | `site/blog.html` |
 | Article | `site/blog-post.html?slug=welcome-kits-for-new-employees` |
 
-To reuse a product card on another page under `site/`, load `styles.css` and the product-card rules from `css/storefront.css`. Import the component in a module script:
+To reuse a product card on another page under `site/`, load `styles.css`, `components.css` and `css/storefront.css` in that order. Import the component in a module script:
 
 ```js
 import { ProductCard } from './js/product-card.js';
@@ -21,9 +22,9 @@ const images = await imageManifest();
 document.querySelector('#products').append(ProductCard(product, { images }));
 ```
 
-The component links to `product.html?slug=` by default. Sayed's pages use `product-link.php` so that the preview works before the product team's page arrives. Once `site/product.html` exists, the same link opens the full detail page. Replace the `js/shell.js` module with Vivan's header and footer module when integrating the shared navigation. Both use the page mounts `#site-header` and `#site-footer`.
+The component links to `product.html?slug=` by default. Sayed's pages use `product-link.php` so that the preview works before the product team's page arrives. Once `site/product.html` exists, the same link opens the full detail page. All pages mount the shared header and footer from `site/components.js` at `#site-header` and `#site-footer`. `site/js/shell.js` handles navigation to team pages that are still in development.
 
-The site uses the Alqoud identity and Aqeela’s shared design tokens. Names, specifications and prices come from the sample product database.
+The site uses the Alqoud identity and Aqeela’s shared design tokens, with Fraunces headings and Manrope body text bundled under `site/assets/fonts/`. Names, specifications and prices come from the sample product database.
 
 ## Bundled images
 

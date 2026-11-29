@@ -61,7 +61,7 @@ export function statusBox(title, detail, action) {
   if (action) box.append(action);
   return box;
 }
-export function button(text, onClick, className = 'button') {
+export function button(text, onClick, className = 'btn') {
   const node = el('button', { type: 'button', class: className, text });
   node.addEventListener('click', onClick);
   return node;

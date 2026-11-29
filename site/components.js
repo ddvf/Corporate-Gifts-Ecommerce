@@ -1,6 +1,4 @@
-/* components.js - shared helpers. Load AFTER mock/mock-data.js on every page. */
-
-const USE_API = false; // change to true when Sara's endpoints are ready
+/* Shared home-design components. Pages mount the same header and footer. */
 
 /* Escape text before putting it on the page (security rule). */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
@@ -13,23 +11,10 @@ function Button(text, href, variant = '') {
 function SectionTitle(title, sub = '') {
   return `<div class="section-title"><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div>`;
 }
-function Card({ image, title, subtitle = '', href = '#' }) {
+function Card({ image, title, subtitle = '', href = '#', preview }) {
   return `<a class="card" href="${esc(href)}">
-    <img src="${esc(image)}" alt="${esc(title)}" loading="lazy">
+    <img src="${esc(preview?.src || image)}" ${preview ? `srcset="${esc(preview.srcset)}" sizes="(max-width: 768px) 46vw, (max-width: 1024px) 30vw, 282px"` : ''} alt="" loading="lazy" decoding="async">
     <div class="card__body"><h3>${esc(title)}</h3>${subtitle ? `<p>${esc(subtitle)}</p>` : ''}</div></a>`;
-}
-
-/* ---- Data: mock now, real API later. Falls back to mock if the API fails ---- */
-async function getData(key, apiUrl) {
-  if (!USE_API) return window.MOCK[key] || [];
-  try {
-    const r = await fetch(apiUrl);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return await r.json();
-  } catch (e) {
-    console.error('API failed, using mock:', e);
-    return window.MOCK[key] || [];
-  }
 }
 
 /* ---- Shared header and footer (every page calls these) ---- */
@@ -37,19 +22,23 @@ function renderHeader() {
   const el = document.getElementById('site-header');
   if (!el) return;
   el.innerHTML = `
-  <div class="topbar">Fast delivery across the Bahrain, with your logo on every item</div>
   <header class="header"><div class="container header__row">
-    <a class="logo" href="index.html">Lumora Gifts</a>
+    <a class="logo" href="index.html"><img src="assets/mark.svg" width="32" height="32" alt="">Alqoud Gifts</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="index.html">Home</a><a href="shop.html">Shop</a>
-      <a href="index.html#brands">Brands</a><a href="dealer.html">Dealer portal</a>
-      <a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+      <a href="index.html" data-pages="home">Home</a><a href="all-products.html" data-pages="catalogue category">All Products</a>
+      <a href="index.html#brands">Brands</a><a href="dealer-portal.html" data-team-page="The dealer portal">Dealer portal</a>
+      <a href="blog.html" data-pages="blog post">Blog</a><a href="#contact-details">Contact</a>
     </nav>
     <div class="header__tools">
-      <a href="account.html">Sign in</a>
-      <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+      <form class="header-search" role="search" action="all-products.html#catalogue"><input type="search" name="search" aria-label="Search all products" placeholder="Search gifts" maxlength="100"><button type="submit">Search</button></form>
+      <a href="login.html" data-team-page="Sign in">Sign in</a>
+      <a href="cart.html">Cart</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
     </div></div></header>`;
+  const current = document.body.dataset.page;
+  for (const link of el.querySelectorAll('[data-pages]')) {
+    if (link.dataset.pages.split(' ').includes(current)) link.setAttribute('aria-current', 'page');
+  }
   const b = document.getElementById('burger'), n = document.getElementById('nav');
   b.addEventListener('click', () => b.setAttribute('aria-expanded', n.classList.toggle('is-open')));
 }
@@ -59,13 +48,12 @@ function renderFooter() {
   el.innerHTML = `
   <footer class="footer"><div class="container">
     <div class="footer__grid">
-      <div><h3>Lumora Gifts</h3><p>Corporate gifts and branded merchandise for businesses across the Bahrain.</p></div>
-      <div><h3>Shop</h3><ul><li><a href="shop.html">All products</a></li><li><a href="shop.html?cat=technology">Technology</a></li><li><a href="shop.html?cat=drinkware">Drinkware</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="blog.html">Blog</a></li><li><a href="dealer.html">Dealer portal</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li>hello@example.com</li><li>+973 00 000 0000</li><li>Manama, Bahrain</li></ul></div>
+      <div><h3>Alqoud Gifts</h3><p>Corporate gifts and branded merchandise for businesses across Bahrain.</p></div>
+      <div><h3>Shop</h3><ul><li><a href="all-products.html">All products</a></li><li><a href="category.html?slug=technology">Technology</a></li><li><a href="category.html?slug=drinkware-and-tableware">Drinkware</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="blog.html">Blog</a></li><li><a href="dealer-portal.html" data-team-page="The dealer portal">Dealer portal</a></li><li><a href="mailto:Gifts@AlQoud.com">Contact</a></li></ul></div>
+      <div id="contact-details"><h3>Contact</h3><ul><li><a href="mailto:Gifts@AlQoud.com">Gifts@AlQoud.com</a></li><li><a href="tel:+97317600090">+973 1760 0090</a></li><li>Kingdom of Bahrain</li></ul></div>
     </div>
-    <p class="footer__copy">&copy; ${new Date().getFullYear()} Lumora Gifts. All rights reserved.</p>
-  </div></footer>
-  <a class="wa" href="https://wa.me/973000000000" aria-label="Chat on WhatsApp">WhatsApp</a>`;
+    <p class="footer__copy">&copy; ${new Date().getFullYear()} Alqoud Gifts. All rights reserved.</p>
+  </div></footer>`;
 }
 document.addEventListener('DOMContentLoaded', () => { renderHeader(); renderFooter(); });

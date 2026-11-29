@@ -1,15 +1,15 @@
 # Alqoud Corporate Gifts
 
-This repository contains the PHP catalogue API and the Alqoud storefront. Start with `site/all-products.html` for the catalogue or `site/blog.html` for articles. Open either page through the local web server described below.
+This repository contains the PHP catalogue API and the Alqoud storefront. Open `site/index.html` through the local web server described below. Home links to the category directory, products and blog.
 
 ## Where to make changes
 
 | Location | Purpose |
 | --- | --- |
-| `site/` | Public page URLs and the shared `styles.css` design tokens. |
+| `site/` | Public pages. `styles.css` defines the theme, `components.css` styles shared components, and `components.js` renders the header and footer. |
 | `site/css/storefront.css` | Page layouts, product cards, quick view and animations. |
 | `site/js/` | Page controllers and shared UI components, including `product-card.js`. |
-| `site/assets/` | Images used by the storefront. Full-size product and blog photos live in `catalogue/`, with generated thumbnails in `catalogue/cards/`. |
+| `site/assets/` | Local fonts in `fonts/` and images used by the storefront. Full-size product and blog photos live in `catalogue/`, with generated thumbnails in `catalogue/cards/`. |
 | [`sources/catalogue/`](sources/catalogue/) | Supplier reference photos in `references/`. The `photos.json` index records PDF pages, image origins and preparation notes. |
 | `api/` | PHP endpoints, PDO helpers and the database configuration example. |
 | `schema.sql`, `seed.sql` | Database setup and sample data. Both are imported from the repository root. |
@@ -107,4 +107,4 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
-The browser tests check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
+The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.

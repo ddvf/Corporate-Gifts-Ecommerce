@@ -1,4 +1,18 @@
 /* styles.css - design tokens + base. Every page loads this first. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('assets/fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('assets/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
 :root{
   /* colours */
   --c-primary:#0E4D52; --c-primary-dark:#0A3A3E;

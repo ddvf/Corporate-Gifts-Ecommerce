@@ -5,7 +5,7 @@ import { addToCartForm } from './cart-handoff.js';
 export function ProductCard(product, { images = {}, onQuickView = showProductPreview, eager = false, detailPage = 'product.html' } = {}) {
   const record = images[product.slug];
   const href = route(detailPage, { slug: product.slug });
-  const card = el('article', { class: 'product-card', 'data-product-slug': product.slug });
+  const card = el('article', { class: 'product-card card', 'data-product-slug': product.slug });
   const media = el('div', { class: 'product-media' }, el('a', { href, tabindex: '-1', 'aria-hidden': 'true' }, imageNode(record?.image || product.image, product.name, '', eager, {
     preview: record?.preview, sizes: '(max-width: 700px) 46vw, (max-width: 1000px) 23vw, (max-width: 1320px) 18vw, 235px'
   })));
@@ -13,7 +13,7 @@ export function ProductCard(product, { images = {}, onQuickView = showProductPre
   const quickView = button('Quick view', () => onQuickView(product, images, quickView, purchase.elements.quantity), 'quick-view');
   quickView.setAttribute('aria-label', `Quick view ${product.name}`);
   media.append(quickView);
-  card.append(media, el('div', { class: 'product-info' }, el('p', { class: 'product-brand', text: product.brand?.name || '' }), el('h3', {}, el('a', { href, text: product.name })), el('p', { class: 'product-price', text: money(product.price, product.currency) }), purchase));
+  card.append(media, el('div', { class: 'product-info card__body' }, el('p', { class: 'product-brand', text: product.brand?.name || '' }), el('h3', {}, el('a', { href, text: product.name })), el('p', { class: 'product-price', text: money(product.price, product.currency) }), purchase));
   return card;
 }
 export default ProductCard;
