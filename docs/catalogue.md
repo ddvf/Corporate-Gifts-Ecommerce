@@ -1,6 +1,6 @@
 # Catalogue and journal
 
-Serve the repository root using PHP and the MySQL setup in the main README. The site uses native browser modules and Sara's PHP endpoints. The delivered images are ready to serve. The image preparation script is optional.
+Serve the repository root using PHP and the MySQL setup in the [setup guide](../README.md). The site uses native browser modules and Sara's PHP endpoints. The delivered images are ready to serve. The image preparation script is optional.
 
 | Page | Example |
 | --- | --- |
@@ -10,7 +10,7 @@ Serve the repository root using PHP and the MySQL setup in the main README. The 
 | Journal | `site/blog.html` |
 | Article | `site/blog-post.html?slug=welcome-kits-for-new-employees` |
 
-To reuse a product card on another page under `site/`, load `styles.css` and the product-card rules from `css/sayed.css`. Import the component in a module script:
+To reuse a product card on another page under `site/`, load `styles.css` and the product-card rules from `css/storefront.css`. Import the component in a module script:
 
 ```js
 import { ProductCard } from './js/product-card.js';
@@ -30,6 +30,8 @@ The site uses the Alqoud identity and Aqeela’s shared design tokens. Names, sp
 Keep `site/` and `api/` together when serving the clone, including in a subdirectory. Files in `site/assets/catalogue/` and `site/assets/catalogue/cards/` are ordinary Git files. The PDF, local image tools and drive paths are used only when editing the photography. Teammates can use a product, category or blog API image path directly from a page in `site/`.
 
 Cards use 320- and 640-pixel WebPs and let the browser choose a size for its viewport and pixel density. Quick view and article pages load the larger image. To refresh card sizes after changing photography, run `python tools/build-image-previews.py` with Pillow installed and commit the resulting images and manifest.
+
+Product-card frames in `css/storefront.css` define the square display area. The image manifest’s width and height describe the source file. For an alternate catalogue photo, update the corresponding `gallery` entry in the manifest. Run `python prepare-catalogue-images.py --help` from `tools/` for the PDF, scratch directory and upscaler options.
 
 ## Quick-view images
 

@@ -1,0 +1,10 @@
+{
+  "name": "alqoud-storefront-checks",
+  "private": true,
+  "scripts": {
+    "test": "node catalogue-layout.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

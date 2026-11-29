@@ -3,3 +3,6 @@
 IT_Interns_Full_Site_PHP_Task_Plan.PDF
 config.php
 api/config.php
+
+# Local browser-test dependencies
+/tests/node_modules/

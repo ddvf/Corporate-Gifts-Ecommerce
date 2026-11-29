@@ -1,9 +1,10 @@
 import json
+import os
 import urllib.error
 import urllib.parse
 import urllib.request
 
-base = "http://127.0.0.1:8080"
+base = os.environ.get("SHOP_BASE_URL", "http://127.0.0.1:8080").rstrip("/")
 checks = []
 
 
@@ -163,3 +164,4 @@ status, data = call("/api/products.php?search=USB")
 expect("search sku case", status == 200 and data["meta"]["total"] >= 1, data.get("meta", data))
 
 print("failed", sum(1 for ok in checks if not ok), "of", len(checks))
+raise SystemExit(0 if all(checks) else 1)

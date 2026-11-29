@@ -1,14 +1,26 @@
-# Alqoud Gifts Catalogue API
+# Alqoud Corporate Gifts
 
-Sara's backend implementation for the Alqoud corporate-gifts website, including a MySQL product catalogue and six PHP API endpoints that return JSON responses.
+This repository contains the PHP catalogue API and the Alqoud storefront. Start with `site/all-products.html` for the catalogue or `site/blog.html` for articles. Open either page through the local web server described below.
 
-The catalogue, quick-view galleries and blog ship with their photographs in `site/assets/catalogue/`. The product, category and blog APIs return paths relative to `site/`. After the setup below, open `site/all-products.html` or `site/blog.html` through your PHP server. A normal clone of the branch containing these pages includes the images and card previews. [Catalogue integration](docs/sayed-pages.md)
+## Where to make changes
+
+| Location | Purpose |
+| --- | --- |
+| `site/` | Public page URLs and the shared `styles.css` design tokens. |
+| `site/css/storefront.css` | Page layouts, product cards, quick view and animations. |
+| `site/js/` | Page controllers and shared UI components, including `product-card.js`. |
+| `site/assets/` | Shared icons and the catalogue image manifest. Full-size photos live in `catalogue/` and generated card thumbnails in `catalogue/cards/`. |
+| `api/` | PHP endpoints, PDO helpers and the database configuration example. |
+| `schema.sql`, `seed.sql` | Database setup and sample data. Both are imported from the repository root. |
+| `tools/` | Developer scripts for regenerating the seed data, processing catalogue photos and building thumbnails. |
+| `tests/` | API smoke checks and browser layout regression checks. |
+| `docs/` | [Storefront integration and photo workflow](docs/catalogue.md) and [API reference](docs/api.md). |
 
 ## Requirements
 
 - XAMPP (or Laragon) with PHP and MySQL.
 - A local web server configured to serve the project directory and execute PHP files.
-- No Node.js is required.
+- The storefront runs directly on PHP and MySQL.
 
 ## XAMPP Setup
 
@@ -82,379 +94,16 @@ mysql -u root -p shop < seed.sql
 
 4. `api/db.php` reads this configuration through PDO, uses prepared statements, and returns a generic JSON error if the configuration or database connection is invalid.
 
-## API Conventions
+## Run the checks
 
-- Base URL used in the examples:
+Start the seeded PHP site first. From the repository root, `python tests/api_smoke.py` checks the API. It defaults to `http://127.0.0.1:8080`. For a different server, set `SHOP_BASE_URL` to the repository URL, including any subdirectory.
 
-  `http://localhost/Corporate-Gifts-Ecommerce/api/`
+The browser check uses Node.js and Playwright as development tools. Run these commands in `tests/`:
 
-- All endpoints are designed for GET requests. Other HTTP methods return HTTP 405 with JSON.
-- Successful responses use `success: true`, `message: "OK"`, and `data`. List endpoints also include `meta`.
-- Error responses use `success: false` and a message.
-- Common HTTP status codes:
-   - `400` – Invalid input.
-   - `404` – Resource not found, including an out-of-range page.
-   - `405` – Method not allowed.
-   - `500` – Server or database configuration error.
-- Prices are returned as strings with three decimal places, and the currency is `BHD`.
-- The JSON responses below are illustrative examples. Actual IDs, product counts, and returned records may vary depending on the database contents.
-
-## Endpoints
-
-### 1. Categories
-
-**Endpoint:** `GET api/categories.php`
-
-Returns every category with its active product count.
-
-Example URL:
-
-```text
-http://localhost/Corporate-Gifts-Ecommerce/api/categories.php
+```sh
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm test
 ```
 
-Example response:
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": [
-    {
-      "id": 1,
-      "name": "Eco-friendly and Sustainable Gifts",
-      "slug": "eco-friendly-and-sustainable-gifts",
-      "description": "Reusable and lower-waste gifts for teams that want practical merchandise.",
-      "image": "assets/catalogue/bamboo-desk-organiser.webp",
-      "sort_order": 1,
-      "product_count": 3
-    }
-  ]
-}
-```
-
-### 2. Brands
-
-**Endpoint:** `GET api/brands.php`
-
-Returns every brand with its active product count.
-
-Example URL:
-
-```text
-http://localhost/Corporate-Gifts-Ecommerce/api/brands.php
-```
-
-Example response:
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": [
-    {
-      "id": 1,
-      "name": "Alder & Co",
-      "slug": "alder-and-co",
-      "description": "Fictional house brand for desk, drinkware and gift sets used in this sample shop.",
-      "logo": "images/brands/alder-and-co.png",
-      "sort_order": 1,
-      "product_count": 15
-    }
-  ]
-}
-```
-
-### 3. Products
-
-**Endpoint:** `GET api/products.php`
-
-Returns products with support for filtering, searching, sorting, and pagination.
-
-**Parameters:**
-
-| Parameter | Default | Accepted values / limits |
-|---|---|---|
-| `category` | None | Category ID or slug; unknown values return 404 |
-| `brand` | None | Brand slug, comma-separated slugs, or repeated `brand[]=` values (maximum 10) |
-| `search` | None | Up to 100 characters; matches name, short description, SKU, category name, and brand name |
-| `sort` | `newest` | `newest` / `new`, `price_asc`, `price_desc`, and common hyphenated aliases |
-| `page` | 1 | Integer from 1 to 10000; a page after the last page returns 404 |
-| `per_page` | 12 | Integer from 1 to 48 |
-| `new` | Absent | `1` for new arrivals only; `0` or absent for all products |
-
-**Example URLs:**
-
-```text
-http://localhost/Corporate-Gifts-Ecommerce/api/products.php?category=technology&sort=price_asc&page=1&per_page=12
-
-http://localhost/Corporate-Gifts-Ecommerce/api/products.php?brand=alder-and-co,vantage-mark&search=pad&new=1
-
-http://localhost/Corporate-Gifts-Ecommerce/api/products.php?page=999
-```
-
-Example successful response (abridged to one product):
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": [
-    {
-      "id": 8,
-      "name": "Matte Steel Bottle",
-      "slug": "matte-steel-bottle",
-      "sku": "ALG-008",
-      "short_description": "A double-wall steel bottle for daily use in the office or on the move.",
-      "price": "5.500",
-      "currency": "BHD",
-      "is_new": true,
-      "image": "assets/catalogue/matte-steel-bottle.webp",
-      "category": {
-        "name": "Drinkware and Tableware",
-        "slug": "drinkware-and-tableware"
-      },
-      "brand": {
-        "name": "Alder & Co",
-        "slug": "alder-and-co"
-      },
-      "created_at": "2026-10-24 09:00:00"
-    }
-  ],
-  "meta": {
-    "page": 1,
-    "per_page": 12,
-    "total": 40,
-    "total_pages": 4,
-    "filters": {
-      "category": null,
-      "brand": [],
-      "search": null,
-      "sort": "newest",
-      "new": false
-    }
-  }
-}
-```
-
-Example out-of-range response (HTTP 404):
-
-```json
-{
-  "success": false,
-  "message": "Page not found.",
-  "meta": {
-    "page": 999,
-    "per_page": 12,
-    "total": 40,
-    "total_pages": 4,
-    "filters": {
-      "category": null,
-      "brand": [],
-      "search": null,
-      "sort": "newest",
-      "new": false
-    }
-  }
-}
-```
-
-An empty filtered result is still a successful response with an empty `data` array, `total: 0`, and `total_pages: 0`.
-
-### 4. Product Detail
-
-**Endpoint:** `GET api/product.php?slug=`
-
-Parameter: `slug` (required, lowercase hyphenated slug, maximum 180 characters).
-
-Returns detailed information about a product, including:
-
-- Product description.
-- Product specifications and parsed specification items.
-- Image gallery.
-- Grouped product options.
-- Up to four related products from the same category.
-
-Example URL:
-
-```text
-http://localhost/Corporate-Gifts-Ecommerce/api/product.php?slug=matte-steel-bottle
-```
-
-Example response (abridged):
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": {
-    "id": 8,
-    "name": "Matte Steel Bottle",
-    "slug": "matte-steel-bottle",
-    "sku": "ALG-008",
-    "short_description": "A double-wall steel bottle for daily use in the office or on the move.",
-    "price": "5.500",
-    "currency": "BHD",
-    "is_new": true,
-    "image": "assets/catalogue/matte-steel-bottle.webp",
-    "category": {
-      "name": "Drinkware and Tableware",
-      "slug": "drinkware-and-tableware"
-    },
-    "brand": {
-      "name": "Alder & Co",
-      "slug": "alder-and-co"
-    },
-    "created_at": "2026-10-24 09:00:00",
-    "description": "The Matte Steel Bottle is the core drinkware piece in the sample shop.",
-    "specifications": "Material: Stainless steel\nWall: Double wall",
-    "specification_items": [
-      {
-        "label": "Material",
-        "value": "Stainless steel"
-      },
-      {
-        "label": "Wall",
-        "value": "Double wall"
-      }
-    ],
-    "images": [
-      {
-        "id": 15,
-        "path": "assets/catalogue/matte-steel-bottle.webp",
-        "alt": "Matte Steel Bottle, main view",
-        "sort_order": 0,
-        "is_primary": true
-      }
-    ],
-    "options": [
-      {
-        "name": "Colour",
-        "values": [
-          {
-            "id": 1,
-            "value": "Matte Black"
-          },
-          {
-            "id": 2,
-            "value": "Steel"
-          },
-          {
-            "id": 3,
-            "value": "Sage"
-          }
-        ]
-      }
-    ],
-    "related": []
-  }
-}
-```
-
-### 5. Blog List
-
-**Endpoint:** `GET api/blog.php`
-
-Returns published blog posts with pagination.
-
-**Parameters:**
-
-| Parameter | Default | Accepted values / limits |
-|---|---|---|
-| `page` | 1 | Integer from 1 to 10000; a page after the last page returns 404 |
-| `per_page` | 6 | Integer from 1 to 24 |
-
-Example URL:
-
-```text
-http://localhost/Corporate-Gifts-Ecommerce/api/blog.php?page=1&per_page=6
-```
-
-Example response (abridged to one post):
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": [
-    {
-      "id": 5,
-      "title": "Welcome kits for new employees",
-      "slug": "welcome-kits-for-new-employees",
-      "excerpt": "A practical first-week kit is more welcome than a single novelty item.",
-      "image": "assets/catalogue/hero.webp",
-      "author": "Alqoud Gifts",
-      "published_at": "2026-11-22 09:00:00"
-    }
-  ],
-  "meta": {
-    "page": 1,
-    "per_page": 6,
-    "total": 5,
-    "total_pages": 1
-  }
-}
-```
-
-Example out-of-range response (HTTP 404):
-
-```json
-{
-  "success": false,
-  "message": "Page not found.",
-  "meta": {
-    "page": 999,
-    "per_page": 6,
-    "total": 5,
-    "total_pages": 1
-  }
-}
-```
-
-### 6. Blog Post Detail
-
-**Endpoint:** `GET api/blog-post.php?slug=`
-
-Parameter: `slug` (required, lowercase hyphenated slug, maximum 180 characters).
-
-Only published posts are returned.
-
-Example URL:
-
-```text
-http://localhost/Corporate-Gifts-Ecommerce/api/blog-post.php?slug=a-simple-guide-to-logo-placement
-```
-
-Example response (abridged):
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": {
-    "id": 4,
-    "title": "A simple guide to logo placement",
-    "slug": "a-simple-guide-to-logo-placement",
-    "excerpt": "Where a mark should sit on bottles, shirts, notebooks and small giveaways.",
-    "content": "One clear mark is better than four faint ones.",
-    "image": "assets/catalogue/logo-placement.webp",
-    "author": "Alqoud Gifts",
-    "published_at": "2026-11-18 09:00:00"
-  }
-}
-```
-
-## Verification Status
-
-The database schema and sample data have been successfully imported into MySQL using XAMPP.
-
-All six PHP API endpoints have been tested using the browser and Postman and are working as expected:
-
-- Categories
-- Brands
-- Products, including filtering, sorting, searching, and pagination
-- Product details
-- Blog posts
-- Individual blog post details
-
-Error handling and input validation have also been tested. The API successfully connects to the database and returns the expected JSON responses.
+It checks product and blog image sizes at four viewport widths and opens a full-resolution quick view. It uses the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
