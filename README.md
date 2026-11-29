@@ -107,4 +107,4 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
-It checks product and blog image sizes at four viewport widths and opens a full-resolution quick view. It uses the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
+The browser tests check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.

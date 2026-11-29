@@ -41,4 +41,6 @@ For a supplier match or a photo rebuild, look up the image’s repository-relati
 
 ## Cart handoff
 
-The header, footer and product links target `site/cart.html`, which Yousif owns with checkout and their APIs. The catalogue uses a HEAD request on a normal click to show a brief availability message while the page is pending. Once that file is served, the same link opens it. No cart data is read or written by these pages.
+Product cards and Quick View use `site/js/cart-handoff.js`. The quantity starts at one and accepts positive whole numbers. **Add to cart** checks that `site/cart.html` is available and posts JSON to `api/cart.php` using the visitor’s PHP session. For example, choosing four units of product 12 sends `{"product_id": 12, "quantity": 4}`. A successful HTTP response with `{"success": true}` or a 204 response opens the cart immediately. The header and footer **Cart** links open the page directly.
+
+Yousif owns the cart page and API. A missing page or endpoint shows a coming-soon message on the current page. API errors leave the shopper there and display the returned message.

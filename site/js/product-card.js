@@ -1,8 +1,5 @@
 import { el, imageNode, safeImage, route, money, api, button, openModal } from './common.js';
-
-function cartLink() {
-  return el('a', { href: 'cart.html', class: 'buy-button', text: 'Go to cart' });
-}
+import { addToCartForm } from './cart-handoff.js';
 
 /** Reusable product card for catalogue, category and home pages. */
 export function ProductCard(product, { images = {}, onQuickView = showProductPreview, eager = false, detailPage = 'product.html' } = {}) {
@@ -12,15 +9,16 @@ export function ProductCard(product, { images = {}, onQuickView = showProductPre
   const media = el('div', { class: 'product-media' }, el('a', { href, tabindex: '-1', 'aria-hidden': 'true' }, imageNode(record?.image || product.image, product.name, '', eager, {
     preview: record?.preview, sizes: '(max-width: 700px) 46vw, (max-width: 1000px) 23vw, (max-width: 1320px) 18vw, 235px'
   })));
-  const quickView = button('Quick view', () => onQuickView(product, images, quickView), 'quick-view');
+  const purchase = addToCartForm(product);
+  const quickView = button('Quick view', () => onQuickView(product, images, quickView, purchase.elements.quantity), 'quick-view');
   quickView.setAttribute('aria-label', `Quick view ${product.name}`);
   media.append(quickView);
-  card.append(media, el('div', { class: 'product-info' }, el('p', { class: 'product-brand', text: product.brand?.name || '' }), el('h3', {}, el('a', { href, text: product.name })), el('p', { class: 'product-price', text: money(product.price, product.currency) }), cartLink()));
+  card.append(media, el('div', { class: 'product-info' }, el('p', { class: 'product-brand', text: product.brand?.name || '' }), el('h3', {}, el('a', { href, text: product.name })), el('p', { class: 'product-price', text: money(product.price, product.currency) }), purchase));
   return card;
 }
 export default ProductCard;
 
-export async function showProductPreview(product, images, opener) {
+export async function showProductPreview(product, images, opener, cardQuantity) {
   const dialog = el('dialog', { class: 'product-dialog', 'aria-label': `${product.name} quick view` });
   const close = button('×', () => dialog.close(), 'dialog-close'); close.setAttribute('aria-label', 'Close product preview');
   const body = el('div', { class: 'preview-content' }, el('p', { role: 'status', text: 'Loading product…' }));
@@ -55,8 +53,8 @@ export async function showProductPreview(product, images, opener) {
       }
       media.append(choices);
     }
-    info.append(list, cartLink());
+    info.append(list, addToCartForm(data, cardQuantity));
     if (data.sku) info.append(el('p', { class: 'small item-reference', text: 'SKU ' + data.sku }));
     body.replaceChildren(media, info);
-  } catch (error) { if (dialog.isConnected) body.replaceChildren(el('p', { role: 'alert', text: error.message }), button('Try again', () => { dialog.close(); showProductPreview(product, images, opener); })); }
+  } catch (error) { if (dialog.isConnected) body.replaceChildren(el('p', { role: 'alert', text: error.message }), button('Try again', () => { dialog.close(); showProductPreview(product, images, opener, cardQuantity); })); }
 }
