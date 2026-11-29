@@ -30,6 +30,25 @@ async function checkProducts(page, route, width) {
   console.log(`${route} at ${width}px: ${Math.round(boxes[0].width)} × ${Math.round(boxes[0].height)} thumbnail`);
 }
 
+async function checkFilterRecovery(page) {
+  const tech = new URL('category.html?slug=technology', site);
+  await page.goto(tech.href + '&search=unmatched-catalogue-test');
+  const empty = page.locator('#product-grid .status-box');
+  await empty.getByRole('button', { name: 'Clear filters' }).click();
+  await page.locator('.product-card').first().waitFor();
+  assert.equal(page.url(), tech.href);
+  assert(await page.locator('input[value="technology"]').isChecked());
+  await page.locator('#category-options input[value=""]').check();
+  await page.waitForURL(new URL('all-products.html#catalogue', site).href);
+
+  await page.goto(tech.href + '&brand=retired-test-brand');
+  await empty.getByText('Brand not found.').waitFor();
+  await empty.getByRole('button', { name: 'Clear filters' }).click();
+  await page.locator('.product-card').first().waitFor();
+  assert.equal(page.url(), tech.href);
+  console.log('Category search and outdated brand links recover to the selected category.');
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || undefined });
   try {
@@ -44,6 +63,7 @@ async function run() {
       const expectedRatio = width <= 430 ? 1.95 : 1.5;
       assert(Math.abs(box.width / box.height - expectedRatio) < 0.02, `Blog image at ${width}px: ${box.width} × ${box.height}`);
     }
+    await checkFilterRecovery(page);
   } finally {
     await browser.close();
   }

@@ -48,11 +48,21 @@ function setState(changes, { replace = false, scroll = false } = {}) {
   if (state.sort !== 'newest') params.set('sort', state.sort);
   if (state.new) params.set('new', '1');
   if (state.page > 1) params.set('page', state.page);
-  history[replace ? 'replaceState' : 'pushState']({}, '', `${location.pathname}${params.size ? '?' + params : ''}${scroll || !isCategoryPage ? '#catalogue' : location.hash}`);
+  const query = params.size ? '?' + params : '';
+  if (isCategoryPage && !state.category) {
+    const fullListing = 'all-products.html' + query + '#catalogue';
+    if (replace) location.replace(fullListing);
+    else location.assign(fullListing);
+    return;
+  }
+  history[replace ? 'replaceState' : 'pushState']({}, '', `${location.pathname}${query}${scroll || !isCategoryPage ? '#catalogue' : location.hash}`);
   updateView();
   if (scroll) $('#catalogue').scrollIntoView();
 }
-function allFilters() { setState({ category: '', brand: [], search: '', sort: 'newest', page: 1, new: false }); }
+function clearFilters() {
+  const category = isCategoryPage ? selectedCategory(readState())?.slug : '';
+  setState({ category: category || '', brand: [], search: '', sort: 'newest', page: 1, new: false });
+}
 function selectedCategory(state) { return categories.find(c => c.slug === state.category || String(c.id) === state.category); }
 function updateControls(state) {
   $('#product-search').value = state.search;
@@ -71,7 +81,8 @@ function updateControls(state) {
   if (state.search) chip(`“${state.search}”`, () => setState({ search: '', page: 1 }));
   if (state.new) chip('New arrivals', () => setState({ new: false, page: 1 }));
   $('#active-filters').replaceChildren(...chips);
-  $('#clear-filters').hidden = chips.length === 0;
+  const fixedCategoryChip = isCategoryPage && category ? 1 : 0;
+  $('#clear-filters').hidden = chips.length === fixedCategoryChip && state.sort === 'newest';
   $('#mobile-filter-count').textContent = chips.length ? ` (${chips.length})` : '';
 }
 function buildFilters() {
@@ -163,7 +174,12 @@ function renderDirectory() {
 async function renderResults() {
   request?.abort(); request = new AbortController();
   const controller = request;
-  const state = readState(); updateControls(state);
+  const state = readState();
+  if (isCategoryPage && !state.category) {
+    setState({}, { replace: true });
+    return;
+  }
+  updateControls(state);
   grid.setAttribute('aria-busy', 'true'); skeletons(grid);
   $('#pagination').replaceChildren(); $('#result-count').textContent = 'Finding your next great gift…';
   const params = { sort: state.sort, page: state.page, per_page: 12 };
@@ -179,7 +195,7 @@ async function renderResults() {
       const first = (meta.page - 1) * meta.per_page + 1;
       $('#result-count').textContent = `Showing ${first}–${first + data.length - 1} of ${meta.total} gifts`;
     } else {
-      grid.replaceChildren(statusBox('No gifts found this time.', 'Try a different search or remove a filter to discover more.', button('Clear filters', allFilters)));
+      grid.replaceChildren(statusBox('No gifts found this time.', 'Try a different search or remove a filter to discover more.', button('Clear filters', clearFilters)));
       $('#result-count').textContent = '0 gifts found';
     }
     $('#pagination').replaceChildren(pagination(meta, page => setState({ page }, { scroll: true })));
@@ -187,12 +203,18 @@ async function renderResults() {
     if (controller.signal.aborted) return;
     const isPageError = error.status === 404 && error.meta?.total_pages > 0;
     $('#result-count').textContent = 'Products unavailable';
-    grid.replaceChildren(statusBox(isPageError ? 'This page doesn’t exist.' : error.status === 404 ? 'Collection not found.' : 'We couldn’t load the gifts.', isPageError ? 'Return to the first page of these results.' : error.message, button(isPageError ? 'Go to first page' : 'Try again', () => isPageError ? setState({ page: 1 }, { replace: true }) : renderResults())));
+    if (isPageError) {
+      grid.replaceChildren(statusBox('This page doesn’t exist.', 'Return to the first page of these results.', button('Go to first page', () => setState({ page: 1 }, { replace: true }))));
+    } else if (error.status === 404) {
+      grid.replaceChildren(statusBox('Filter unavailable', error.message, button('Clear filters', clearFilters)));
+    } else {
+      grid.replaceChildren(statusBox('We couldn’t load the gifts.', error.message, button('Try again', renderResults)));
+    }
   } finally { if (!controller.signal.aborted) grid.setAttribute('aria-busy', 'false'); }
 }
 $('#search-form').addEventListener('submit', e => { e.preventDefault(); setState({ search: $('#product-search').value.trim(), page: 1 }); });
 $('#sort').addEventListener('change', e => setState({ sort: e.target.value, page: 1 }));
-$('#clear-filters').addEventListener('click', allFilters);
+$('#clear-filters').addEventListener('click', clearFilters);
 $('#category-search').addEventListener('input', e => {
   const value = e.target.value.trim().toLowerCase();
   $$('.filter-option', $('#category-options')).forEach(label => { label.hidden = !label.textContent.toLowerCase().includes(value); });
