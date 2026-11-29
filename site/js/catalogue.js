@@ -4,8 +4,34 @@ import { ProductCard, showProductPreview } from './product-card.js';
 const isCategoryPage = document.body.dataset.page === 'category';
 const grid = $('#product-grid');
 let categories = [], brands = [], images = {}, request, filterReturnFocus;
-const shortNames = ['Eco-friendly', 'Technology', 'Drinkware', 'Office & writing', 'Apparel', 'Exhibition', 'Gift sets', 'Awards', 'Travel & bags', 'Accessories', 'Giveaways', 'Seasonal gifts', 'Safety & tools', 'Custom gifts', 'Active lifestyle', 'Bottled water'];
-const categoryImages = ['recycled-cotton-tote', 'wireless-charging-pad', 'matte-steel-bottle', 'hardcover-journal', 'classic-polo-shirt', 'round-button-badge', 'executive-stationery-set', 'walnut-plaque', 'cabin-duffel', 'leather-card-holder', 'round-stress-ball', 'year-end-celebration-box', 'reflective-safety-vest', 'photo-frame-with-plate', 'gym-drawstring-bag', 'still-water-labelled-case'];
+const covers = {
+  'eco-friendly-and-sustainable-gifts': 'bamboo-desk-organiser', technology: '14-inch-laptop-sleeve',
+  'drinkware-and-tableware': 'glass-carafe-set', 'office-essentials-and-writing-instruments': 'hardcover-journal',
+  'apparel-and-headwear': 'classic-polo-shirt', 'exhibition-and-conference': 'lanyard-and-badge-set',
+  'combination-gift-sets': 'welcome-desk-set', awards: 'crystal-rectangle-award', 'travel-gear-and-bags': 'cabin-duffel',
+  'personal-accessories': 'rfid-passport-wallet', 'promotional-giveaways': 'stylus-keyring',
+  'thematic-and-seasonal-gifts': 'year-end-celebration-box', 'safety-gear-and-utility-tools': 'reflective-safety-vest',
+  'customized-gifts': 'engraved-metal-card', 'active-lifestyle-and-sports-gear': 'stainless-sports-bottle', 'custom-bottled-water': 'sparkling-water-labelled-case'
+};
+const categoryLabels = {
+  'eco-friendly-and-sustainable-gifts': 'Eco-friendly gifts', 'drinkware-and-tableware': 'Drinkware & tableware',
+  'office-essentials-and-writing-instruments': 'Office & writing', 'apparel-and-headwear': 'Apparel & headwear',
+  'exhibition-and-conference': 'Exhibition & conference', 'combination-gift-sets': 'Gift sets',
+  'travel-gear-and-bags': 'Travel & bags', 'thematic-and-seasonal-gifts': 'Seasonal gifts',
+  'safety-gear-and-utility-tools': 'Safety & tools', 'active-lifestyle-and-sports-gear': 'Active lifestyle'
+};
+let directoryProducts = [], picked = '', expandedChips = false;
+const compactDirectory = matchMedia('(max-width: 700px)');
+compactDirectory.addEventListener('change', () => { if ($('#directory') && categories.length) renderDirectory(); });
+function resultsMode() {
+  return isCategoryPage || location.hash === '#catalogue' || new URLSearchParams(location.search).size > 0;
+}
+function updateView() {
+  const listing = resultsMode();
+  if ($('#directory')) $('#directory').hidden = listing;
+  $('#catalogue').hidden = !listing;
+  if (listing) renderResults();
+}
 function readState() {
   const params = new URLSearchParams(location.search);
   const page = Number(params.get('page') || 1);
@@ -23,8 +49,8 @@ function setState(changes, { replace = false, scroll = false } = {}) {
   if (state.sort !== 'newest') params.set('sort', state.sort);
   if (state.new) params.set('new', '1');
   if (state.page > 1) params.set('page', state.page);
-  history[replace ? 'replaceState' : 'pushState']({}, '', `${location.pathname}${params.size ? '?' + params : ''}${scroll ? '#catalogue' : location.hash}`);
-  renderResults();
+  history[replace ? 'replaceState' : 'pushState']({}, '', `${location.pathname}${params.size ? '?' + params : ''}${scroll || !isCategoryPage ? '#catalogue' : location.hash}`);
+  updateView();
   if (scroll) $('#catalogue').scrollIntoView({ behavior: 'smooth' });
 }
 function allFilters() { setState({ category: '', brand: [], search: '', sort: 'newest', page: 1, new: false }); }
@@ -32,7 +58,6 @@ function selectedCategory(state) { return categories.find(c => c.slug === state.
 function updateControls(state) {
   $('#product-search').value = state.search;
   $('#sort').value = state.sort;
-  $('#new-only').checked = state.new;
   $$('[name="category"]').forEach(input => { input.checked = input.value === state.category || (selectedCategory(state)?.slug === input.value); });
   $$('[name="brand"]').forEach(input => { input.checked = state.brand.includes(input.value); });
   const category = selectedCategory(state);
@@ -40,10 +65,6 @@ function updateControls(state) {
   $('#catalogue-heading').textContent = title;
   document.title = `${title} | Alqoud Gifts`;
   $('#breadcrumb-current').textContent = title;
-  if (isCategoryPage) {
-    $('#hero-title').textContent = category?.name || (state.category ? 'Find your next great gift.' : 'All products');
-    $('#hero-description').textContent = category?.description || 'Explore thoughtful gifts and branded essentials for every business occasion.';
-  }
   const chips = [];
   const chip = (text, remove) => { const b = button(`${text} ×`, remove, 'filter-chip'); b.setAttribute('aria-label', `Remove ${text} filter`); chips.push(b); };
   if (state.category) chip(category?.name || state.category, () => setState({ category: '', page: 1 }));
@@ -66,12 +87,70 @@ function buildFilters() {
   }
   categoryList.replaceChildren(option('category', '', 'All products', categories.reduce((n, c) => n + c.product_count, 0), 'radio'), ...categories.map(c => option('category', c.slug, c.name, c.product_count, 'radio')));
   $('#brand-options').replaceChildren(...brands.map(b => option('brand', b.slug, b.name, b.product_count, 'checkbox')));
-  const collectionGrid = $('#collection-grid');
-  collectionGrid.replaceChildren(...categories.map(category => {
-    const seedIndex = Number(category.id) - 1;
-    const entry = images[categoryImages[seedIndex]];
-    return el('a', { class: 'collection-card', href: categoryURL(category.slug), title: category.name }, imageNode(entry?.image || category.image, '', '', seedIndex < 6), el('span', { text: shortNames[seedIndex] || category.name }), el('small', { text: `${category.product_count} gifts` }));
-  }));
+}
+
+async function loadDirectory() {
+  const grid = $('#collection-grid');
+  grid.setAttribute('aria-busy', 'true');
+  try {
+    const products = [];
+    let page = 1, lastPage = 1;
+    do {
+      const batch = await api('products.php', { page, per_page: 48 });
+      products.push(...batch.data);
+      lastPage = batch.meta.total_pages;
+    } while (++page <= lastPage);
+    directoryProducts = products;
+    renderDirectory();
+  } catch (error) {
+    grid.replaceChildren(statusBox('Categories unavailable', error.message, button('Try again', loadDirectory)));
+  } finally { grid.setAttribute('aria-busy', 'false'); }
+}
+
+function renderDirectory() {
+  const term = $('#collection-search').value.trim().toLocaleLowerCase();
+  const pills = $('#category-jumps');
+  function pill(label, slug) {
+    const item = button(label, () => {
+      picked = slug;
+      renderDirectory();
+      Array.from(pills.children).find(child => child.getAttribute('aria-pressed') === 'true')?.focus();
+    }, 'category-pill');
+    item.setAttribute('aria-pressed', String(picked === slug));
+    return item;
+  }
+  const limit = compactDirectory.matches ? 3 : 6;
+  const visible = expandedChips ? categories : categories.slice(0, limit);
+  pills.replaceChildren(pill('All', ''), ...visible.map(c => pill(categoryLabels[c.slug] || c.name, c.slug)));
+  if (categories.length > limit) {
+    const more = button(expandedChips ? 'Fewer categories' : 'More categories', () => {
+      expandedChips = !expandedChips;
+      if (!expandedChips && !categories.slice(0, limit).some(c => c.slug === picked)) picked = '';
+      renderDirectory();
+      pills.lastElementChild.focus();
+    }, 'category-more');
+    more.setAttribute('aria-expanded', String(expandedChips)); pills.append(more);
+  }
+  const cards = [];
+  for (const category of categories) {
+    if (picked && category.slug !== picked) continue;
+    const members = directoryProducts.filter(p => p.category?.slug === category.slug);
+    const title = categoryLabels[category.slug] || category.name;
+    const categoryMatch = (title + ' ' + category.name).toLowerCase().includes(term);
+    const matches = categoryMatch ? members : members.filter(p => (p.name + ' ' + p.sku).toLowerCase().includes(term));
+    if (!categoryMatch && !matches.length) continue;
+    const cover = matches.find(p => p.slug === covers[category.slug]) || matches[0];
+    const categoryHref = categoryURL(category.slug);
+    const list = el('ul', { class: 'directory-products' }, ...matches.slice(0, 4).map(p =>
+      el('li', {}, el('a', { href: 'product-link.php?slug=' + encodeURIComponent(p.slug) }, p.name, el('span', { 'aria-hidden': 'true', text: '›' })))));
+    const card = el('article', { class: 'directory-card' });
+    if (cover) card.append(el('a', { class: 'directory-photo', href: categoryHref, 'aria-label': title }, imageNode(images[cover.slug]?.image || cover.image, '', '', cards.length < 3)));
+    card.append(el('div', { class: 'directory-details' }, el('h3', {}, el('a', { href: categoryHref, text: title })), list,
+      el('a', { class: 'view-category', href: categoryHref, 'aria-label': 'View all ' + title }, 'View all', el('span', { 'aria-hidden': 'true', text: ' →' }))));
+    cards.push(card);
+  }
+  $('#collection-grid').replaceChildren(...cards);
+  $('#collection-empty').hidden = cards.length > 0;
 }
 async function renderResults() {
   request?.abort(); request = new AbortController();
@@ -105,26 +184,14 @@ async function renderResults() {
 }
 $('#search-form').addEventListener('submit', e => { e.preventDefault(); setState({ search: $('#product-search').value.trim(), page: 1 }); });
 $('#sort').addEventListener('change', e => setState({ sort: e.target.value, page: 1 }));
-$('#new-only').addEventListener('change', e => setState({ new: e.target.checked, page: 1 }));
 $('#clear-filters').addEventListener('click', allFilters);
 $('#category-search').addEventListener('input', e => {
   const value = e.target.value.trim().toLowerCase();
   $$('.filter-option', $('#category-options')).forEach(label => { label.hidden = !label.textContent.toLowerCase().includes(value); });
   $('#category-no-match').hidden = $$('.filter-option', $('#category-options')).some(label => !label.hidden);
 });
-$('#collection-search').addEventListener('input', e => {
-  const term = e.target.value.trim().toLowerCase();
-  $$('.collection-card').forEach((card, i) => { card.hidden = !`${categories[i]?.name} ${categories[i]?.description}`.toLowerCase().includes(term); });
-  $('#collection-empty').hidden = $$('.collection-card').some(card => !card.hidden);
-  $('#collections').classList.toggle('is-searching', !!term);
-});
-$('#all-collections').addEventListener('click', event => {
-  const opened = $('#collections').classList.toggle('expanded');
-  event.currentTarget.setAttribute('aria-expanded', String(opened));
-  event.currentTarget.textContent = opened ? 'Show fewer collections' : 'See all collections';
-  $('.collection-search').hidden = !opened;
-  if (!opened) { $('#collection-search').value = ''; $('#collection-search').dispatchEvent(new Event('input')); }
-});
+$('#collection-search')?.addEventListener('input', () => { picked = ''; renderDirectory(); });
+$('#reset-directory')?.addEventListener('click', () => { $('#collection-search').value = ''; picked = ''; renderDirectory(); $('#collection-search').focus(); });
 const sidebar = $('#filter-sidebar');
 function closeFilters() { sidebar.classList.remove('is-open'); $('#filter-overlay').hidden = true; document.body.classList.remove('filters-open'); $('#mobile-filters').setAttribute('aria-expanded', 'false'); filterReturnFocus?.focus(); }
 $('#mobile-filters').addEventListener('click', e => { filterReturnFocus = e.currentTarget; sidebar.classList.add('is-open'); $('#filter-overlay').hidden = false; document.body.classList.add('filters-open'); e.currentTarget.setAttribute('aria-expanded', 'true'); $('#close-filters').focus(); });
@@ -141,26 +208,30 @@ document.addEventListener('keydown', event => {
   }
 });
 const desktop = matchMedia('(min-width: 1001px)'); desktop.addEventListener('change', e => { if (e.matches && sidebar.classList.contains('is-open')) closeFilters(); });
-window.addEventListener('popstate', renderResults);
+window.addEventListener('popstate', updateView);
+window.addEventListener('hashchange', updateView);
 async function initialise() {
   try {
     const [cats, brandData, assets] = await Promise.all([api('categories.php'), api('brands.php'), imageManifest()]);
     categories = cats.data; brands = brandData.data; images = assets;
     buildFilters();
-    if (isCategoryPage && !new URLSearchParams(location.search).get('slug')) $('#hero-description').textContent = 'Choose a collection below to find the right gifts.';
-    await renderResults();
+    if (!isCategoryPage) loadDirectory();
+    updateView();
     const previewSlug = new URLSearchParams(location.search).get('preview');
     if (previewSlug) {
       const url = new URL(location.href);
       url.searchParams.delete('preview');
+      if (!isCategoryPage) url.hash = 'catalogue';
       history.replaceState({}, '', url);
       showProductPreview({ slug: previewSlug, name: 'Product' }, images, $('#product-search'));
     }
   } catch (error) {
+    if ($('#directory')) $('#directory').hidden = resultsMode();
+    $('#catalogue').hidden = !resultsMode();
     $('#result-count').textContent = 'Catalogue unavailable';
     grid.setAttribute('aria-busy', 'false');
     grid.replaceChildren(statusBox('The catalogue is taking a moment.', error.message, button('Try again', initialise)));
-    $('#collection-grid').replaceChildren(el('p', { class: 'muted', text: 'Collections will appear when the catalogue is available.' }));
+    $('#collection-grid')?.replaceChildren(statusBox('Categories unavailable', error.message, button('Try again', initialise)));
   }
 }
 initialise();

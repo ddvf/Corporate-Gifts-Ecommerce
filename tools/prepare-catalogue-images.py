@@ -1,127 +1,91 @@
-"""Extract real catalogue images and create restrained, web-sized enhancements.
+"""Rebuild the catalogue photographs from the supplier PDF and the shipped manifest.
 
-Run with PyMuPDF and Pillow installed. All inputs/outputs default to G:\\Work.
-This never modifies the supplied PDF or invents image detail.
+Needs Pillow, PyMuPDF and Real-ESRGAN ncnn Vulkan (x4plus model).
+The generated illustrations and the bamboo reconstruction ship as finished assets.
 """
-from pathlib import Path
 import argparse
 import json
-import shutil
+import os
+from pathlib import Path
+import subprocess
+
 import pymupdf
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageOps
 
-ROOT = Path(__file__).resolve().parents[1]
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--pdf', type=Path, default=Path('G:/Work/QF CG V1.pdf'))
-parser.add_argument('--archive', type=Path, default=Path('G:/Work/catalogue-assets'))
-args = parser.parse_args()
-PDF, ARCHIVE = args.pdf, args.archive
-OUT = ROOT / 'site/assets/catalogue'
-OUT.mkdir(parents=True, exist_ok=True)
-(ARCHIVE / 'originals').mkdir(parents=True, exist_ok=True)
+SITE = Path(__file__).resolve().parents[1] / "site"
+EDITORIAL = {"sustainable-gifting", "logo-placement", "conference-merchandise"}
+FULL_BLEED = EDITORIAL | {"celebration-lapel-pin-set"}
 
-# Database slugs mapped to actual catalogue photographs. These are style
-# references, not a claim that the sample database specifications match exactly.
-SOURCES = {
-    'brass-ballpoint-pen': (67, 5676),
-    'rfid-passport-wallet': (165, 13913),
-    'reflective-safety-vest': (178, 14880),
-    'cotton-cap': (179, 14938),
-    'lanyard-and-badge-set': (206, 17796),
-    'retractable-banner-stand': (270, 21882),
-    'recycled-cotton-tote': (104, 8876),
-    'bamboo-desk-organiser': (14, 897),
-    'cork-notebook-set': (238, 19780),
-    'wireless-charging-pad': (11, 664),
-    'metal-usb-flash-drive': (40, 2770),
-    'mini-bluetooth-speaker': (19, 1238),
-    'matte-steel-bottle': (124, 10748),
-    'ceramic-mug': (137, 12060),
-    'double-wall-tumbler': (132, 11642),
-    'hardcover-journal': (86, 7161),
-    'classic-polo-shirt': (176, 14783),
-    'welcome-desk-set': (244, 20048),
-    'traveller-gift-box': (248, 20395),
-    'executive-stationery-set': (244, 20106),
-    'walnut-plaque': (232, 19376),
-    'leather-card-holder': (163, 13787),
-    'round-button-badge': (161, 13601),
-    'round-stress-ball': (166, 13944),
-    'year-end-celebration-box': (248, 20368),
-    'celebration-lapel-pin-set': (184, 15343),
-    'photo-frame-with-plate': (170, 14148),
-    'gym-drawstring-bag': (115, 9933),
-    'stainless-sports-bottle': (128, 11242),
-}
 
-doc = pymupdf.open(PDF)
-manifest_file = ROOT / 'site/assets/catalogue-manifest.json'
-previous = json.loads(manifest_file.read_text(encoding='utf-8')) if manifest_file.exists() else {}
-# Studio illustrations ship with the site and can be reused without Blender.
-manifest = {key: item for key, item in previous.items() if item['kind'] == 'studio-mockup'
-            and (ROOT / 'site' / item['image']).is_file()}
+def original(document, record):
+    xref = record["xref"]
+    entry = next(row for row in document[record["page"] - 1].get_images() if row[0] == xref)
+    pixels = pymupdf.Pixmap(document, xref)
+    if pixels.colorspace.n != 3:
+        pixels = pymupdf.Pixmap(pymupdf.csRGB, pixels)
+    image = Image.frombytes("RGBA" if pixels.alpha else "RGB", (pixels.width, pixels.height), pixels.samples)
+    if entry[1] and not pixels.alpha:
+        mask = pymupdf.Pixmap(document, entry[1])
+        alpha = Image.frombytes("L", (mask.width, mask.height), mask.samples)
+        image.putalpha(alpha.resize(image.size, Image.Resampling.LANCZOS))
+    image = image.convert("RGBA")
+    background = Image.new("RGBA", image.size, "white")
+    background.alpha_composite(image)
+    return background.convert("RGB")
 
-def extract(page, xref, filename, fit=False):
-    image_info = next(x for x in doc[page - 1].get_images() if x[0] == xref)
-    pix = pymupdf.Pixmap(doc, xref)
-    if pix.colorspace and pix.colorspace.n != 3:
-        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-    mode = 'RGBA' if pix.alpha else 'RGB'
-    image = Image.frombytes(mode, (pix.width, pix.height), pix.samples)
-    if image_info[1] and not pix.alpha:
-        mask_pix = pymupdf.Pixmap(doc, image_info[1])
-        mask = Image.frombytes('L', (mask_pix.width, mask_pix.height), mask_pix.samples)
-        if mask.size != image.size:
-            mask = mask.resize(image.size, Image.Resampling.LANCZOS)
-        image.putalpha(mask)
-    original = ARCHIVE / 'originals' / f'p{page:03d}-x{xref}.png'
-    image.save(original)
-    if image.mode == 'RGBA':
-        white = Image.new('RGBA', image.size, 'white')
-        white.alpha_composite(image)
-        image = white.convert('RGB')
-    else:
-        image = image.convert('RGB')
-    # Limit enlargement to 4x: avoid claiming recovered detail from tiny sources.
-    scale = min(4, 1000 / max(image.size))
-    enhanced = image.resize(tuple(round(v * scale) for v in image.size), Image.Resampling.LANCZOS)
-    enhanced = enhanced.filter(ImageFilter.UnsharpMask(radius=1.1, percent=85, threshold=4))
-    if fit:
-        width = min(1000, enhanced.width, round(enhanced.height * 1.5))
-        enhanced = ImageOps.fit(enhanced, (width, round(width / 1.5)), method=Image.Resampling.LANCZOS)
-    else:
-        enhanced.thumbnail((780, 780), Image.Resampling.LANCZOS)
-        canvas = Image.new('RGB', (900, 900), 'white')
-        canvas.paste(enhanced, ((900-enhanced.width)//2, (900-enhanced.height)//2))
-        enhanced = canvas
-    enhanced.save(OUT / filename, 'WEBP', quality=88, method=6)
-    return {'image': f'assets/catalogue/{filename}', 'page': page, 'xref': xref,
-            'source_width': image.width, 'source_height': image.height,
-            'kind': 'catalogue-reference'}
 
-for slug, (page, xref) in SOURCES.items():
-    manifest[slug] = extract(page, xref, f'{slug}.webp')
+def frame(image, slug):
+    if slug in FULL_BLEED:
+        size = (1000, 667) if slug in EDITORIAL else (900, 900)
+        return ImageOps.fit(image, size, method=Image.Resampling.LANCZOS)
+    difference = ImageChops.difference(image, Image.new("RGB", image.size, "white"))
+    red, green, blue = difference.split()
+    bounds = ImageChops.lighter(ImageChops.lighter(red, green), blue).point(lambda value: 255 if value > 13 else 0).getbbox()
+    if bounds:
+        left, top, right, bottom = bounds
+        image = image.crop((max(0, left-5), max(0, top-5), min(image.width, right+5), min(image.height, bottom+5)))
+    size = (960, 640) if slug == "choose-gifts" else (1080, 1080) if slug in {"crystal-rectangle-award", "cabin-duffel"} else (900, 900)
+    canvas = Image.new("RGB", size, "white")
+    item = ImageOps.contain(image, tuple(round(x * .90) for x in size), method=Image.Resampling.LANCZOS)
+    canvas.paste(item, ((size[0] - item.width) // 2, (size[1] - item.height) // 2))
+    return canvas
 
-# Editorial photography also comes from the user's catalogue.
-editorial = {
-    'sustainable-gifting': (104, 8884),
-    'logo-placement': (67, 5655),
-    'conference-merchandise': (205, 17686),
-    'choose-gifts': (238, 19780),
-}
-for key, (page, xref) in editorial.items():
-    manifest[key] = extract(page, xref, f'{key}.webp', fit=True)
 
-manifest['welcome-kits'] = {'image': 'assets/catalogue/hero.webp', 'kind': 'editorial-illustration'}
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf", type=Path, default=Path("G:/Work/QF CG V1.pdf"))
+    parser.add_argument("--archive", type=Path, default=Path("G:/Work/catalogue-assets/neural-rebuild"))
+    parser.add_argument("--upscaler", type=Path, default=Path("G:/Work/tools/super-resolution/realesrgan-ncnn-vulkan.exe"))
+    parser.add_argument("--only", nargs="+", help="Rebuild only the specified output slugs")
+    args = parser.parse_args()
+    inputs, masters, temp = (args.archive / name for name in ("inputs", "masters", "temp"))
+    for directory in (inputs, masters, temp):
+        directory.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((SITE / "assets/catalogue-manifest.json").read_text(encoding="utf-8"))
+    photos = {slug: row for slug, row in manifest.items() if row["kind"] == "catalogue-reference"}
+    for row in manifest.values():
+        for extra in row.get("gallery", []):
+            if extra["kind"] == "catalogue-reference":
+                photos[Path(extra["image"]).stem] = extra
+    if args.only:
+        photos = {slug: photos[slug] for slug in args.only}
+    with pymupdf.open(args.pdf) as document:
+        for slug, record in photos.items():
+            original(document, record).save(inputs / (slug + ".png"))
+    environment = dict(os.environ, TEMP=str(temp), TMP=str(temp), CUDA_CACHE_PATH=str(temp))
+    subprocess.run([str(args.upscaler), "-i", str(inputs), "-o", str(masters), "-m", str(args.upscaler.parent / "models"),
+                    "-n", "realesrgan-x4plus", "-s", "4", "-t", "128", "-j", "1:1:1", "-f", "png"],
+                   env=environment, check=True)
+    for slug, record in photos.items():
+        with Image.open(masters / (slug + ".png")) as master:
+            if master.size != (4 * record["source_width"], 4 * record["source_height"]):
+                raise ValueError(f"Wrong upscale dimensions for {slug}")
+            target = SITE / record["image"]
+            staged = target.with_suffix(".tmp")
+            frame(master.convert("RGB"), slug).save(staged, "WEBP", quality=94, method=6)
+            staged.replace(target)
+    print(f"Prepared {len(photos)} photographs.")
 
-for path in sorted((ARCHIVE / 'renders').glob('*.webp')):
-    shutil.copy2(path, OUT / path.name)
-    manifest[path.stem] = {'image': f'assets/catalogue/{path.name}', 'kind': 'studio-mockup'}
 
-manifest_file.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-(ARCHIVE / 'enhancement-notes.json').write_text(json.dumps({
-    'source': str(PDF), 'method': 'Original embedded image extraction; white alpha compositing; Lanczos resampling up to 4x; restrained unsharp mask; WebP export.',
-    'limitations': 'Catalogue photos illustrate available styles. Studio mockups illustrate sample records without suitable catalogue photos.',
-    'images': manifest,
-}, indent=2), encoding='utf-8')
-print(f'Prepared {len(manifest)} catalogue images in {OUT}')
+if __name__ == "__main__":
+    main()

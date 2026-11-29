@@ -67,14 +67,14 @@ async function loadPost() {
     if (!slug) throw Object.assign(new Error('Choose a story from the journal.'), { status: 404 });
     const { data } = await api('blog-post.php', { slug });
     document.title = data.title + ' | Alqoud Gifts';
-    const title = el('header', { class: 'article-intro' }, el('p', { class: 'eyebrow', text: 'The gifting journal' }), el('h1', { text: data.title }), el('p', { class: 'standfirst', text: data.excerpt }), byline(data));
+    const title = el('header', { class: 'article-intro' }, el('p', { class: 'eyebrow', text: 'Alqoud Blog' }), el('h1', { text: data.title }), el('p', { class: 'standfirst', text: data.excerpt }), byline(data));
     const body = el('div', { class: 'article-body' });
     for (const para of data.content.split(/\r?\n\s*\r?\n/).filter(Boolean)) body.append(el('p', { text: para }));
     article.replaceChildren(title, imageNode(photo(data), '', 'article-photo', true), body,
-      el('nav', { class: 'article-nav', 'aria-label': 'After the article' }, textLink('Back to the journal', 'blog.html'), textLink('Browse gifts', 'all-products.html')));
+      el('nav', { class: 'article-nav', 'aria-label': 'After the article' }, textLink('Back to the blog', 'blog.html'), textLink('Browse gifts', 'all-products.html')));
   } catch (error) {
     const unavailable = error.status === 404 || error.status === 400;
-    article.replaceChildren(statusBox(unavailable ? 'Article not found' : 'Article unavailable', error.message, unavailable ? textLink('Back to the journal', 'blog.html') : button('Try again', loadPost)));
+    article.replaceChildren(statusBox(unavailable ? 'Article not found' : 'Article unavailable', error.message, unavailable ? textLink('Back to the blog', 'blog.html') : button('Try again', loadPost)));
   } finally { article.setAttribute('aria-busy', 'false'); }
 }
 if (document.body.dataset.page === 'post') loadPost();

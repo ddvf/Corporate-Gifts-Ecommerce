@@ -1,47 +1,63 @@
 {
   "14-inch-laptop-sleeve": {
-    "image": "assets/catalogue/14-inch-laptop-sleeve.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/14-inch-laptop-sleeve.webp"
   },
   "cabin-duffel": {
-    "image": "assets/catalogue/cabin-duffel.webp",
-    "kind": "studio-mockup"
+    "kind": "catalogue-reference",
+    "page": 114,
+    "xref": 9751,
+    "source_width": 297,
+    "source_height": 157,
+    "source": "QF CG V1.pdf",
+    "supplier_code": "SB-09",
+    "note": "35 litre class, shoe pocket; pictured gray/black, unlike listed black or olive variants",
+    "enhancement": "Real-ESRGAN x4plus",
+    "image": "assets/catalogue/cabin-duffel.webp"
   },
   "compact-umbrella": {
-    "image": "assets/catalogue/compact-umbrella.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/compact-umbrella.webp"
   },
   "crystal-rectangle-award": {
-    "image": "assets/catalogue/crystal-rectangle-award.webp",
-    "kind": "studio-mockup"
+    "kind": "catalogue-reference",
+    "page": 229,
+    "xref": 19192,
+    "source_width": 162,
+    "source_height": 217,
+    "source": "QF CG V1.pdf",
+    "supplier_code": "211",
+    "note": "Inclined rectangular crystal with integrated foot",
+    "enhancement": "Real-ESRGAN x4plus",
+    "image": "assets/catalogue/crystal-rectangle-award.webp"
   },
   "engraved-metal-card": {
-    "image": "assets/catalogue/engraved-metal-card.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/engraved-metal-card.webp"
   },
   "fleece-zip-jacket": {
-    "image": "assets/catalogue/fleece-zip-jacket.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/fleece-zip-jacket.webp"
   },
   "glass-carafe-set": {
-    "image": "assets/catalogue/glass-carafe-set.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/glass-carafe-set.webp"
   },
   "multi-tool-keychain": {
-    "image": "assets/catalogue/multi-tool-keychain.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/multi-tool-keychain.webp"
   },
   "sparkling-water-labelled-case": {
-    "image": "assets/catalogue/sparkling-water-labelled-case.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/sparkling-water-labelled-case.webp"
   },
   "still-water-labelled-case": {
-    "image": "assets/catalogue/still-water-labelled-case.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/still-water-labelled-case.webp"
   },
   "stylus-keyring": {
-    "image": "assets/catalogue/stylus-keyring.webp",
-    "kind": "studio-mockup"
+    "kind": "photographic-illustration",
+    "image": "assets/catalogue/stylus-keyring.webp"
   },
   "brass-ballpoint-pen": {
     "image": "assets/catalogue/brass-ballpoint-pen.webp",
@@ -49,7 +65,8 @@
     "xref": 5676,
     "source_width": 211,
     "source_height": 109,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "rfid-passport-wallet": {
     "image": "assets/catalogue/rfid-passport-wallet.webp",
@@ -57,7 +74,8 @@
     "xref": 13913,
     "source_width": 152,
     "source_height": 208,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "reflective-safety-vest": {
     "image": "assets/catalogue/reflective-safety-vest.webp",
@@ -65,7 +83,8 @@
     "xref": 14880,
     "source_width": 198,
     "source_height": 291,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "cotton-cap": {
     "image": "assets/catalogue/cotton-cap.webp",
@@ -73,7 +92,8 @@
     "xref": 14938,
     "source_width": 208,
     "source_height": 121,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "lanyard-and-badge-set": {
     "image": "assets/catalogue/lanyard-and-badge-set.webp",
@@ -81,7 +101,8 @@
     "xref": 17796,
     "source_width": 387,
     "source_height": 280,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "retractable-banner-stand": {
     "image": "assets/catalogue/retractable-banner-stand.webp",
@@ -89,7 +110,8 @@
     "xref": 21882,
     "source_width": 116,
     "source_height": 284,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "recycled-cotton-tote": {
     "image": "assets/catalogue/recycled-cotton-tote.webp",
@@ -97,15 +119,45 @@
     "xref": 8876,
     "source_width": 233,
     "source_height": 409,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "bamboo-desk-organiser": {
-    "image": "assets/catalogue/bamboo-desk-organiser.webp",
+    "kind": "catalogue-reconstruction",
     "page": 14,
     "xref": 897,
-    "source_width": 144,
-    "source_height": 131,
-    "kind": "catalogue-reference"
+    "reference_xrefs": [
+      897,
+      900
+    ],
+    "image": "assets/catalogue/bamboo-desk-organiser.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "kind": "catalogue-reconstruction",
+        "image": "assets/catalogue/bamboo-desk-organiser.webp"
+      },
+      {
+        "label": "Catalogue photo",
+        "kind": "catalogue-reference",
+        "image": "assets/catalogue/bamboo-desk-organiser-original.webp",
+        "page": 14,
+        "xref": 897,
+        "source_width": 144,
+        "source_height": 131,
+        "enhancement": "Real-ESRGAN x4plus"
+      },
+      {
+        "label": "In use",
+        "kind": "catalogue-reference",
+        "image": "assets/catalogue/bamboo-desk-organiser-in-use.webp",
+        "page": 14,
+        "xref": 900,
+        "source_width": 263,
+        "source_height": 261,
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ]
   },
   "cork-notebook-set": {
     "image": "assets/catalogue/cork-notebook-set.webp",
@@ -113,7 +165,8 @@
     "xref": 19780,
     "source_width": 240,
     "source_height": 212,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "wireless-charging-pad": {
     "image": "assets/catalogue/wireless-charging-pad.webp",
@@ -121,7 +174,8 @@
     "xref": 664,
     "source_width": 280,
     "source_height": 233,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "metal-usb-flash-drive": {
     "image": "assets/catalogue/metal-usb-flash-drive.webp",
@@ -129,7 +183,8 @@
     "xref": 2770,
     "source_width": 225,
     "source_height": 163,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "mini-bluetooth-speaker": {
     "image": "assets/catalogue/mini-bluetooth-speaker.webp",
@@ -137,7 +192,8 @@
     "xref": 1238,
     "source_width": 246,
     "source_height": 289,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "matte-steel-bottle": {
     "image": "assets/catalogue/matte-steel-bottle.webp",
@@ -145,7 +201,8 @@
     "xref": 10748,
     "source_width": 246,
     "source_height": 500,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "ceramic-mug": {
     "image": "assets/catalogue/ceramic-mug.webp",
@@ -153,7 +210,8 @@
     "xref": 12060,
     "source_width": 170,
     "source_height": 160,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "double-wall-tumbler": {
     "image": "assets/catalogue/double-wall-tumbler.webp",
@@ -161,7 +219,8 @@
     "xref": 11642,
     "source_width": 126,
     "source_height": 254,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "hardcover-journal": {
     "image": "assets/catalogue/hardcover-journal.webp",
@@ -169,7 +228,8 @@
     "xref": 7161,
     "source_width": 221,
     "source_height": 403,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "classic-polo-shirt": {
     "image": "assets/catalogue/classic-polo-shirt.webp",
@@ -177,7 +237,8 @@
     "xref": 14783,
     "source_width": 235,
     "source_height": 267,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "welcome-desk-set": {
     "image": "assets/catalogue/welcome-desk-set.webp",
@@ -185,7 +246,8 @@
     "xref": 20048,
     "source_width": 212,
     "source_height": 236,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "traveller-gift-box": {
     "image": "assets/catalogue/traveller-gift-box.webp",
@@ -193,7 +255,8 @@
     "xref": 20395,
     "source_width": 266,
     "source_height": 266,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "executive-stationery-set": {
     "image": "assets/catalogue/executive-stationery-set.webp",
@@ -201,7 +264,8 @@
     "xref": 20106,
     "source_width": 238,
     "source_height": 212,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "walnut-plaque": {
     "image": "assets/catalogue/walnut-plaque.webp",
@@ -209,7 +273,8 @@
     "xref": 19376,
     "source_width": 102,
     "source_height": 127,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "leather-card-holder": {
     "image": "assets/catalogue/leather-card-holder.webp",
@@ -217,7 +282,8 @@
     "xref": 13787,
     "source_width": 276,
     "source_height": 151,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "round-button-badge": {
     "image": "assets/catalogue/round-button-badge.webp",
@@ -225,7 +291,8 @@
     "xref": 13601,
     "source_width": 206,
     "source_height": 206,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "round-stress-ball": {
     "image": "assets/catalogue/round-stress-ball.webp",
@@ -233,7 +300,8 @@
     "xref": 13944,
     "source_width": 606,
     "source_height": 310,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "year-end-celebration-box": {
     "image": "assets/catalogue/year-end-celebration-box.webp",
@@ -241,7 +309,8 @@
     "xref": 20368,
     "source_width": 266,
     "source_height": 266,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "celebration-lapel-pin-set": {
     "image": "assets/catalogue/celebration-lapel-pin-set.webp",
@@ -249,7 +318,8 @@
     "xref": 15343,
     "source_width": 252,
     "source_height": 252,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "photo-frame-with-plate": {
     "image": "assets/catalogue/photo-frame-with-plate.webp",
@@ -257,7 +327,8 @@
     "xref": 14148,
     "source_width": 335,
     "source_height": 335,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "gym-drawstring-bag": {
     "image": "assets/catalogue/gym-drawstring-bag.webp",
@@ -265,7 +336,8 @@
     "xref": 9933,
     "source_width": 303,
     "source_height": 223,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "stainless-sports-bottle": {
     "image": "assets/catalogue/stainless-sports-bottle.webp",
@@ -273,7 +345,8 @@
     "xref": 11242,
     "source_width": 503,
     "source_height": 569,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "sustainable-gifting": {
     "image": "assets/catalogue/sustainable-gifting.webp",
@@ -281,7 +354,8 @@
     "xref": 8884,
     "source_width": 252,
     "source_height": 252,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "logo-placement": {
     "image": "assets/catalogue/logo-placement.webp",
@@ -289,7 +363,8 @@
     "xref": 5655,
     "source_width": 341,
     "source_height": 281,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "conference-merchandise": {
     "image": "assets/catalogue/conference-merchandise.webp",
@@ -297,7 +372,8 @@
     "xref": 17686,
     "source_width": 595,
     "source_height": 426,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "choose-gifts": {
     "image": "assets/catalogue/choose-gifts.webp",
@@ -305,7 +381,8 @@
     "xref": 19780,
     "source_width": 240,
     "source_height": 212,
-    "kind": "catalogue-reference"
+    "kind": "catalogue-reference",
+    "enhancement": "Real-ESRGAN x4plus"
   },
   "welcome-kits": {
     "image": "assets/catalogue/hero.webp",
