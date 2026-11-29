@@ -5,11 +5,13 @@ function cartLink() {
 }
 
 /** Reusable product card for catalogue, category and home pages. */
-export function ProductCard(product, { images = {}, onQuickView = showProductPreview, detailPage = 'product.html' } = {}) {
+export function ProductCard(product, { images = {}, onQuickView = showProductPreview, eager = false, detailPage = 'product.html' } = {}) {
   const record = images[product.slug];
   const href = route(detailPage, { slug: product.slug });
   const card = el('article', { class: 'product-card', 'data-product-slug': product.slug });
-  const media = el('div', { class: 'product-media' }, el('a', { href, tabindex: '-1', 'aria-hidden': 'true' }, imageNode(record?.image || product.image, product.name)));
+  const media = el('div', { class: 'product-media' }, el('a', { href, tabindex: '-1', 'aria-hidden': 'true' }, imageNode(record?.image || product.image, product.name, '', eager, {
+    preview: record?.preview, sizes: '(max-width: 700px) 46vw, (max-width: 1000px) 23vw, (max-width: 1320px) 18vw, 235px'
+  })));
   const quickView = button('Quick view', () => onQuickView(product, images, quickView), 'quick-view');
   quickView.setAttribute('aria-label', `Quick view ${product.name}`);
   media.append(quickView);
@@ -36,13 +38,20 @@ export async function showProductPreview(product, images, opener) {
     const views = record?.gallery?.length ? [...record.gallery] : [initial];
     if (record?.logoPlacement) views.push({ ...initial, label: 'Logo placement', placement: record.logoPlacement });
     const picture = imageNode(views[0].image, data.name, 'preview-image', true);
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    picture.addEventListener('load', () => {
+      if (motion.matches && dialog.open) {
+        picture.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 170, easing: 'ease-out' });
+      }
+    });
     const zone = el('span', { class: 'imprint-zone', hidden: true, 'aria-hidden': 'true' });
     const note = el('p', { class: 'placement-note', hidden: true });
     const media = el('div', { class: 'preview-media' }, el('div', { class: 'photo-stage' }, picture, zone));
     const reference = el('p', { class: 'small item-reference' });
     const choices = el('div', { class: 'photo-choices', role: 'group', 'aria-label': 'Product photos' });
     function showView(view, index) {
-      picture.src = safeImage(view.image);
+      const url = safeImage(view.image);
+      if (picture.src !== url) picture.src = url;
       picture.alt = data.name + (views.length > 1 ? ' — ' + view.label : '');
       const guide = view.placement;
       zone.hidden = note.hidden = !guide;

@@ -2,6 +2,8 @@
 
 Sara's backend implementation for the Alqoud corporate-gifts website, including a MySQL product catalogue and six PHP API endpoints that return JSON responses.
 
+The catalogue, quick-view galleries and blog ship with their photographs in `site/assets/catalogue/`. The product, category and blog APIs return paths relative to `site/`. After the setup below, open `site/all-products.html` or `site/blog.html` through your PHP server. A normal clone of the branch containing these pages includes the images and card previews. [Catalogue integration](docs/sayed-pages.md)
+
 ## Requirements
 
 - XAMPP (or Laragon) with PHP and MySQL.
@@ -15,7 +17,7 @@ Sara's backend implementation for the Alqoud corporate-gifts website, including 
 3. Copy or clone this repository into a directory served by Apache, for example:
    - Windows: `C:\xampp\htdocs\Corporate-Gifts-Ecommerce`
    - macOS/Linux: `~/xampp/htdocs/Corporate-Gifts-Ecommerce`
-4. Keep the `site` and `api` folders at the repository root. The API files are under `api/`; the front-end pages will live under `site/`.
+4. Keep the `site` and `api` folders at the repository root. The API files are under `api/`; the front-end pages live under `site/`.
 5. Open the following URL (adjust the path if your repository has a different name):
 
    `http://localhost/Corporate-Gifts-Ecommerce/api/categories.php`
@@ -123,7 +125,7 @@ Example response:
       "name": "Eco-friendly and Sustainable Gifts",
       "slug": "eco-friendly-and-sustainable-gifts",
       "description": "Reusable and lower-waste gifts for teams that want practical merchandise.",
-      "image": "images/categories/eco-friendly-and-sustainable-gifts.jpg",
+      "image": "assets/catalogue/bamboo-desk-organiser.webp",
       "sort_order": 1,
       "product_count": 3
     }
@@ -207,7 +209,7 @@ Example successful response (abridged to one product):
       "price": "5.500",
       "currency": "BHD",
       "is_new": true,
-      "image": "images/products/matte-steel-bottle-1.jpg",
+      "image": "assets/catalogue/matte-steel-bottle.webp",
       "category": {
         "name": "Drinkware and Tableware",
         "slug": "drinkware-and-tableware"
@@ -294,7 +296,7 @@ Example response (abridged):
     "price": "5.500",
     "currency": "BHD",
     "is_new": true,
-    "image": "images/products/matte-steel-bottle-1.jpg",
+    "image": "assets/catalogue/matte-steel-bottle.webp",
     "category": {
       "name": "Drinkware and Tableware",
       "slug": "drinkware-and-tableware"
@@ -319,7 +321,7 @@ Example response (abridged):
     "images": [
       {
         "id": 15,
-        "path": "images/products/matte-steel-bottle-1.jpg",
+        "path": "assets/catalogue/matte-steel-bottle.webp",
         "alt": "Matte Steel Bottle, main view",
         "sort_order": 0,
         "is_primary": true
@@ -380,7 +382,7 @@ Example response (abridged to one post):
       "title": "Welcome kits for new employees",
       "slug": "welcome-kits-for-new-employees",
       "excerpt": "A practical first-week kit is more welcome than a single novelty item.",
-      "image": "images/blog/welcome-kits.jpg",
+      "image": "assets/catalogue/hero.webp",
       "author": "Alqoud Gifts",
       "published_at": "2026-11-22 09:00:00"
     }
@@ -435,7 +437,7 @@ Example response (abridged):
     "slug": "a-simple-guide-to-logo-placement",
     "excerpt": "Where a mark should sit on bottles, shirts, notebooks and small giveaways.",
     "content": "One clear mark is better than four faint ones.",
-    "image": "images/blog/logo-placement.jpg",
+    "image": "assets/catalogue/logo-placement.webp",
     "author": "Alqoud Gifts",
     "published_at": "2026-11-18 09:00:00"
   }

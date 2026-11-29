@@ -45,7 +45,7 @@ expect(
 )
 expect("default sort newest first", data["data"][0]["slug"] == "sparkling-water-labelled-case")
 expect("price string", data["data"][0]["price"] == "5.500")
-expect("card image", str(data["data"][0]["image"]).endswith("-1.jpg"))
+expect("card image", data["data"][0]["image"] == "assets/catalogue/sparkling-water-labelled-case.webp")
 
 status, data = call("/api/products.php?page=4")
 expect("page 4 has 4", status == 200 and len(data["data"]) == 4 and data["meta"]["page"] == 4)

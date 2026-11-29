@@ -4,15 +4,6 @@ import { ProductCard, showProductPreview } from './product-card.js';
 const isCategoryPage = document.body.dataset.page === 'category';
 const grid = $('#product-grid');
 let categories = [], brands = [], images = {}, request, filterReturnFocus;
-const covers = {
-  'eco-friendly-and-sustainable-gifts': 'bamboo-desk-organiser', technology: '14-inch-laptop-sleeve',
-  'drinkware-and-tableware': 'glass-carafe-set', 'office-essentials-and-writing-instruments': 'hardcover-journal',
-  'apparel-and-headwear': 'classic-polo-shirt', 'exhibition-and-conference': 'lanyard-and-badge-set',
-  'combination-gift-sets': 'welcome-desk-set', awards: 'crystal-rectangle-award', 'travel-gear-and-bags': 'cabin-duffel',
-  'personal-accessories': 'rfid-passport-wallet', 'promotional-giveaways': 'stylus-keyring',
-  'thematic-and-seasonal-gifts': 'year-end-celebration-box', 'safety-gear-and-utility-tools': 'reflective-safety-vest',
-  'customized-gifts': 'engraved-metal-card', 'active-lifestyle-and-sports-gear': 'stainless-sports-bottle', 'custom-bottled-water': 'sparkling-water-labelled-case'
-};
 const categoryLabels = {
   'eco-friendly-and-sustainable-gifts': 'Eco-friendly gifts', 'drinkware-and-tableware': 'Drinkware & tableware',
   'office-essentials-and-writing-instruments': 'Office & writing', 'apparel-and-headwear': 'Apparel & headwear',
@@ -20,17 +11,25 @@ const categoryLabels = {
   'travel-gear-and-bags': 'Travel & bags', 'thematic-and-seasonal-gifts': 'Seasonal gifts',
   'safety-gear-and-utility-tools': 'Safety & tools', 'active-lifestyle-and-sports-gear': 'Active lifestyle'
 };
-let directoryProducts = [], picked = '', expandedChips = false;
+let directoryMembers, directoryLoading = false, picked = '', expandedChips = false;
 const compactDirectory = matchMedia('(max-width: 700px)');
-compactDirectory.addEventListener('change', () => { if ($('#directory') && categories.length) renderDirectory(); });
+compactDirectory.addEventListener('change', () => { if (directoryMembers && !resultsMode()) renderDirectory(); });
 function resultsMode() {
   return isCategoryPage || location.hash === '#catalogue' || new URLSearchParams(location.search).size > 0;
 }
+let displayedURL;
 function updateView() {
+  displayedURL = location.href;
   const listing = resultsMode();
   if ($('#directory')) $('#directory').hidden = listing;
   $('#catalogue').hidden = !listing;
-  if (listing) renderResults();
+  if (listing) {
+    renderResults();
+  } else {
+    document.title = 'All products | Alqoud Gifts';
+    if (directoryMembers) renderDirectory();
+    else if (!directoryLoading) loadDirectory();
+  }
 }
 function readState() {
   const params = new URLSearchParams(location.search);
@@ -51,7 +50,7 @@ function setState(changes, { replace = false, scroll = false } = {}) {
   if (state.page > 1) params.set('page', state.page);
   history[replace ? 'replaceState' : 'pushState']({}, '', `${location.pathname}${params.size ? '?' + params : ''}${scroll || !isCategoryPage ? '#catalogue' : location.hash}`);
   updateView();
-  if (scroll) $('#catalogue').scrollIntoView({ behavior: 'smooth' });
+  if (scroll) $('#catalogue').scrollIntoView();
 }
 function allFilters() { setState({ category: '', brand: [], search: '', sort: 'newest', page: 1, new: false }); }
 function selectedCategory(state) { return categories.find(c => c.slug === state.category || String(c.id) === state.category); }
@@ -90,6 +89,7 @@ function buildFilters() {
 }
 
 async function loadDirectory() {
+  directoryLoading = true;
   const grid = $('#collection-grid');
   grid.setAttribute('aria-busy', 'true');
   try {
@@ -100,14 +100,20 @@ async function loadDirectory() {
       products.push(...batch.data);
       lastPage = batch.meta.total_pages;
     } while (++page <= lastPage);
-    directoryProducts = products;
-    renderDirectory();
+    directoryMembers = new Map();
+    for (const product of products) {
+      const key = product.category?.slug;
+      if (!directoryMembers.has(key)) directoryMembers.set(key, []);
+      directoryMembers.get(key).push(product);
+    }
+    if (!resultsMode()) renderDirectory();
   } catch (error) {
     grid.replaceChildren(statusBox('Categories unavailable', error.message, button('Try again', loadDirectory)));
-  } finally { grid.setAttribute('aria-busy', 'false'); }
+  } finally { directoryLoading = false; grid.setAttribute('aria-busy', 'false'); }
 }
 
 function renderDirectory() {
+  if (!directoryMembers) return;
   const term = $('#collection-search').value.trim().toLocaleLowerCase();
   const pills = $('#category-jumps');
   function pill(label, slug) {
@@ -134,17 +140,19 @@ function renderDirectory() {
   const cards = [];
   for (const category of categories) {
     if (picked && category.slug !== picked) continue;
-    const members = directoryProducts.filter(p => p.category?.slug === category.slug);
+    const members = directoryMembers.get(category.slug) || [];
     const title = categoryLabels[category.slug] || category.name;
     const categoryMatch = (title + ' ' + category.name).toLowerCase().includes(term);
     const matches = categoryMatch ? members : members.filter(p => (p.name + ' ' + p.sku).toLowerCase().includes(term));
     if (!categoryMatch && !matches.length) continue;
-    const cover = matches.find(p => p.slug === covers[category.slug]) || matches[0];
+    const cover = matches.find(p => images[p.slug]?.categoryCover === category.slug) || matches[0];
     const categoryHref = categoryURL(category.slug);
     const list = el('ul', { class: 'directory-products' }, ...matches.slice(0, 4).map(p =>
       el('li', {}, el('a', { href: 'product-link.php?slug=' + encodeURIComponent(p.slug) }, p.name, el('span', { 'aria-hidden': 'true', text: '›' })))));
     const card = el('article', { class: 'directory-card' });
-    if (cover) card.append(el('a', { class: 'directory-photo', href: categoryHref, 'aria-label': title }, imageNode(images[cover.slug]?.image || cover.image, '', '', cards.length < 3)));
+    if (cover) card.append(el('a', { class: 'directory-photo', href: categoryHref, 'aria-label': title }, imageNode(images[cover.slug]?.image || cover.image, '', '', cards.length < 3, {
+      preview: images[cover.slug]?.preview, sizes: '(max-width: 480px) 116px, (max-width: 800px) 140px, 224px'
+    })));
     card.append(el('div', { class: 'directory-details' }, el('h3', {}, el('a', { href: categoryHref, text: title })), list,
       el('a', { class: 'view-category', href: categoryHref, 'aria-label': 'View all ' + title }, 'View all', el('span', { 'aria-hidden': 'true', text: ' →' }))));
     cards.push(card);
@@ -167,7 +175,7 @@ async function renderResults() {
     const { data, meta } = await api('products.php', params, controller.signal);
     if (controller.signal.aborted) return;
     if (data.length) {
-      grid.replaceChildren(...data.map(p => ProductCard(p, { images, detailPage: 'product-link.php' })));
+      grid.replaceChildren(...data.map((p, i) => ProductCard(p, { images, eager: i < 2, detailPage: 'product-link.php' })));
       const first = (meta.page - 1) * meta.per_page + 1;
       $('#result-count').textContent = `Showing ${first}–${first + data.length - 1} of ${meta.total} gifts`;
     } else {
@@ -208,14 +216,15 @@ document.addEventListener('keydown', event => {
   }
 });
 const desktop = matchMedia('(min-width: 1001px)'); desktop.addEventListener('change', e => { if (e.matches && sidebar.classList.contains('is-open')) closeFilters(); });
-window.addEventListener('popstate', updateView);
-window.addEventListener('hashchange', updateView);
+// One history traversal can dispatch both events for the same URL.
+function syncLocation() { if (location.href !== displayedURL) updateView(); }
+window.addEventListener('popstate', syncLocation);
+window.addEventListener('hashchange', syncLocation);
 async function initialise() {
   try {
     const [cats, brandData, assets] = await Promise.all([api('categories.php'), api('brands.php'), imageManifest()]);
     categories = cats.data; brands = brandData.data; images = assets;
     buildFilters();
-    if (!isCategoryPage) loadDirectory();
     updateView();
     const previewSlug = new URLSearchParams(location.search).get('preview');
     if (previewSlug) {

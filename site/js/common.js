@@ -27,9 +27,21 @@ export function imageManifest() {
     return r.json();
   }).catch(() => ({}));
 }
-export function imageNode(src, alt, className = '', eager = false) {
-  const image = el('img', { src: safeImage(src), alt, class: className, loading: eager ? 'eager' : 'lazy', decoding: 'async' });
-  image.addEventListener('error', () => { image.src = 'assets/image-pending.svg'; }, { once: true });
+export function imageNode(src, alt, className = '', eager = false, responsive) {
+  const full = safeImage(src);
+  const preview = responsive?.preview;
+  const image = el('img', { alt, class: className, loading: eager ? 'eager' : 'lazy', decoding: 'async',
+    width: preview?.width, height: preview?.height, sizes: preview && responsive.sizes,
+    srcset: preview?.srcset, src: preview ? safeImage(preview.src) : full });
+  image.addEventListener('error', () => {
+    if (image.hasAttribute('srcset')) {
+      image.removeAttribute('srcset');
+      image.removeAttribute('sizes');
+      image.src = full;
+    } else if (image.src !== safeImage('assets/image-pending.svg')) {
+      image.src = 'assets/image-pending.svg';
+    }
+  });
   return image;
 }
 export async function api(endpoint, params = {}, signal) {

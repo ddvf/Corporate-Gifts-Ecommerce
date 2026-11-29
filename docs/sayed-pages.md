@@ -25,6 +25,12 @@ The component links to `product.html?slug=` by default. Sayed's pages use `produ
 
 The site uses the Alqoud identity and Aqeela’s shared design tokens. Names, specifications and prices come from the sample product database.
 
+## Bundled images
+
+Keep `site/` and `api/` together when serving the clone, including in a subdirectory. Files in `site/assets/catalogue/` and `site/assets/catalogue/cards/` are ordinary Git files. The PDF, local image tools and drive paths are used only when editing the photography. Teammates can use a product, category or blog API image path directly from a page in `site/`.
+
+Cards use 320- and 640-pixel WebPs and let the browser choose a size for its viewport and pixel density. Quick view and article pages load the larger image. To refresh card sizes after changing photography, run `python tools/build-image-previews.py` with Pillow installed and commit the resulting images and manifest.
+
 ## Quick-view images
 
 The manifest at `site/assets/catalogue-manifest.json` records supplier PDF page and image references, gallery views, and suggested logo positions. Reconstructed products include a **Catalogue photo** view of the actual embedded image, enlarged using Real-ESRGAN x4plus. **Unprinted view** removes the example artwork to show the blank item. Products without a matching PDF photo are labelled as illustrations. Known differences between a sample listing and its supplier example appear in quick view.

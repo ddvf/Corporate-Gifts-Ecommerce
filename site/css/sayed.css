@@ -68,8 +68,7 @@ select { border:1px solid var(--line); background:#fff; border-radius:5px; paddi
 .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:23px 13px; }
 .product-card { min-width:0; }
 .product-media { background:#f4f5f3; border-radius:7px; position:relative; overflow:hidden; border:1px solid #e7ebe7; }
-.product-media img { width:100%; aspect-ratio:1; object-fit:contain; mix-blend-mode:multiply; transition:transform .22s; }
-.product-card:hover .product-media img { transform:scale(1.035); }
+.product-media img { width:100%; aspect-ratio:1; object-fit:contain; mix-blend-mode:multiply; }
 .quick-view { position:absolute; right:7px; bottom:7px; font-size:.76rem; font-weight:650; color:var(--deep); background:#ffffffed; border:1px solid var(--line); border-radius:4px; padding:4px 8px; }
 .product-info { padding:12px 1px 0; }
 .product-brand { font-size:.68rem; margin:0 0 4px; }
@@ -216,3 +215,41 @@ dialog::backdrop { background:#0c2429a3; }.dialog-close { float:right; backgroun
 .placement-note { margin:9px auto 0; text-align:center; max-width:42ch; color:var(--deep); font-size:.83rem; }
 .source-note { margin-top:6px; color:var(--muted); }
 @media(max-width:700px) { .photo-stage { max-width:260px; } }
+
+/* Motion follows the interaction and never gates access to the controls. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes catalogue-enter {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes preview-enter {
+    from { opacity:0; transform:translateY(9px) scale(.985); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes backdrop-enter { from { opacity:0; } to { opacity:1; } }
+  @keyframes filters-enter { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+  @keyframes logo-reveal {
+    from { opacity:.15; clip-path:inset(0 100% 0 0); }
+    to { opacity:1; clip-path:inset(0); }
+  }
+  .directory-intro h1,.journal-hero h1,.article-intro { animation:catalogue-enter .28s ease-out; }
+  :is(.directory-grid,.product-grid,#post-list) > :is(.directory-card,.product-card,.story-card) {
+    animation:catalogue-enter .24s cubic-bezier(.2,.75,.3,1) backwards;
+  }
+  :is(.directory-grid,.product-grid,#post-list) > :nth-child(2) { animation-delay:30ms; }
+  :is(.directory-grid,.product-grid,#post-list) > :nth-child(3) { animation-delay:55ms; }
+  .product-grid > :nth-child(4) { animation-delay:75ms; }
+  .product-dialog[open] { animation:preview-enter .22s cubic-bezier(.16,1,.3,1); }
+  .product-dialog[open]::backdrop,#filter-overlay:not([hidden]) { animation:backdrop-enter .18s ease-out; }
+  #filter-sidebar.is-open { animation:filters-enter .2s cubic-bezier(.16,1,.3,1); }
+  .imprint-zone:not([hidden]) { animation:logo-reveal .28s ease-out; }
+  .directory-products a span,.view-category span,.browse-link span { display:inline-block; transition:transform .17s ease-out; }
+  .directory-products a:is(:hover,:focus-visible) span,.view-category:is(:hover,:focus-visible) span { transform:translateX(3px); }
+  .browse-link:is(:hover,:focus-visible) span { transform:translate(2px,-2px); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .product-media img,.directory-photo img,.story-photo { transition:transform .28s cubic-bezier(.2,.7,.3,1); }
+  .product-card:hover .product-media img,.directory-card:hover .directory-photo img { transform:scale(1.035); }
+  .story-card>a:first-child { overflow:hidden; border-radius:7px; }
+  .story-card:hover .story-photo { transform:scale(1.025); }
+}

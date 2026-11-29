@@ -11,6 +11,13 @@
         10,
         17
       ]
+    },
+    "categoryCover": "technology",
+    "preview": {
+      "src": "assets/catalogue/cards/14-inch-laptop-sleeve-320.webp",
+      "srcset": "assets/catalogue/cards/14-inch-laptop-sleeve-320.webp 320w, assets/catalogue/cards/14-inch-laptop-sleeve-640.webp 640w, assets/catalogue/14-inch-laptop-sleeve.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "cabin-duffel": {
@@ -49,6 +56,13 @@
         22,
         9
       ]
+    },
+    "categoryCover": "travel-gear-and-bags",
+    "preview": {
+      "src": "assets/catalogue/cards/cabin-duffel-320.webp",
+      "srcset": "assets/catalogue/cards/cabin-duffel-320.webp 320w, assets/catalogue/cards/cabin-duffel-640.webp 640w, assets/catalogue/cabin-duffel.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "compact-umbrella": {
@@ -63,6 +77,12 @@
         5,
         22
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/compact-umbrella-320.webp",
+      "srcset": "assets/catalogue/cards/compact-umbrella-320.webp 320w, assets/catalogue/cards/compact-umbrella-640.webp 640w, assets/catalogue/compact-umbrella.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "crystal-rectangle-award": {
@@ -100,6 +120,13 @@
         28,
         12
       ]
+    },
+    "categoryCover": "awards",
+    "preview": {
+      "src": "assets/catalogue/cards/crystal-rectangle-award-320.webp",
+      "srcset": "assets/catalogue/cards/crystal-rectangle-award-320.webp 320w, assets/catalogue/cards/crystal-rectangle-award-640.webp 640w, assets/catalogue/crystal-rectangle-award.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "engraved-metal-card": {
@@ -114,6 +141,13 @@
         9,
         -16
       ]
+    },
+    "categoryCover": "customized-gifts",
+    "preview": {
+      "src": "assets/catalogue/cards/engraved-metal-card-320.webp",
+      "srcset": "assets/catalogue/cards/engraved-metal-card-320.webp 320w, assets/catalogue/cards/engraved-metal-card-640.webp 640w, assets/catalogue/engraved-metal-card.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "fleece-zip-jacket": {
@@ -127,6 +161,12 @@
         10,
         6
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/fleece-zip-jacket-320.webp",
+      "srcset": "assets/catalogue/cards/fleece-zip-jacket-320.webp 320w, assets/catalogue/cards/fleece-zip-jacket-640.webp 640w, assets/catalogue/fleece-zip-jacket.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "glass-carafe-set": {
@@ -140,6 +180,13 @@
         15,
         8
       ]
+    },
+    "categoryCover": "drinkware-and-tableware",
+    "preview": {
+      "src": "assets/catalogue/cards/glass-carafe-set-320.webp",
+      "srcset": "assets/catalogue/cards/glass-carafe-set-320.webp 320w, assets/catalogue/cards/glass-carafe-set-640.webp 640w, assets/catalogue/glass-carafe-set.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "multi-tool-keychain": {
@@ -154,6 +201,12 @@
         4,
         -45
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/multi-tool-keychain-320.webp",
+      "srcset": "assets/catalogue/cards/multi-tool-keychain-320.webp 320w, assets/catalogue/cards/multi-tool-keychain-640.webp 640w, assets/catalogue/multi-tool-keychain.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "sparkling-water-labelled-case": {
@@ -167,6 +220,13 @@
         8,
         3
       ]
+    },
+    "categoryCover": "custom-bottled-water",
+    "preview": {
+      "src": "assets/catalogue/cards/sparkling-water-labelled-case-320.webp",
+      "srcset": "assets/catalogue/cards/sparkling-water-labelled-case-320.webp 320w, assets/catalogue/cards/sparkling-water-labelled-case-640.webp 640w, assets/catalogue/sparkling-water-labelled-case.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "still-water-labelled-case": {
@@ -180,6 +240,12 @@
         10,
         4
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/still-water-labelled-case-320.webp",
+      "srcset": "assets/catalogue/cards/still-water-labelled-case-320.webp 320w, assets/catalogue/cards/still-water-labelled-case-640.webp 640w, assets/catalogue/still-water-labelled-case.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "stylus-keyring": {
@@ -194,6 +260,13 @@
         4,
         -45
       ]
+    },
+    "categoryCover": "promotional-giveaways",
+    "preview": {
+      "src": "assets/catalogue/cards/stylus-keyring-320.webp",
+      "srcset": "assets/catalogue/cards/stylus-keyring-320.webp 320w, assets/catalogue/cards/stylus-keyring-640.webp 640w, assets/catalogue/stylus-keyring.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "brass-ballpoint-pen": {
@@ -230,6 +303,12 @@
         2,
         -21
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/brass-ballpoint-pen-320.webp",
+      "srcset": "assets/catalogue/cards/brass-ballpoint-pen-320.webp 320w, assets/catalogue/cards/brass-ballpoint-pen-640.webp 640w, assets/catalogue/brass-ballpoint-pen.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "rfid-passport-wallet": {
@@ -276,6 +355,13 @@
         25,
         10
       ]
+    },
+    "categoryCover": "personal-accessories",
+    "preview": {
+      "src": "assets/catalogue/cards/rfid-passport-wallet-320.webp",
+      "srcset": "assets/catalogue/cards/rfid-passport-wallet-320.webp 320w, assets/catalogue/cards/rfid-passport-wallet-640.webp 640w, assets/catalogue/rfid-passport-wallet.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "reflective-safety-vest": {
@@ -311,6 +397,13 @@
         10,
         6
       ]
+    },
+    "categoryCover": "safety-gear-and-utility-tools",
+    "preview": {
+      "src": "assets/catalogue/cards/reflective-safety-vest-320.webp",
+      "srcset": "assets/catalogue/cards/reflective-safety-vest-320.webp 320w, assets/catalogue/cards/reflective-safety-vest-640.webp 640w, assets/catalogue/reflective-safety-vest.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "cotton-cap": {
@@ -347,6 +440,12 @@
         8,
         -8
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/cotton-cap-320.webp",
+      "srcset": "assets/catalogue/cards/cotton-cap-320.webp 320w, assets/catalogue/cards/cotton-cap-640.webp 640w, assets/catalogue/cotton-cap.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "lanyard-and-badge-set": {
@@ -383,6 +482,13 @@
         3,
         -35
       ]
+    },
+    "categoryCover": "exhibition-and-conference",
+    "preview": {
+      "src": "assets/catalogue/cards/lanyard-and-badge-set-320.webp",
+      "srcset": "assets/catalogue/cards/lanyard-and-badge-set-320.webp 320w, assets/catalogue/cards/lanyard-and-badge-set-640.webp 640w, assets/catalogue/lanyard-and-badge-set.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "retractable-banner-stand": {
@@ -418,6 +524,12 @@
         22,
         9
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/retractable-banner-stand-320.webp",
+      "srcset": "assets/catalogue/cards/retractable-banner-stand-320.webp 320w, assets/catalogue/cards/retractable-banner-stand-640.webp 640w, assets/catalogue/retractable-banner-stand.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "recycled-cotton-tote": {
@@ -453,6 +565,12 @@
         28,
         12
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/recycled-cotton-tote-320.webp",
+      "srcset": "assets/catalogue/cards/recycled-cotton-tote-320.webp 320w, assets/catalogue/cards/recycled-cotton-tote-640.webp 640w, assets/catalogue/recycled-cotton-tote.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "bamboo-desk-organiser": {
@@ -500,6 +618,13 @@
         3,
         12
       ]
+    },
+    "categoryCover": "eco-friendly-and-sustainable-gifts",
+    "preview": {
+      "src": "assets/catalogue/cards/bamboo-desk-organiser-320.webp",
+      "srcset": "assets/catalogue/cards/bamboo-desk-organiser-320.webp 320w, assets/catalogue/cards/bamboo-desk-organiser-640.webp 640w, assets/catalogue/bamboo-desk-organiser.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "cork-notebook-set": {
@@ -548,6 +673,12 @@
         24,
         10
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/cork-notebook-set-320.webp",
+      "srcset": "assets/catalogue/cards/cork-notebook-set-320.webp 320w, assets/catalogue/cards/cork-notebook-set-640.webp 640w, assets/catalogue/cork-notebook-set.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "wireless-charging-pad": {
@@ -584,6 +715,12 @@
         8,
         8
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/wireless-charging-pad-320.webp",
+      "srcset": "assets/catalogue/cards/wireless-charging-pad-320.webp 320w, assets/catalogue/cards/wireless-charging-pad-640.webp 640w, assets/catalogue/wireless-charging-pad.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "metal-usb-flash-drive": {
@@ -620,6 +757,12 @@
         4,
         -34
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/metal-usb-flash-drive-320.webp",
+      "srcset": "assets/catalogue/cards/metal-usb-flash-drive-320.webp 320w, assets/catalogue/cards/metal-usb-flash-drive-640.webp 640w, assets/catalogue/metal-usb-flash-drive.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "mini-bluetooth-speaker": {
@@ -657,6 +800,12 @@
         18,
         8
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/mini-bluetooth-speaker-320.webp",
+      "srcset": "assets/catalogue/cards/mini-bluetooth-speaker-320.webp 320w, assets/catalogue/cards/mini-bluetooth-speaker-640.webp 640w, assets/catalogue/mini-bluetooth-speaker.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "matte-steel-bottle": {
@@ -692,6 +841,12 @@
         16,
         10
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/matte-steel-bottle-320.webp",
+      "srcset": "assets/catalogue/cards/matte-steel-bottle-320.webp 320w, assets/catalogue/cards/matte-steel-bottle-640.webp 640w, assets/catalogue/matte-steel-bottle.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "ceramic-mug": {
@@ -727,6 +882,12 @@
         28,
         13
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/ceramic-mug-320.webp",
+      "srcset": "assets/catalogue/cards/ceramic-mug-320.webp 320w, assets/catalogue/cards/ceramic-mug-640.webp 640w, assets/catalogue/ceramic-mug.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "double-wall-tumbler": {
@@ -762,6 +923,12 @@
         21,
         12
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/double-wall-tumbler-320.webp",
+      "srcset": "assets/catalogue/cards/double-wall-tumbler-320.webp 320w, assets/catalogue/cards/double-wall-tumbler-640.webp 640w, assets/catalogue/double-wall-tumbler.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "hardcover-journal": {
@@ -780,6 +947,13 @@
         24,
         8
       ]
+    },
+    "categoryCover": "office-essentials-and-writing-instruments",
+    "preview": {
+      "src": "assets/catalogue/cards/hardcover-journal-320.webp",
+      "srcset": "assets/catalogue/cards/hardcover-journal-320.webp 320w, assets/catalogue/cards/hardcover-journal-640.webp 640w, assets/catalogue/hardcover-journal.webp 900w",
+      "width": 900,
+      "height": 900
     }
   },
   "classic-polo-shirt": {
@@ -815,6 +989,13 @@
         4.5,
         2.8
       ]
+    },
+    "categoryCover": "apparel-and-headwear",
+    "preview": {
+      "src": "assets/catalogue/cards/classic-polo-shirt-320.webp",
+      "srcset": "assets/catalogue/cards/classic-polo-shirt-320.webp 320w, assets/catalogue/cards/classic-polo-shirt-640.webp 640w, assets/catalogue/classic-polo-shirt.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "welcome-desk-set": {
@@ -842,7 +1023,14 @@
         "enhancement": "Real-ESRGAN x4plus"
       }
     ],
-    "sourceNote": "The supplier example also includes a retractable badge holder."
+    "sourceNote": "The supplier example also includes a retractable badge holder.",
+    "categoryCover": "combination-gift-sets",
+    "preview": {
+      "src": "assets/catalogue/cards/welcome-desk-set-320.webp",
+      "srcset": "assets/catalogue/cards/welcome-desk-set-320.webp 320w, assets/catalogue/cards/welcome-desk-set-640.webp 640w, assets/catalogue/welcome-desk-set.webp 1200w",
+      "width": 1200,
+      "height": 1200
+    }
   },
   "traveller-gift-box": {
     "page": 248,
@@ -878,6 +1066,12 @@
         7,
         7
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/traveller-gift-box-320.webp",
+      "srcset": "assets/catalogue/cards/traveller-gift-box-320.webp 320w, assets/catalogue/cards/traveller-gift-box-640.webp 640w, assets/catalogue/traveller-gift-box.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "executive-stationery-set": {
@@ -904,7 +1098,13 @@
         "label": "Catalogue photo",
         "enhancement": "Real-ESRGAN x4plus"
       }
-    ]
+    ],
+    "preview": {
+      "src": "assets/catalogue/cards/executive-stationery-set-320.webp",
+      "srcset": "assets/catalogue/cards/executive-stationery-set-320.webp 320w, assets/catalogue/cards/executive-stationery-set-640.webp 640w, assets/catalogue/executive-stationery-set.webp 1200w",
+      "width": 1200,
+      "height": 1200
+    }
   },
   "walnut-plaque": {
     "page": 233,
@@ -942,6 +1142,12 @@
         27,
         9
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/walnut-plaque-320.webp",
+      "srcset": "assets/catalogue/cards/walnut-plaque-320.webp 320w, assets/catalogue/cards/walnut-plaque-640.webp 640w, assets/catalogue/walnut-plaque.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "leather-card-holder": {
@@ -968,7 +1174,13 @@
         "label": "Catalogue photo",
         "enhancement": "Real-ESRGAN x4plus"
       }
-    ]
+    ],
+    "preview": {
+      "src": "assets/catalogue/cards/leather-card-holder-320.webp",
+      "srcset": "assets/catalogue/cards/leather-card-holder-320.webp 320w, assets/catalogue/cards/leather-card-holder-640.webp 640w, assets/catalogue/leather-card-holder.webp 1200w",
+      "width": 1200,
+      "height": 1200
+    }
   },
   "round-button-badge": {
     "image": "assets/catalogue/round-button-badge.webp",
@@ -986,6 +1198,12 @@
         39,
         15
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/round-button-badge-320.webp",
+      "srcset": "assets/catalogue/cards/round-button-badge-320.webp 320w, assets/catalogue/cards/round-button-badge-640.webp 640w, assets/catalogue/round-button-badge.webp 900w",
+      "width": 900,
+      "height": 900
     }
   },
   "round-stress-ball": {
@@ -1004,6 +1222,12 @@
         6,
         3
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/round-stress-ball-320.webp",
+      "srcset": "assets/catalogue/cards/round-stress-ball-320.webp 320w, assets/catalogue/cards/round-stress-ball-640.webp 640w, assets/catalogue/round-stress-ball.webp 900w",
+      "width": 900,
+      "height": 900
     }
   },
   "year-end-celebration-box": {
@@ -1031,7 +1255,14 @@
         "enhancement": "Real-ESRGAN x4plus"
       }
     ],
-    "sourceNote": "The supplier example includes a mug and coaster. Contents differ from the sample seasonal set."
+    "sourceNote": "The supplier example includes a mug and coaster. Contents differ from the sample seasonal set.",
+    "categoryCover": "thematic-and-seasonal-gifts",
+    "preview": {
+      "src": "assets/catalogue/cards/year-end-celebration-box-320.webp",
+      "srcset": "assets/catalogue/cards/year-end-celebration-box-320.webp 320w, assets/catalogue/cards/year-end-celebration-box-640.webp 640w, assets/catalogue/year-end-celebration-box.webp 1200w",
+      "width": 1200,
+      "height": 1200
+    }
   },
   "celebration-lapel-pin-set": {
     "page": 184,
@@ -1067,6 +1298,12 @@
         22,
         10
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/celebration-lapel-pin-set-320.webp",
+      "srcset": "assets/catalogue/cards/celebration-lapel-pin-set-320.webp 320w, assets/catalogue/cards/celebration-lapel-pin-set-640.webp 640w, assets/catalogue/celebration-lapel-pin-set.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "photo-frame-with-plate": {
@@ -1077,7 +1314,13 @@
     "source_height": 335,
     "kind": "catalogue-reference",
     "enhancement": "Real-ESRGAN x4plus",
-    "sourceNote": "Page 170 shows a bamboo frame with a digital clock. A supplier photo of the plate version is pending."
+    "sourceNote": "Page 170 shows a bamboo frame with a digital clock. A supplier photo of the plate version is pending.",
+    "preview": {
+      "src": "assets/catalogue/cards/photo-frame-with-plate-320.webp",
+      "srcset": "assets/catalogue/cards/photo-frame-with-plate-320.webp 320w, assets/catalogue/cards/photo-frame-with-plate-640.webp 640w, assets/catalogue/photo-frame-with-plate.webp 900w",
+      "width": 900,
+      "height": 900
+    }
   },
   "gym-drawstring-bag": {
     "image": "assets/catalogue/gym-drawstring-bag.webp",
@@ -1095,6 +1338,12 @@
         27,
         12
       ]
+    },
+    "preview": {
+      "src": "assets/catalogue/cards/gym-drawstring-bag-320.webp",
+      "srcset": "assets/catalogue/cards/gym-drawstring-bag-320.webp 320w, assets/catalogue/cards/gym-drawstring-bag-640.webp 640w, assets/catalogue/gym-drawstring-bag.webp 900w",
+      "width": 900,
+      "height": 900
     }
   },
   "stainless-sports-bottle": {
@@ -1130,6 +1379,13 @@
         16,
         10
       ]
+    },
+    "categoryCover": "active-lifestyle-and-sports-gear",
+    "preview": {
+      "src": "assets/catalogue/cards/stainless-sports-bottle-320.webp",
+      "srcset": "assets/catalogue/cards/stainless-sports-bottle-320.webp 320w, assets/catalogue/cards/stainless-sports-bottle-640.webp 640w, assets/catalogue/stainless-sports-bottle.webp 1200w",
+      "width": 1200,
+      "height": 1200
     }
   },
   "sustainable-gifting": {
@@ -1139,7 +1395,13 @@
     "source_width": 252,
     "source_height": 252,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "preview": {
+      "src": "assets/catalogue/cards/sustainable-gifting-320.webp",
+      "srcset": "assets/catalogue/cards/sustainable-gifting-320.webp 320w, assets/catalogue/cards/sustainable-gifting-640.webp 640w, assets/catalogue/sustainable-gifting.webp 1000w",
+      "width": 1000,
+      "height": 667
+    }
   },
   "logo-placement": {
     "image": "assets/catalogue/logo-placement.webp",
@@ -1148,7 +1410,13 @@
     "source_width": 341,
     "source_height": 281,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "preview": {
+      "src": "assets/catalogue/cards/logo-placement-320.webp",
+      "srcset": "assets/catalogue/cards/logo-placement-320.webp 320w, assets/catalogue/cards/logo-placement-640.webp 640w, assets/catalogue/logo-placement.webp 1000w",
+      "width": 1000,
+      "height": 667
+    }
   },
   "conference-merchandise": {
     "image": "assets/catalogue/conference-merchandise.webp",
@@ -1157,7 +1425,13 @@
     "source_width": 595,
     "source_height": 426,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "preview": {
+      "src": "assets/catalogue/cards/conference-merchandise-320.webp",
+      "srcset": "assets/catalogue/cards/conference-merchandise-320.webp 320w, assets/catalogue/cards/conference-merchandise-640.webp 640w, assets/catalogue/conference-merchandise.webp 1000w",
+      "width": 1000,
+      "height": 667
+    }
   },
   "choose-gifts": {
     "image": "assets/catalogue/choose-gifts.webp",
@@ -1166,10 +1440,22 @@
     "source_width": 240,
     "source_height": 212,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "preview": {
+      "src": "assets/catalogue/cards/choose-gifts-320.webp",
+      "srcset": "assets/catalogue/cards/choose-gifts-320.webp 320w, assets/catalogue/cards/choose-gifts-640.webp 640w, assets/catalogue/choose-gifts.webp 960w",
+      "width": 960,
+      "height": 640
+    }
   },
   "welcome-kits": {
     "image": "assets/catalogue/hero.webp",
-    "kind": "editorial-illustration"
+    "kind": "editorial-illustration",
+    "preview": {
+      "src": "assets/catalogue/cards/hero-320.webp",
+      "srcset": "assets/catalogue/cards/hero-320.webp 320w, assets/catalogue/cards/hero-640.webp 640w, assets/catalogue/hero.webp 1152w",
+      "width": 1152,
+      "height": 768
+    }
   }
 }

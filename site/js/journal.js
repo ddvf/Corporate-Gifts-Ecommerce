@@ -1,15 +1,19 @@
 import { $, el, api, button, imageManifest, imageNode, dateLabel, statusBox, pagination, route } from './common.js';
 
-const assets = await imageManifest();
+let assets = {};
+const assetsReady = imageManifest().then(records => { assets = records; });
 const fileKey = post => (post.image || '').split('/').pop().replace(/\.[^.]+$/, '');
-const photo = post => assets[fileKey(post)]?.image || post.image;
+const asset = post => assets[fileKey(post)] || Object.values(assets).find(record => record.image === post.image);
 const postURL = slug => route('blog-post.html', { slug });
 const textLink = (text, href) => el('a', { class: 'text-link', text, href });
 const byline = post => el('p', { class: 'byline' }, el('time', { datetime: post.published_at?.split(' ')[0], text: dateLabel(post.published_at) }), ' · ', post.author);
 function card(post, index) {
   const href = postURL(post.slug);
+  const record = asset(post);
   return el('article', { class: 'story-card' },
-    el('a', { href, tabindex: '-1', 'aria-hidden': 'true' }, imageNode(photo(post), '', 'story-photo', index === 0)),
+    el('a', { href, tabindex: '-1', 'aria-hidden': 'true' }, imageNode(record?.image || post.image, '', 'story-photo', index === 0, {
+      preview: record?.preview, sizes: '(max-width: 430px) 92vw, (max-width: 700px) 40vw, (max-width: 1320px) 28vw, 370px'
+    })),
     el('div', { class: 'story-copy' }, byline(post), el('h3', {}, el('a', { href, text: post.title })), el('p', { text: post.excerpt }), textLink('Read article', href)));
 }
 
@@ -51,6 +55,7 @@ async function loadList() {
       if (page > 1 && page > meta.total_pages) throw Object.assign(new Error('This results page does not exist.'), { status: 404 });
       data = matches.slice((page - 1) * perPage, page * perPage);
     } else ({ data, meta } = await api('blog.php', { page, per_page: perPage }, controller.signal));
+    await assetsReady;
     if (controller.signal.aborted) return;
     $('#story-count').textContent = meta.total + (meta.total === 1 ? ' article' : ' articles');
     list.replaceChildren(...(data.length ? data.map(card) : [statusBox('No stories found', 'Try another search or view all journal articles.', textLink('View all articles', 'blog.html'))]));
@@ -65,12 +70,12 @@ async function loadPost() {
   const slug = new URLSearchParams(location.search).get('slug');
   try {
     if (!slug) throw Object.assign(new Error('Choose a story from the journal.'), { status: 404 });
-    const { data } = await api('blog-post.php', { slug });
+    const [{ data }] = await Promise.all([api('blog-post.php', { slug }), assetsReady]);
     document.title = data.title + ' | Alqoud Gifts';
     const title = el('header', { class: 'article-intro' }, el('p', { class: 'eyebrow', text: 'Alqoud Blog' }), el('h1', { text: data.title }), el('p', { class: 'standfirst', text: data.excerpt }), byline(data));
     const body = el('div', { class: 'article-body' });
     for (const para of data.content.split(/\r?\n\s*\r?\n/).filter(Boolean)) body.append(el('p', { text: para }));
-    article.replaceChildren(title, imageNode(photo(data), '', 'article-photo', true), body,
+    article.replaceChildren(title, imageNode(asset(data)?.image || data.image, '', 'article-photo', true), body,
       el('nav', { class: 'article-nav', 'aria-label': 'After the article' }, textLink('Back to the blog', 'blog.html'), textLink('Browse gifts', 'all-products.html')));
   } catch (error) {
     const unavailable = error.status === 404 || error.status === 400;
