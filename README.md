@@ -9,7 +9,8 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Start 
 | `site/` | Public page URLs and the shared `styles.css` design tokens. |
 | `site/css/storefront.css` | Page layouts, product cards, quick view and animations. |
 | `site/js/` | Page controllers and shared UI components, including `product-card.js`. |
-| `site/assets/` | Shared icons and the catalogue image manifest. Full-size photos live in `catalogue/` and generated card thumbnails in `catalogue/cards/`. |
+| `site/assets/` | Images used by the storefront. Full-size product and blog photos live in `catalogue/`, with generated thumbnails in `catalogue/cards/`. |
+| [`sources/catalogue/`](sources/catalogue/) | Supplier reference photos in `references/`. The `photos.json` index records PDF pages, image origins and preparation notes. |
 | `api/` | PHP endpoints, PDO helpers and the database configuration example. |
 | `schema.sql`, `seed.sql` | Database setup and sample data. Both are imported from the repository root. |
 | `tools/` | Developer scripts for regenerating the seed data, processing catalogue photos and building thumbnails. |

@@ -37,7 +37,7 @@ Product-card frames in `css/storefront.css` define the square display area. The 
 
 Quick View opens the full-size `image` from `site/assets/catalogue-manifest.json`. When a product has another angle, put the primary image first in its `gallery`, followed by the extra view with a label such as **Inside** or **In use**. Products with a single view need only the primary image.
 
-The image preparation script uses `sourcePhoto` to rebuild supplier reference files. Supplier notes and PDF references are for maintainers.
+For a supplier match or a photo rebuild, look up the image’s repository-relative path in [the source index](../sources/catalogue/photos.json). Each entry records the image’s origin and any available supplier notes. PDF-derived images include the page and embedded image identifier used by `tools/prepare-catalogue-images.py`. Reference copies live in [`sources/catalogue/references/`](../sources/catalogue/references/).
 
 ## Cart handoff
 

@@ -1,4 +1,4 @@
-"""Rebuild the catalogue photographs from the supplier PDF and the shipped manifest.
+"""Rebuild catalogue photographs using the PDF references in sources/catalogue/photos.json.
 
 Needs Pillow, PyMuPDF and Real-ESRGAN ncnn Vulkan (x4plus model).
 Illustrations and reference-based studio reconstructions ship as finished assets.
@@ -12,7 +12,7 @@ import subprocess
 import pymupdf
 from PIL import Image, ImageChops, ImageOps
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+ROOT = Path(__file__).resolve().parents[1]
 EDITORIAL = {"sustainable-gifting", "logo-placement", "conference-merchandise"}
 FULL_BLEED = EDITORIAL | {"celebration-lapel-pin-set"}
 
@@ -62,29 +62,22 @@ def main():
     inputs, masters, temp = (args.archive / name for name in ("inputs", "masters", "temp"))
     for directory in (inputs, masters, temp):
         directory.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((SITE / "assets/catalogue-manifest.json").read_text(encoding="utf-8"))
-    photos = {slug: row for slug, row in manifest.items() if row["kind"] == "catalogue-reference"}
-    for row in manifest.values():
-        source = row.get("sourcePhoto")
-        if source:
-            photos[Path(source["image"]).stem] = source
-        for extra in row.get("gallery", []):
-            if extra.get("kind") == "catalogue-reference":
-                photos[Path(extra["image"]).stem] = extra
+    index = json.loads((ROOT / "sources/catalogue/photos.json").read_text(encoding="utf-8"))
+    photos = {Path(path).stem: (ROOT / path, record) for path, record in index.items()
+              if record["kind"] == "catalogue-reference"}
     if args.only:
         photos = {slug: photos[slug] for slug in args.only}
     with pymupdf.open(args.pdf) as document:
-        for slug, record in photos.items():
+        for slug, (_, record) in photos.items():
             original(document, record).save(inputs / (slug + ".png"))
     environment = dict(os.environ, TEMP=str(temp), TMP=str(temp), CUDA_CACHE_PATH=str(temp))
     subprocess.run([str(args.upscaler), "-i", str(inputs), "-o", str(masters), "-m", str(args.upscaler.parent / "models"),
                     "-n", "realesrgan-x4plus", "-s", "4", "-t", "128", "-j", "1:1:1", "-f", "png"],
                    env=environment, check=True)
-    for slug, record in photos.items():
+    for slug, (target, record) in photos.items():
         with Image.open(masters / (slug + ".png")) as master:
             if master.size != (4 * record["source_width"], 4 * record["source_height"]):
                 raise ValueError(f"Wrong upscale dimensions for {slug}")
-            target = SITE / record["image"]
             staged = target.with_suffix(".tmp")
             frame(master.convert("RGB"), slug).save(staged, "WEBP", quality=94, method=6)
             staged.replace(target)
