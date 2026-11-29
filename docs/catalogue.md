@@ -42,6 +42,6 @@ For a supplier match or a photo rebuild, look up the image’s repository-relati
 
 ## Cart handoff
 
-Product cards and Quick View use `site/js/cart-handoff.js`. The quantity starts at one and accepts positive whole numbers. **Add to cart** checks that `site/cart.html` is available and posts JSON to `api/cart.php` using the visitor’s PHP session. For example, choosing four units of product 12 sends `{"product_id": 12, "quantity": 4}`. A successful HTTP response with `{"success": true}` or a 204 response opens the cart immediately. The header and footer **Cart** links open the page directly.
+Product cards and Quick View use `site/js/cart-handoff.js`. Each product starts at 50 units. Shoppers can type any whole quantity of 50 or more or adjust it one unit at a time. **Add to cart** checks that `site/cart.html` is available and posts JSON to `api/cart.php` using the visitor’s PHP session. Choosing 75 units of product 12 sends `{"product_id": 12, "quantity": 75}`. A successful HTTP response with `{"success": true}` or a 204 response opens the cart. The header **Cart** link opens the page directly.
 
-Yousif owns the cart page and API. A missing page or endpoint shows a coming-soon message on the current page. API errors leave the shopper there and display the returned message.
+Yousif owns the cart page and API. When implementing the cart, enforce the same per-product minimum on the server for additions and quantity updates, and allow shoppers to remove an entire line. A missing page or endpoint shows a coming-soon message on the current page. API errors leave the shopper there and display the returned message.

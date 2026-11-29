@@ -1,6 +1,7 @@
 import { el } from './common.js';
 
 export const cartPage = 'cart.html';
+const minimumQuantity = 50;
 const comingSoon = 'The cart is coming soon.';
 
 function notify(control, message) {
@@ -40,8 +41,8 @@ export async function openTeamPage(link) {
 
 export function addToCartForm(product, cardQuantity) {
   const quantity = el('input', {
-    type: 'number', name: 'quantity', min: 1, max: Number.MAX_SAFE_INTEGER, step: 1, required: true,
-    inputmode: 'numeric', value: cardQuantity?.validity.valid ? cardQuantity.value : 1,
+    type: 'number', name: 'quantity', min: minimumQuantity, max: Number.MAX_SAFE_INTEGER, step: 1, required: true,
+    inputmode: 'numeric', value: cardQuantity?.validity.valid ? cardQuantity.value : minimumQuantity,
     'aria-label': `Quantity for ${product.name}`
   });
   const decrease = el('button', { type: 'button', text: '−', 'aria-label': `Decrease quantity for ${product.name}` });
@@ -66,13 +67,13 @@ export function addToCartForm(product, cardQuantity) {
       cardQuantity.dispatchEvent(new Event('input', { bubbles: true }));
     }
   });
-  const picker = el('fieldset', { class: 'quantity-picker' }, el('legend', { text: 'Qty' }),
+  const picker = el('fieldset', { class: 'quantity-picker' }, el('legend', { text: `Qty (min. ${minimumQuantity})` }),
     el('div', { class: 'quantity-stepper' }, decrease, quantity, increase));
   const control = el('button', { type: 'submit', class: 'btn buy-button', text: 'Add to cart' });
   const form = el('form', { class: 'add-to-cart' }, picker, control);
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (control.disabled) return;
+    if (control.disabled || !quantity.reportValidity()) return;
     const count = quantity.valueAsNumber;
     control.disabled = true;
     picker.disabled = true;
