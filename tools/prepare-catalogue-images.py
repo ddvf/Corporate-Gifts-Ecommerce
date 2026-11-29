@@ -1,7 +1,7 @@
 """Rebuild the catalogue photographs from the supplier PDF and the shipped manifest.
 
 Needs Pillow, PyMuPDF and Real-ESRGAN ncnn Vulkan (x4plus model).
-The generated illustrations and the bamboo reconstruction ship as finished assets.
+Illustrations and reference-based studio reconstructions ship as finished assets.
 """
 import argparse
 import json
@@ -35,6 +35,7 @@ def original(document, record):
 
 
 def frame(image, slug):
+    slug = slug.removesuffix("-original")
     if slug in FULL_BLEED:
         size = (1000, 667) if slug in EDITORIAL else (900, 900)
         return ImageOps.fit(image, size, method=Image.Resampling.LANCZOS)

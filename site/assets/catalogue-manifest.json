@@ -1,126 +1,459 @@
 {
   "14-inch-laptop-sleeve": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/14-inch-laptop-sleeve.webp"
+    "image": "assets/catalogue/14-inch-laptop-sleeve.webp",
+    "logoPlacement": {
+      "surface": "Centre of the sleeve’s front panel",
+      "area": [
+        46,
+        50,
+        24,
+        10,
+        17
+      ]
+    }
   },
   "cabin-duffel": {
-    "kind": "catalogue-reference",
     "page": 114,
     "xref": 9751,
     "source_width": 297,
     "source_height": 157,
-    "source": "QF CG V1.pdf",
     "supplier_code": "SB-09",
-    "note": "35 litre class, shoe pocket; pictured gray/black, unlike listed black or olive variants",
-    "enhancement": "Real-ESRGAN x4plus",
-    "image": "assets/catalogue/cabin-duffel.webp"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/cabin-duffel.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/cabin-duffel.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 114
+      },
+      {
+        "page": 114,
+        "xref": 9751,
+        "source_width": 297,
+        "source_height": 157,
+        "supplier_code": "SB-09",
+        "image": "assets/catalogue/cabin-duffel-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier SB-09 example is pictured in grey and black.",
+    "logoPlacement": {
+      "surface": "Front pocket, clear of the zip and piping",
+      "area": [
+        43,
+        51,
+        22,
+        9
+      ]
+    }
   },
   "compact-umbrella": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/compact-umbrella.webp"
+    "image": "assets/catalogue/compact-umbrella.webp",
+    "logoPlacement": {
+      "surface": "Fabric sleeve",
+      "area": [
+        69,
+        65,
+        15,
+        5,
+        22
+      ]
+    }
   },
   "crystal-rectangle-award": {
-    "kind": "catalogue-reference",
     "page": 229,
     "xref": 19192,
     "source_width": 162,
     "source_height": 217,
-    "source": "QF CG V1.pdf",
     "supplier_code": "211",
-    "note": "Inclined rectangular crystal with integrated foot",
-    "enhancement": "Real-ESRGAN x4plus",
-    "image": "assets/catalogue/crystal-rectangle-award.webp"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/crystal-rectangle-award.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/crystal-rectangle-award.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 229
+      },
+      {
+        "page": 229,
+        "xref": 19192,
+        "source_width": 162,
+        "source_height": 217,
+        "supplier_code": "211",
+        "image": "assets/catalogue/crystal-rectangle-award-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Centre of the crystal face",
+      "area": [
+        50,
+        48,
+        28,
+        12
+      ]
+    }
   },
   "engraved-metal-card": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/engraved-metal-card.webp"
+    "image": "assets/catalogue/engraved-metal-card.webp",
+    "logoPlacement": {
+      "surface": "Face of the metal card",
+      "area": [
+        54,
+        48,
+        32,
+        9,
+        -16
+      ]
+    }
   },
   "fleece-zip-jacket": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/fleece-zip-jacket.webp"
+    "image": "assets/catalogue/fleece-zip-jacket.webp",
+    "logoPlacement": {
+      "surface": "Wearer’s left chest",
+      "area": [
+        62,
+        39,
+        10,
+        6
+      ]
+    }
   },
   "glass-carafe-set": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/glass-carafe-set.webp"
+    "image": "assets/catalogue/glass-carafe-set.webp",
+    "logoPlacement": {
+      "surface": "Front of the carafe, above the base",
+      "area": [
+        31,
+        61,
+        15,
+        8
+      ]
+    }
   },
   "multi-tool-keychain": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/multi-tool-keychain.webp"
+    "image": "assets/catalogue/multi-tool-keychain.webp",
+    "logoPlacement": {
+      "surface": "Flat metal body beside the opener",
+      "area": [
+        47,
+        51,
+        13,
+        4,
+        -45
+      ]
+    }
   },
   "sparkling-water-labelled-case": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/sparkling-water-labelled-case.webp"
+    "image": "assets/catalogue/sparkling-water-labelled-case.webp",
+    "logoPlacement": {
+      "surface": "Paper label on the front bottle",
+      "area": [
+        46,
+        62,
+        8,
+        3
+      ]
+    }
   },
   "still-water-labelled-case": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/still-water-labelled-case.webp"
+    "image": "assets/catalogue/still-water-labelled-case.webp",
+    "logoPlacement": {
+      "surface": "Paper label on the front-left bottle",
+      "area": [
+        28,
+        58,
+        10,
+        4
+      ]
+    }
   },
   "stylus-keyring": {
     "kind": "photographic-illustration",
-    "image": "assets/catalogue/stylus-keyring.webp"
+    "image": "assets/catalogue/stylus-keyring.webp",
+    "logoPlacement": {
+      "surface": "Along the metal barrel",
+      "area": [
+        43,
+        53,
+        16,
+        4,
+        -45
+      ]
+    }
   },
   "brass-ballpoint-pen": {
-    "image": "assets/catalogue/brass-ballpoint-pen.webp",
     "page": 67,
     "xref": 5676,
     "source_width": 211,
     "source_height": 109,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/brass-ballpoint-pen.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/brass-ballpoint-pen.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 67
+      },
+      {
+        "page": 67,
+        "xref": 5676,
+        "source_width": 211,
+        "source_height": 109,
+        "image": "assets/catalogue/brass-ballpoint-pen-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Laser mark along the black barrel",
+      "area": [
+        43,
+        51,
+        14,
+        2,
+        -21
+      ]
+    }
   },
   "rfid-passport-wallet": {
-    "image": "assets/catalogue/rfid-passport-wallet.webp",
     "page": 165,
     "xref": 13913,
     "source_width": 152,
     "source_height": 208,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/rfid-passport-wallet.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/rfid-passport-wallet.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 165
+      },
+      {
+        "page": 165,
+        "xref": 13913,
+        "source_width": 152,
+        "source_height": 208,
+        "image": "assets/catalogue/rfid-passport-wallet-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      },
+      {
+        "page": 165,
+        "xref": 13907,
+        "source_width": 201,
+        "source_height": 138,
+        "image": "assets/catalogue/rfid-passport-wallet-inside.webp",
+        "kind": "catalogue-reference",
+        "label": "Inside",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier photo shows the DB-03 document cover. The catalogue does not confirm RFID protection or a snap closure for this model.",
+    "logoPlacement": {
+      "surface": "Front cover",
+      "area": [
+        48,
+        52,
+        25,
+        10
+      ]
+    }
   },
   "reflective-safety-vest": {
-    "image": "assets/catalogue/reflective-safety-vest.webp",
     "page": 178,
     "xref": 14880,
     "source_width": 198,
     "source_height": 291,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/reflective-safety-vest.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/reflective-safety-vest.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 178
+      },
+      {
+        "page": 178,
+        "xref": 14880,
+        "source_width": 198,
+        "source_height": 291,
+        "image": "assets/catalogue/reflective-safety-vest-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Wearer’s left chest, above the reflective stripes",
+      "area": [
+        63,
+        40,
+        10,
+        6
+      ]
+    }
   },
   "cotton-cap": {
-    "image": "assets/catalogue/cotton-cap.webp",
     "page": 179,
     "xref": 14938,
     "source_width": 208,
     "source_height": 121,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/cotton-cap.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/cotton-cap.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 179
+      },
+      {
+        "page": 179,
+        "xref": 14938,
+        "source_width": 208,
+        "source_height": 121,
+        "image": "assets/catalogue/cotton-cap-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Front crown panel above the visor",
+      "area": [
+        47,
+        42,
+        16,
+        8,
+        -8
+      ]
+    }
   },
   "lanyard-and-badge-set": {
-    "image": "assets/catalogue/lanyard-and-badge-set.webp",
     "page": 206,
     "xref": 17796,
     "source_width": 387,
     "source_height": 280,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/lanyard-and-badge-set.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/lanyard-and-badge-set.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 206
+      },
+      {
+        "page": 206,
+        "xref": 17796,
+        "source_width": 387,
+        "source_height": 280,
+        "image": "assets/catalogue/lanyard-and-badge-set-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Along the printed strap",
+      "area": [
+        54,
+        50,
+        13,
+        3,
+        -35
+      ]
+    }
   },
   "retractable-banner-stand": {
-    "image": "assets/catalogue/retractable-banner-stand.webp",
     "page": 270,
     "xref": 21882,
     "source_width": 116,
     "source_height": 284,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/retractable-banner-stand.webp",
+    "gallery": [
+      {
+        "label": "Unprinted view",
+        "image": "assets/catalogue/retractable-banner-stand.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 270
+      },
+      {
+        "page": 270,
+        "xref": 21882,
+        "source_width": 116,
+        "source_height": 284,
+        "image": "assets/catalogue/retractable-banner-stand-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Upper section of the replaceable graphic",
+      "area": [
+        50,
+        28,
+        22,
+        9
+      ]
+    }
   },
   "recycled-cotton-tote": {
-    "image": "assets/catalogue/recycled-cotton-tote.webp",
     "page": 104,
     "xref": 8876,
     "source_width": 233,
     "source_height": 409,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/recycled-cotton-tote.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/recycled-cotton-tote.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 104
+      },
+      {
+        "page": 104,
+        "xref": 8876,
+        "source_width": 233,
+        "source_height": 409,
+        "image": "assets/catalogue/recycled-cotton-tote-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Centre of the main fabric panel",
+      "area": [
+        50,
+        66,
+        28,
+        12
+      ]
+    }
   },
   "bamboo-desk-organiser": {
     "kind": "catalogue-reconstruction",
@@ -157,70 +490,279 @@
         "source_height": 261,
         "enhancement": "Real-ESRGAN x4plus"
       }
-    ]
+    ],
+    "logoPlacement": {
+      "surface": "Engraving on the front bamboo rail",
+      "area": [
+        26,
+        76,
+        18,
+        3,
+        12
+      ]
+    }
   },
   "cork-notebook-set": {
+    "page": 92,
+    "xref": 7670,
+    "source_width": 164,
+    "source_height": 266,
+    "supplier_code": "MB-05-C",
+    "kind": "catalogue-reconstruction",
     "image": "assets/catalogue/cork-notebook-set.webp",
-    "page": 238,
-    "xref": 19780,
-    "source_width": 240,
-    "source_height": 212,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/cork-notebook-set.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 92
+      },
+      {
+        "page": 92,
+        "xref": 7670,
+        "source_width": 164,
+        "source_height": 266,
+        "supplier_code": "MB-05-C",
+        "image": "assets/catalogue/cork-notebook-set-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      },
+      {
+        "page": 92,
+        "xref": 7682,
+        "source_width": 89,
+        "source_height": 72,
+        "image": "assets/catalogue/cork-notebook-set-inside.webp",
+        "kind": "catalogue-reference",
+        "label": "Inside",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier photo shows the MB-05-C cork notebook. A separate refill is not pictured.",
+    "logoPlacement": {
+      "surface": "Front cover, clear of the elastic",
+      "area": [
+        47,
+        44,
+        24,
+        10
+      ]
+    }
   },
   "wireless-charging-pad": {
-    "image": "assets/catalogue/wireless-charging-pad.webp",
     "page": 11,
     "xref": 664,
     "source_width": 280,
     "source_height": 233,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/wireless-charging-pad.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/wireless-charging-pad.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 11
+      },
+      {
+        "page": 11,
+        "xref": 664,
+        "source_width": 280,
+        "source_height": 233,
+        "image": "assets/catalogue/wireless-charging-pad-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Centre of the bamboo charging surface",
+      "area": [
+        54,
+        53,
+        23,
+        8,
+        8
+      ]
+    }
   },
   "metal-usb-flash-drive": {
-    "image": "assets/catalogue/metal-usb-flash-drive.webp",
     "page": 40,
     "xref": 2770,
     "source_width": 225,
     "source_height": 163,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/metal-usb-flash-drive.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/metal-usb-flash-drive.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 40
+      },
+      {
+        "page": 40,
+        "xref": 2770,
+        "source_width": 225,
+        "source_height": 163,
+        "image": "assets/catalogue/metal-usb-flash-drive-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Flat metal near the connector",
+      "area": [
+        33,
+        62,
+        11,
+        4,
+        -34
+      ]
+    }
   },
   "mini-bluetooth-speaker": {
+    "page": 16,
+    "xref": 938,
+    "source_width": 258,
+    "source_height": 243,
+    "supplier_code": "SPK-005-BLK",
+    "kind": "catalogue-reconstruction",
     "image": "assets/catalogue/mini-bluetooth-speaker.webp",
-    "page": 19,
-    "xref": 1238,
-    "source_width": 246,
-    "source_height": 289,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/mini-bluetooth-speaker.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 16
+      },
+      {
+        "page": 16,
+        "xref": 938,
+        "source_width": 258,
+        "source_height": 243,
+        "supplier_code": "SPK-005-BLK",
+        "image": "assets/catalogue/mini-bluetooth-speaker-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Small mark on the fabric grille",
+      "area": [
+        46,
+        54,
+        18,
+        8
+      ]
+    }
   },
   "matte-steel-bottle": {
-    "image": "assets/catalogue/matte-steel-bottle.webp",
     "page": 124,
     "xref": 10748,
     "source_width": 246,
     "source_height": 500,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/matte-steel-bottle.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/matte-steel-bottle.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 124
+      },
+      {
+        "page": 124,
+        "xref": 10748,
+        "source_width": 246,
+        "source_height": 500,
+        "image": "assets/catalogue/matte-steel-bottle-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Front body below the shoulder",
+      "area": [
+        50,
+        58,
+        16,
+        10
+      ]
+    }
   },
   "ceramic-mug": {
-    "image": "assets/catalogue/ceramic-mug.webp",
     "page": 137,
     "xref": 12060,
     "source_width": 170,
     "source_height": 160,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/ceramic-mug.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/ceramic-mug.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 137
+      },
+      {
+        "page": 137,
+        "xref": 12060,
+        "source_width": 170,
+        "source_height": 160,
+        "image": "assets/catalogue/ceramic-mug-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Outer face of the mug",
+      "area": [
+        38,
+        54,
+        28,
+        13
+      ]
+    }
   },
   "double-wall-tumbler": {
-    "image": "assets/catalogue/double-wall-tumbler.webp",
     "page": 132,
     "xref": 11642,
     "source_width": 126,
     "source_height": 254,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/double-wall-tumbler.webp",
+    "gallery": [
+      {
+        "label": "Unprinted view",
+        "image": "assets/catalogue/double-wall-tumbler.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 132
+      },
+      {
+        "page": 132,
+        "xref": 11642,
+        "source_width": 126,
+        "source_height": 254,
+        "image": "assets/catalogue/double-wall-tumbler-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Front face below the lid",
+      "area": [
+        50,
+        51,
+        21,
+        12
+      ]
+    }
   },
   "hardcover-journal": {
     "image": "assets/catalogue/hardcover-journal.webp",
@@ -229,61 +771,204 @@
     "source_width": 221,
     "source_height": 403,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "logoPlacement": {
+      "surface": "Plain section of the front cover",
+      "area": [
+        50,
+        62,
+        24,
+        8
+      ]
+    }
   },
   "classic-polo-shirt": {
-    "image": "assets/catalogue/classic-polo-shirt.webp",
     "page": 176,
     "xref": 14783,
     "source_width": 235,
     "source_height": 267,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/classic-polo-shirt.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/classic-polo-shirt.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 176
+      },
+      {
+        "page": 176,
+        "xref": 14783,
+        "source_width": 235,
+        "source_height": 267,
+        "image": "assets/catalogue/classic-polo-shirt-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Wearer’s left chest on the front charcoal polo",
+      "area": [
+        70,
+        73,
+        4.5,
+        2.8
+      ]
+    }
   },
   "welcome-desk-set": {
-    "image": "assets/catalogue/welcome-desk-set.webp",
     "page": 244,
     "xref": 20048,
     "source_width": 212,
     "source_height": 236,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/welcome-desk-set.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/welcome-desk-set.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 244
+      },
+      {
+        "page": 244,
+        "xref": 20048,
+        "source_width": 212,
+        "source_height": 236,
+        "image": "assets/catalogue/welcome-desk-set-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier example also includes a retractable badge holder."
   },
   "traveller-gift-box": {
-    "image": "assets/catalogue/traveller-gift-box.webp",
     "page": 248,
     "xref": 20395,
     "source_width": 266,
     "source_height": 266,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/traveller-gift-box.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/traveller-gift-box.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 248
+      },
+      {
+        "page": 248,
+        "xref": 20395,
+        "source_width": 266,
+        "source_height": 266,
+        "image": "assets/catalogue/traveller-gift-box-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier example shows a flask and desk accessories. An exact photo of the travel set is pending.",
+    "logoPlacement": {
+      "surface": "Front of the flask",
+      "area": [
+        21,
+        54,
+        7,
+        7
+      ]
+    }
   },
   "executive-stationery-set": {
-    "image": "assets/catalogue/executive-stationery-set.webp",
     "page": 244,
     "xref": 20106,
     "source_width": 238,
     "source_height": 212,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/executive-stationery-set.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/executive-stationery-set.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 244
+      },
+      {
+        "page": 244,
+        "xref": 20106,
+        "source_width": 238,
+        "source_height": 212,
+        "image": "assets/catalogue/executive-stationery-set-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ]
   },
   "walnut-plaque": {
+    "page": 233,
+    "xref": 19400,
+    "source_width": 220,
+    "source_height": 221,
+    "supplier_code": "WPL series",
+    "kind": "catalogue-reconstruction",
     "image": "assets/catalogue/walnut-plaque.webp",
-    "page": 232,
-    "xref": 19376,
-    "source_width": 102,
-    "source_height": 127,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "gallery": [
+      {
+        "label": "Unprinted view",
+        "image": "assets/catalogue/walnut-plaque.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 233
+      },
+      {
+        "page": 233,
+        "xref": 19400,
+        "source_width": 220,
+        "source_height": 221,
+        "supplier_code": "WPL series",
+        "image": "assets/catalogue/walnut-plaque-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier example has a metal plate in a wood presentation case. The catalogue does not specify the wood species.",
+    "logoPlacement": {
+      "surface": "Upper section of the metal plate",
+      "area": [
+        52,
+        39,
+        27,
+        9
+      ]
+    }
   },
   "leather-card-holder": {
-    "image": "assets/catalogue/leather-card-holder.webp",
     "page": 163,
     "xref": 13787,
     "source_width": 276,
     "source_height": 151,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/leather-card-holder.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/leather-card-holder.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 163
+      },
+      {
+        "page": 163,
+        "xref": 13787,
+        "source_width": 276,
+        "source_height": 151,
+        "image": "assets/catalogue/leather-card-holder-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ]
   },
   "round-button-badge": {
     "image": "assets/catalogue/round-button-badge.webp",
@@ -292,7 +977,16 @@
     "source_width": 206,
     "source_height": 206,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "logoPlacement": {
+      "surface": "Round front face",
+      "area": [
+        51,
+        51,
+        39,
+        15
+      ]
+    }
   },
   "round-stress-ball": {
     "image": "assets/catalogue/round-stress-ball.webp",
@@ -301,25 +995,79 @@
     "source_width": 606,
     "source_height": 310,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "logoPlacement": {
+      "surface": "Front of the red ball",
+      "area": [
+        45,
+        40,
+        6,
+        3
+      ]
+    }
   },
   "year-end-celebration-box": {
-    "image": "assets/catalogue/year-end-celebration-box.webp",
     "page": 248,
     "xref": 20368,
     "source_width": 266,
     "source_height": 266,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/year-end-celebration-box.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/year-end-celebration-box.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 248
+      },
+      {
+        "page": 248,
+        "xref": 20368,
+        "source_width": 266,
+        "source_height": 266,
+        "image": "assets/catalogue/year-end-celebration-box-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The supplier example includes a mug and coaster. Contents differ from the sample seasonal set."
   },
   "celebration-lapel-pin-set": {
-    "image": "assets/catalogue/celebration-lapel-pin-set.webp",
     "page": 184,
     "xref": 15343,
     "source_width": 252,
     "source_height": 252,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/celebration-lapel-pin-set.webp",
+    "gallery": [
+      {
+        "label": "Unprinted view",
+        "image": "assets/catalogue/celebration-lapel-pin-set.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 184
+      },
+      {
+        "page": 184,
+        "xref": 15343,
+        "source_width": 252,
+        "source_height": 252,
+        "image": "assets/catalogue/celebration-lapel-pin-set-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "sourceNote": "The catalogue shows the face and reverse of the badge.",
+    "logoPlacement": {
+      "surface": "Centre of the enamel face",
+      "area": [
+        36,
+        49,
+        22,
+        10
+      ]
+    }
   },
   "photo-frame-with-plate": {
     "image": "assets/catalogue/photo-frame-with-plate.webp",
@@ -328,7 +1076,8 @@
     "source_width": 335,
     "source_height": 335,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "sourceNote": "Page 170 shows a bamboo frame with a digital clock. A supplier photo of the plate version is pending."
   },
   "gym-drawstring-bag": {
     "image": "assets/catalogue/gym-drawstring-bag.webp",
@@ -337,16 +1086,51 @@
     "source_width": 303,
     "source_height": 223,
     "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "enhancement": "Real-ESRGAN x4plus",
+    "logoPlacement": {
+      "surface": "Centre of the fabric front",
+      "area": [
+        49,
+        52,
+        27,
+        12
+      ]
+    }
   },
   "stainless-sports-bottle": {
-    "image": "assets/catalogue/stainless-sports-bottle.webp",
     "page": 128,
     "xref": 11242,
     "source_width": 503,
     "source_height": 569,
-    "kind": "catalogue-reference",
-    "enhancement": "Real-ESRGAN x4plus"
+    "kind": "catalogue-reconstruction",
+    "image": "assets/catalogue/stainless-sports-bottle.webp",
+    "gallery": [
+      {
+        "label": "Studio view",
+        "image": "assets/catalogue/stainless-sports-bottle.webp",
+        "kind": "catalogue-reconstruction",
+        "page": 128
+      },
+      {
+        "page": 128,
+        "xref": 11242,
+        "source_width": 503,
+        "source_height": 569,
+        "image": "assets/catalogue/stainless-sports-bottle-original.webp",
+        "kind": "catalogue-reference",
+        "label": "Catalogue photo",
+        "enhancement": "Real-ESRGAN x4plus"
+      }
+    ],
+    "logoPlacement": {
+      "surface": "Centre band on the bottle body",
+      "area": [
+        50,
+        58,
+        16,
+        10
+      ]
+    }
   },
   "sustainable-gifting": {
     "image": "assets/catalogue/sustainable-gifting.webp",
