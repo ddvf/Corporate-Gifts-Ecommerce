@@ -22,36 +22,54 @@ async function run() {
     await page.goto(category);
     const card = page.locator('.product-card').first();
     const field = card.getByRole('spinbutton');
+    const minus = card.getByRole('button', { name: /^Decrease quantity/ });
+    const plus = card.getByRole('button', { name: /^Increase quantity/ });
     const add = card.getByRole('button', { name: 'Add to cart', exact: true });
     const dialog = page.getByRole('dialog');
     const slug = await card.getAttribute('data-product-slug');
     const product = await (await page.request.get(root + '/api/product.php', { params: { slug } })).json();
     assert.equal(await field.inputValue(), '1');
+    assert(await minus.isDisabled());
+    await plus.click();
+    assert.equal(await field.inputValue(), '2');
+    assert.equal(await page.locator('.product-card').nth(1).getByRole('spinbutton').inputValue(), '1');
+    await minus.click();
+    assert.equal(await field.inputValue(), '1');
+    assert(await minus.isDisabled());
     for (const invalid of ['0', '1.5', '']) {
       await field.fill(invalid);
       await add.click();
       assert.equal(await field.evaluate(input => input.matches(':invalid')), true);
     }
-    await field.fill('4');
+    await plus.click();
+    assert.equal(await field.inputValue(), '1');
+    await field.fill('1200');
+    await plus.click();
+    assert.equal(await field.inputValue(), '1201');
     await add.click();
     await page.getByText('The cart is coming soon.', { exact: true }).waitFor();
     assert.deepEqual(requests, []);
 
     await card.getByRole('button', { name: /Quick view/ }).click();
     const modalField = dialog.getByRole('spinbutton');
-    assert.equal(await modalField.inputValue(), '4');
+    assert.equal(await modalField.inputValue(), '1201');
     pageReady = true;
-    await modalField.fill('7');
+    await dialog.getByRole('button', { name: /^Decrease quantity/ }).click();
+    assert.equal(await modalField.inputValue(), '1200');
+    await modalField.fill('3500');
+    await dialog.getByRole('button', { name: /^Increase quantity/ }).press('Space');
+    assert.equal(await modalField.inputValue(), '3501');
     await modalField.press('Enter');
     await dialog.getByText('The cart is coming soon.', { exact: true }).waitFor();
     assert.equal(page.url(), category);
-    assert.deepEqual(requests, [{ product_id: product.data.id, quantity: 7 }]);
+    assert.deepEqual(requests, [{ product_id: product.data.id, quantity: 3501 }]);
     await page.keyboard.press('Escape');
-    assert.equal(await field.inputValue(), '7');
+    assert.equal(await field.inputValue(), '3501');
+    assert(await minus.isEnabled());
 
     apiReady = true;
     await Promise.all([page.waitForURL(cart), add.click()]);
-    assert.deepEqual(requests[1], { product_id: product.data.id, quantity: 7 });
+    assert.deepEqual(requests[1], { product_id: product.data.id, quantity: 3501 });
 
     await page.goto(category);
     await card.getByRole('button', { name: /Quick view/ }).click();

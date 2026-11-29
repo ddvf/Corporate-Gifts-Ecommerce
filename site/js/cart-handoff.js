@@ -43,19 +43,38 @@ export function addToCartForm(product, cardQuantity) {
     inputmode: 'numeric', value: cardQuantity?.validity.valid ? cardQuantity.value : 1,
     'aria-label': `Quantity for ${product.name}`
   });
-  if (cardQuantity) {
-    quantity.addEventListener('input', () => {
-      if (quantity.validity.valid) cardQuantity.value = quantity.value;
-    });
+  const decrease = el('button', { type: 'button', text: '−', 'aria-label': `Decrease quantity for ${product.name}` });
+  const increase = el('button', { type: 'button', text: '+', 'aria-label': `Increase quantity for ${product.name}` });
+  function updateSteps() {
+    decrease.disabled = !(quantity.valueAsNumber > Number(quantity.min));
+    increase.disabled = quantity.valueAsNumber >= Number(quantity.max);
   }
+  updateSteps();
+  decrease.addEventListener('click', () => {
+    quantity.stepDown();
+    quantity.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  increase.addEventListener('click', () => {
+    quantity.stepUp();
+    quantity.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  quantity.addEventListener('input', () => {
+    updateSteps();
+    if (cardQuantity && quantity.validity.valid) {
+      cardQuantity.value = quantity.value;
+      cardQuantity.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  const picker = el('fieldset', { class: 'quantity-picker' }, el('legend', { text: 'Qty' }),
+    el('div', { class: 'quantity-stepper' }, decrease, quantity, increase));
   const control = el('button', { type: 'submit', class: 'buy-button', text: 'Add to cart' });
-  const form = el('form', { class: 'add-to-cart' }, el('label', {}, 'Qty', quantity), control);
+  const form = el('form', { class: 'add-to-cart' }, picker, control);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (control.disabled) return;
     const count = quantity.valueAsNumber;
     control.disabled = true;
-    quantity.readOnly = true;
+    picker.disabled = true;
     try {
       if (!await cartPageReady(control)) return;
       const response = await fetch('../api/cart.php', {
@@ -78,7 +97,7 @@ export function addToCartForm(product, cardQuantity) {
       notify(control, 'Couldn’t confirm the item was added. Check your cart before trying again.');
     } finally {
       control.disabled = false;
-      quantity.readOnly = false;
+      picker.disabled = false;
     }
   });
   return form;
