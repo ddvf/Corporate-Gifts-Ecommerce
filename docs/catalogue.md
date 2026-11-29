@@ -31,13 +31,13 @@ Keep `site/` and `api/` together when serving the clone, including in a subdirec
 
 Cards use 320- and 640-pixel WebPs and let the browser choose a size for its viewport and pixel density. Quick view and article pages load the larger image. To refresh card sizes after changing photography, run `python tools/build-image-previews.py` with Pillow installed and commit the resulting images and manifest.
 
-Product-card frames in `css/storefront.css` define the square display area. The image manifest’s width and height describe the source file. For an alternate catalogue photo, update the corresponding `gallery` entry in the manifest. Run `python prepare-catalogue-images.py --help` from `tools/` for the PDF, scratch directory and upscaler options.
+Product-card frames in `css/storefront.css` define the square display area. The image manifest’s width and height describe the source file. Run `python prepare-catalogue-images.py --help` from `tools/` for the PDF, scratch directory and upscaler options.
 
 ## Quick-view images
 
-The manifest at `site/assets/catalogue-manifest.json` records supplier PDF page and image references, gallery views, and suggested logo positions. Reconstructed products include a **Catalogue photo** view of the actual embedded image, enlarged using Real-ESRGAN x4plus. **Unprinted view** removes the example artwork to show the blank item. Products without a matching PDF photo are labelled as illustrations. Known differences between a sample listing and its supplier example appear in quick view.
+Quick View opens the full-size `image` from `site/assets/catalogue-manifest.json`. When a product has another angle, put the primary image first in its `gallery`, followed by the extra view with a label such as **Inside** or **In use**. Products with a single view need only the primary image.
 
-A placement guide uses percentages of the square primary image, in the order centre X, centre Y, width, height, and optional clockwise rotation. Its caption identifies the suggested surface. Update the coordinates when replacing the primary image. Guides are illustrative. The custom branding and upload tool belongs to Yousif.
+The image preparation script uses `sourcePhoto` to rebuild supplier reference files. Supplier notes and PDF references are for maintainers.
 
 ## Cart handoff
 

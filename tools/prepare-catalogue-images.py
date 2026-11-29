@@ -65,8 +65,11 @@ def main():
     manifest = json.loads((SITE / "assets/catalogue-manifest.json").read_text(encoding="utf-8"))
     photos = {slug: row for slug, row in manifest.items() if row["kind"] == "catalogue-reference"}
     for row in manifest.values():
+        source = row.get("sourcePhoto")
+        if source:
+            photos[Path(source["image"]).stem] = source
         for extra in row.get("gallery", []):
-            if extra["kind"] == "catalogue-reference":
+            if extra.get("kind") == "catalogue-reference":
                 photos[Path(extra["image"]).stem] = extra
     if args.only:
         photos = {slug: photos[slug] for slug in args.only}
