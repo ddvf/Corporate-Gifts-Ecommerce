@@ -1,6 +1,6 @@
 # Alqoud Gifts Catalogue API
 
-Sara's backend implementation for the Alqoud corporate-gifts website, including a MySQL product catalogue and six PHP API endpoints that return JSON responses.
+Backend implementation for the Alqoud corporate-gifts website, including the product catalogue, commerce endpoints, and cart, checkout, and custom-branding pages.
 
 ## Requirements
 
@@ -79,6 +79,38 @@ mysql -u root -p shop < seed.sql
 3. **Never commit `api/config.php`.** The repository's `.gitignore` excludes the configuration file. `api/.htaccess` also denies direct HTTP access to the real configuration and to `db.php`.
 
 4. `api/db.php` reads this configuration through PDO, uses prepared statements, and returns a generic JSON error if the configuration or database connection is invalid.
+
+## Yousif's Commerce Setup
+
+The commerce APIs use PHP sessions for the visitor identity and store cart lines in MySQL. They use the same `api/config.php` PDO connection as the catalogue endpoints.
+
+For a new local database, import `schema.sql` followed by `seed.sql` as described above. The schema creates the six catalogue tables and the commerce tables (`cart_items`, `orders`, `order_items`, `quote_requests`, `contact_messages`, and `newsletter_subscribers`). **Importing `schema.sql` drops and recreates the project tables**, so use it only for a fresh development database or after backing up data. If the catalogue already exists and you need to retain its data, apply `migrations/001_commerce_tables.sql` instead; it creates the commerce tables without dropping existing data.
+
+Open the pages through Apache, not by double-clicking the HTML files:
+
+```text
+http://localhost/Corporate-Gifts-Ecommerce/site/cart.html
+http://localhost/Corporate-Gifts-Ecommerce/site/checkout.html
+http://localhost/Corporate-Gifts-Ecommerce/site/custom-branding.html
+```
+
+The quote endpoint accepts an optional `logo` upload. It validates the actual PNG/JPG MIME type, image contents, and 2 MB limit, then stores a randomized filename under `api/uploads/logos/`. The upload directory denies script execution.
+
+### Commerce endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `api/cart.php` | Read the session cart and server-calculated BHD totals |
+| `POST` | `api/cart.php` | Add `{ "product_id": 8, "quantity": 2 }` |
+| `PUT` | `api/cart.php` | Replace a line quantity using the same JSON fields |
+| `DELETE` | `api/cart.php` | Remove a product using `{ "product_id": 8 }` |
+| `POST` | `api/orders.php` | Checkout with `{ "name", "phone", "address", "notes" }`; creates order and items transactionally, sets pay-on-delivery, and empties cart |
+| `GET` | `api/orders.php?mine=1` | List orders for the signed-in `$_SESSION['user_id']` (provided by the account API) |
+| `POST` | `api/quotes.php` | Accept quote fields; supports `multipart/form-data` with optional PNG/JPG `logo` |
+| `POST` | `api/contact.php` | Save `{ "name", "email", "phone", "message" }` |
+| `POST` | `api/newsletter.php` | Subscribe `{ "email" }`; repeated email submissions are idempotent |
+
+All mutation endpoints accept JSON except quote requests, which use `multipart/form-data` for the optional file. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
 
 ## API Conventions
 
