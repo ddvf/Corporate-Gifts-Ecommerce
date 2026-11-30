@@ -1,0 +1,50 @@
+.product-gallery {
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+.gallery-main {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.gallery-thumbs button {
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+}
+.gallery-thumbs button.active {
+  border-color: #0a58ca;
+}
+.gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-options {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  max-width: 320px;
+}
+.product-options label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.product-options select,
+.product-options input {
+  padding: 8px;
+  min-width: 140px;
+}

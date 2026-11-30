@@ -1,0 +1,149 @@
+const status = document.getElementById("product-status");
+const params = new URLSearchParams(window.location.search);
+const slug = params.get("slug");
+
+function renderGallery(product) {
+  const gallery = document.createElement("div");
+  gallery.className = "product-gallery";
+
+  const mainImage = document.createElement("img");
+  mainImage.className = "gallery-main";
+
+  const thumbs = document.createElement("div");
+  thumbs.className = "gallery-thumbs";
+
+  function showImage(image, button) {
+    mainImage.src = image.path;
+    mainImage.alt = image.alt;
+    thumbs.querySelectorAll("button").forEach(function (b) {
+      b.classList.toggle("active", b === button);
+    });
+  }
+
+  product.images.forEach(function (image, index) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", "Show image " + (index + 1));
+
+    const thumb = document.createElement("img");
+    thumb.src = image.path;
+    thumb.alt = "";
+    button.append(thumb);
+
+    button.addEventListener("click", function () {
+      showImage(image, button);
+    });
+
+    thumbs.append(button);
+    if (index === 0) {
+      showImage(image, button);
+    }
+  });
+
+  gallery.append(mainImage, thumbs);
+  return gallery;
+}
+
+function renderOptions(product) {
+  const box = document.createElement("div");
+  box.className = "product-options";
+
+  product.options.forEach(function (option) {
+    const label = document.createElement("label");
+    label.textContent = option.name + ": ";
+
+    const select = document.createElement("select");
+    select.name = option.name;
+
+    option.values.forEach(function (item) {
+      const choice = document.createElement("option");
+      choice.value = item.id;
+      choice.textContent = item.value;
+      select.append(choice);
+    });
+
+    label.append(select);
+    box.append(label);
+  });
+
+  const qtyLabel = document.createElement("label");
+  qtyLabel.textContent = "Quantity: ";
+
+  const qty = document.createElement("input");
+  qty.type = "number";
+  qty.id = "quantity";
+  qty.min = 1;
+  qty.value = 1;
+
+  qtyLabel.append(qty);
+  box.append(qtyLabel);
+
+  return box;
+}
+
+function renderProduct(product) {
+  const page = document.getElementById("product-page");
+  page.replaceChildren();
+
+  const breadcrumb = document.createElement("nav");
+  breadcrumb.className = "breadcrumb";
+  breadcrumb.setAttribute("aria-label", "Breadcrumb");
+
+  const catalogueLink = document.createElement("a");
+  catalogueLink.href = "all-products.html";
+  catalogueLink.textContent = "Catalogue";
+
+  const categoryName = document.createElement("span");
+  categoryName.textContent = product.category.name;
+
+  const current = document.createElement("span");
+  current.textContent = product.name;
+
+  breadcrumb.append(catalogueLink, " / ", categoryName, " / ", current);
+
+  const title = document.createElement("h1");
+  title.textContent = product.name;
+
+  const price = document.createElement("p");
+  price.className = "product-price";
+  price.textContent = Number(product.price).toFixed(3) + " " + product.currency;
+
+  const summary = document.createElement("p");
+  summary.textContent = product.short_description;
+
+  page.append(
+    breadcrumb,
+    renderGallery(product),
+    title,
+    price,
+    summary,
+    renderOptions(product),
+  );
+}
+
+async function loadProduct() {
+  if (!slug) {
+    status.textContent = "No product selected.";
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "../api/product.php?slug=" + encodeURIComponent(slug),
+    );
+    const result = await response.json();
+
+    if (!result.success) {
+      status.textContent = "Product not found.";
+      return;
+    }
+
+    const product = result.data;
+    status.hidden = true;
+    renderProduct(product);
+  } catch (error) {
+    status.textContent = "Something went wrong. Please try again.";
+  }
+}
+
+loadProduct();
