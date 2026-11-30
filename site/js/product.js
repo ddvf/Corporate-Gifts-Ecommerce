@@ -9,6 +9,23 @@ function renderGallery(product) {
   const mainImage = document.createElement("img");
   mainImage.className = "gallery-main";
 
+  const zoomBox = document.createElement("div");
+  zoomBox.className = "gallery-zoom";
+  zoomBox.append(mainImage);
+
+  zoomBox.addEventListener("mouseenter", function () {
+    zoomBox.classList.add("zoomed");
+  });
+  zoomBox.addEventListener("mouseleave", function () {
+    zoomBox.classList.remove("zoomed");
+  });
+  zoomBox.addEventListener("mousemove", function (event) {
+    const rect = zoomBox.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    mainImage.style.transformOrigin = x + "% " + y + "%";
+  });
+
   const thumbs = document.createElement("div");
   thumbs.className = "gallery-thumbs";
 
@@ -40,7 +57,7 @@ function renderGallery(product) {
     }
   });
 
-  gallery.append(mainImage, thumbs);
+  gallery.append(zoomBox, thumbs);
   return gallery;
 }
 
@@ -151,15 +168,21 @@ function renderProduct(product) {
   const summary = document.createElement("p");
   summary.textContent = product.short_description;
 
-  page.append(
-    breadcrumb,
-    renderGallery(product),
+  const info = document.createElement("div");
+  info.className = "product-info";
+  info.append(
     title,
     price,
     summary,
     renderOptions(product),
     renderActions(product),
   );
+
+  const layout = document.createElement("div");
+  layout.className = "product-layout";
+  layout.append(renderGallery(product), info);
+
+  page.append(breadcrumb, layout);
 }
 
 async function loadProduct() {
