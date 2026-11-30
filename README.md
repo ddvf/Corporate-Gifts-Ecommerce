@@ -94,7 +94,7 @@ http://localhost/Corporate-Gifts-Ecommerce/site/checkout.html
 http://localhost/Corporate-Gifts-Ecommerce/site/custom-branding.html
 ```
 
-The quote endpoint accepts an optional `logo` upload. It validates the actual PNG/JPG MIME type, image contents, and 2 MB limit, then stores a randomized filename under `api/uploads/logos/`. The upload directory denies script execution.
+The quote endpoint accepts an optional `logo` upload. It validates the actual PNG/JPG MIME type, image contents, and 2 MB limit, then stores a randomized filename under `api/uploads/logos/`. The upload directory denies script execution. Set PHP's `post_max_size` to at least `3M` so a 2 MB file plus multipart form fields can reach the endpoint.
 
 ### Commerce endpoints
 
@@ -118,7 +118,7 @@ All mutation endpoints accept JSON except quote requests, which use `multipart/f
 
   `http://localhost/Corporate-Gifts-Ecommerce/api/`
 
-- All endpoints are designed for GET requests. Other HTTP methods return HTTP 405 with JSON.
+- Catalogue and blog endpoints use GET. Commerce methods are listed above; unsupported methods return HTTP 405 with JSON.
 - Successful responses use `success: true`, `message: "OK"`, and `data`. List endpoints also include `meta`.
 - Error responses use `success: false` and a message.
 - Common HTTP status codes:
