@@ -81,6 +81,46 @@ function renderOptions(product) {
   return box;
 }
 
+function renderActions(product) {
+  const box = document.createElement("div");
+  box.className = "product-actions";
+
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.textContent = "Add to Cart";
+
+  const message = document.createElement("p");
+  message.setAttribute("role", "status");
+
+  addButton.addEventListener("click", function () {
+    const quantity = parseInt(document.getElementById("quantity").value, 10);
+
+    if (!quantity || quantity < 1) {
+      message.textContent = "Please enter a quantity of 1 or more.";
+      return;
+    }
+
+    const optionIds = [];
+    document
+      .querySelectorAll(".product-options select")
+      .forEach(function (select) {
+        optionIds.push(Number(select.value));
+      });
+
+    // The cart API will be called here later.
+    console.log({
+      product_id: product.id,
+      option_ids: optionIds,
+      quantity: quantity,
+    });
+    message.textContent =
+      "Ready to add " + quantity + " x " + product.name + " to the cart.";
+  });
+
+  box.append(addButton, message);
+  return box;
+}
+
 function renderProduct(product) {
   const page = document.getElementById("product-page");
   page.replaceChildren();
@@ -118,6 +158,7 @@ function renderProduct(product) {
     price,
     summary,
     renderOptions(product),
+    renderActions(product),
   );
 }
 
