@@ -108,3 +108,22 @@ pnpm test
 ```
 
 The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
+
+## Header & footer
+
+The header, navigation, Reseller Portal mega menu, mobile drawer, footer and floating WhatsApp button come from one script, `site/js/header.js` (owner: Vivan). To use them on a page in `site/`, add these three things:
+
+```html
+<link rel="stylesheet" href="css/header.css">          <!-- in <head>, after styles.css -->
+
+<div id="site-header"></div>   <!-- top of <body> -->
+...
+<div id="site-footer"></div>   <!-- end of <body> -->
+
+<script src="js/header.js" defer></script>
+```
+
+- After adding an item to the cart, update the header count with `document.dispatchEvent(new Event('cart:updated'))` or `window.SiteHeader.refreshCartCount()`.
+- The script calls `api/cart.php`, `api/brands.php`, `api/categories.php`, `api/products.php?search=` and `api/newsletter.php`. If any of them fail, it uses `site/js/mock-header-data.js` and logs a console warning.
+- The company name, contact details and WhatsApp number are constants at the top of `header.js`.
+- Test page: `site/header-demo.html`.
