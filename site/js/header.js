@@ -150,8 +150,9 @@
     return `
       <form class="sh-search" role="search" action="all-products.html" method="get" data-search>
         <label class="sh-visually-hidden" for="${id}">Search products</label>
-        <input id="${id}" class="sh-search__input" type="search" name="search" placeholder="Search gifts, e.g. bottle" maxlength="100" autocomplete="off"
+        <input id="${id}" class="sh-search__input" type="search" name="search" placeholder="Search gifts, e.g. bottle" enterkeyhint="search" maxlength="100" autocomplete="off"
           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list">
+        ${id === 'sh-search' ? '<kbd class="sh-search__kbd" aria-hidden="true" title="Press / to search">/</kbd>' : ''}
         <button class="sh-search__btn" type="submit" aria-label="Search">${ICONS.search}</button>
         <div class="sh-suggest" id="${id}-list" role="listbox" aria-label="Product suggestions" hidden></div>
         <p class="sh-visually-hidden" aria-live="polite" data-search-status></p>
@@ -184,7 +185,7 @@
       if (item.mega) {
         return `<li class="sh-nav__item sh-nav__item--mega" data-mega>
           <button class="sh-nav__link sh-mega__toggle" type="button" aria-expanded="false" aria-controls="sh-mega-panel"${isCurrent(item) ? ' data-current' : ''}>${esc(item.text)}${ICONS.chevron}</button>
-          <div class="sh-mega" id="sh-mega-panel" hidden><div class="sh-container sh-mega__inner">${megaPanelMarkup('sh-mega')}</div></div>
+          <div class="sh-mega" id="sh-mega-panel"><div class="sh-container sh-mega__inner">${megaPanelMarkup('sh-mega')}</div></div>
         </li>`;
       }
       return `<li class="sh-nav__item"><a class="sh-nav__link" href="${esc(item.href)}"${teamAttr(item.href)}${current}>${esc(item.text)}</a></li>`;
@@ -227,6 +228,7 @@
           <a class="sh-logo" href="index.html" aria-label="${esc(COMPANY_NAME)} home">${LOGO}</a>
           <div class="sh-main__search">${searchForm('sh-search')}</div>
           <div class="sh-main__tools">
+            <button class="sh-icon-btn sh-search-btn" type="button" aria-label="Search products" aria-controls="sh-drawer">${ICONS.search}</button>
             <a class="sh-tool" href="login.html"${teamAttr('login.html')}>${ICONS.user}<span class="sh-tool__label">Sign in</span></a>
             <a class="sh-tool sh-cart" href="cart.html" aria-label="Cart">${ICONS.cart}<span class="sh-tool__label">Cart</span><span class="sh-cart__count" data-cart-count aria-hidden="true">0</span></a>
           </div>
@@ -238,8 +240,8 @@
       </nav>
     </header>
 
-    <div class="sh-overlay" data-drawer-close hidden></div>
-    <div class="sh-drawer" id="sh-drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="sh-overlay" data-drawer-close></div>
+    <div class="sh-drawer" id="sh-drawer" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="sh-drawer__head">
         <a class="sh-logo" href="index.html">${LOGO}</a>
         <button class="sh-icon-btn" type="button" aria-label="Close menu" data-drawer-close>${ICONS.close}</button>
@@ -318,7 +320,7 @@
       </div>
     </footer>
 
-    <a class="sh-whatsapp" href="${esc(whatsappURL)}" target="_blank" rel="noopener" aria-label="Chat with ${esc(COMPANY_NAME)} on WhatsApp">${ICONS.whatsapp}</a>`;
+    <a class="sh-whatsapp" href="${esc(whatsappURL)}" target="_blank" rel="noopener" aria-label="Chat with ${esc(COMPANY_NAME)} on WhatsApp">${ICONS.whatsapp}<span class="sh-whatsapp__tip" aria-hidden="true">Chat with us</span></a>`;
   }
 
   /* ===== Cart count ===== */
@@ -337,7 +339,14 @@
     const data = await getWithFallback('cart.php', 'cart');
     const count = Math.max(0, Math.floor(countFromCart(data)));
     const shown = count > 99 ? '99+' : String(count);
-    document.querySelectorAll('[data-cart-count]').forEach(node => { node.textContent = shown; });
+    document.querySelectorAll('[data-cart-count]').forEach(node => {
+      if (node.textContent === shown) return;
+      node.textContent = shown;
+      /* A short "pop" so the visitor notices the cart changed. */
+      node.classList.remove('is-bumped');
+      void node.offsetWidth;
+      node.classList.add('is-bumped');
+    });
     const cart = document.querySelector('.sh-cart');
     if (cart) cart.setAttribute('aria-label', 'Cart, ' + count + (count === 1 ? ' item' : ' items'));
     return count;
@@ -377,6 +386,17 @@
     }
   }
 
+  /* Product name with the typed term wrapped in <mark>, built from text nodes (no innerHTML). */
+  function highlighted(name, term) {
+    const span = el('span', { class: 'sh-suggest__name' });
+    const at = name.toLowerCase().indexOf(term.toLowerCase());
+    if (at < 0) { span.textContent = name; return span; }
+    span.append(name.slice(0, at), el('mark', { text: name.slice(at, at + term.length) }), name.slice(at + term.length));
+    return span;
+  }
+
+  const searchCache = new Map(); // term -> products, shared by both search boxes
+
   function setupSearch(form) {
     const input = form.querySelector('input');
     const list = form.querySelector('[role="listbox"]');
@@ -384,6 +404,7 @@
     let timer = 0;
     let controller = null;
     let active = -1;
+    let shownTerm = '';
 
     const options = () => [...list.querySelectorAll('[role="option"]')];
     function close() {
@@ -414,14 +435,20 @@
       if (controller) controller.abort();
       controller = new AbortController();
       const signal = controller.signal;
+      form.classList.add('is-loading');
       try {
-        const products = (await findProducts(term, signal)).slice(0, MAX_SUGGESTIONS);
+        let products = searchCache.get(term.toLowerCase());
+        if (!products) {
+          products = (await findProducts(term, signal)).slice(0, MAX_SUGGESTIONS);
+          searchCache.set(term.toLowerCase(), products);
+        }
         if (signal.aborted || input.value.trim() !== term) return;
+        shownTerm = term;
         if (!products.length) return message('No products match "' + term + '".');
         const nodes = products.map((p, i) => {
           const a = el('a', { class: 'sh-suggest__item', role: 'option', id: input.id + '-opt-' + i, 'aria-selected': 'false',
             href: 'product.html?slug=' + encodeURIComponent(p.slug), tabindex: '-1' });
-          a.append(el('span', { class: 'sh-suggest__name', text: p.name }));
+          a.append(highlighted(String(p.name || ''), term));
           if (p.price) a.append(el('span', { class: 'sh-suggest__price', text: (p.currency || 'BHD') + ' ' + p.price }));
           return a;
         });
@@ -435,15 +462,31 @@
         if (error.name === 'AbortError') return;
         console.warn('[SiteHeader] search failed:', error);
         message('Suggestions are unavailable. Press Enter to search.');
+      } finally {
+        if (!signal.aborted) form.classList.remove('is-loading');
       }
     }
 
     input.addEventListener('input', () => {
       clearTimeout(timer);
       const term = input.value.trim();
-      if (term.length < 2) { if (controller) controller.abort(); close(); return; }
-      timer = setTimeout(() => run(term), SEARCH_DELAY_MS);
+      if (term.length < 2) { if (controller) controller.abort(); form.classList.remove('is-loading'); shownTerm = ''; close(); return; }
+      /* Cached terms show instantly; new ones wait until typing pauses. */
+      timer = setTimeout(() => run(term), searchCache.has(term.toLowerCase()) ? 0 : SEARCH_DELAY_MS);
     });
+
+    /* Coming back to the box shows the last suggestions again. */
+    input.addEventListener('focus', () => {
+      if (shownTerm && input.value.trim() === shownTerm && list.childElementCount) open();
+    });
+
+    /* Mouse hover and keyboard highlight stay in sync. */
+    list.addEventListener('pointermove', event => {
+      const option = event.target.closest('[role="option"]');
+      if (option) highlight(options().indexOf(option));
+    });
+    /* Keep focus in the input while clicking a suggestion, so focusout does not close the list first. */
+    list.addEventListener('mousedown', event => event.preventDefault());
 
     input.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown') { event.preventDefault(); if (list.hidden && options().length) open(); highlight(active + 1); }
@@ -474,14 +517,21 @@
     let hoverTimer = 0;
 
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    /* The panel stays in the page and is shown with a CSS fade (visibility keeps it
+       out of the tab order and screen readers while closed). */
     function setOpen(open) {
       clearTimeout(hoverTimer);
+      if (open === isOpen()) return;
       toggle.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
       item.classList.toggle('is-open', open);
     }
 
-    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    /* If hover just opened the menu, a click should keep it open, not close it. */
+    let hoverOpenedAt = 0;
+    toggle.addEventListener('click', () => {
+      if (isOpen() && Date.now() - hoverOpenedAt < 600) return;
+      setOpen(!isOpen());
+    });
     toggle.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
@@ -491,12 +541,21 @@
       }
     });
 
-    /* Hover only for real mice, so a tap on touch screens does not open and close at once. */
-    item.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') setOpen(true); });
+    /* Hover only for real mice, so a tap on touch screens does not open and close at once.
+       Hover intent: a short delay so the menu does not flash open when the
+       mouse only passes over it, and a longer grace period before closing. */
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { if (!isOpen()) hoverOpenedAt = Date.now(); setOpen(true); }, 90);
+    });
     item.addEventListener('pointerleave', event => {
       if (event.pointerType !== 'mouse') return;
-      hoverTimer = setTimeout(() => setOpen(false), 150);
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => setOpen(false), 220);
     });
+    /* Clicking a link inside closes the menu straight away (matters for same-page links). */
+    panel.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
 
     item.addEventListener('keydown', event => {
       if (event.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
@@ -510,28 +569,48 @@
     const drawer = root.querySelector('#sh-drawer');
     const overlay = root.querySelector('.sh-overlay');
     const openBtn = root.querySelector('.sh-menu-btn');
+    const searchBtn = root.querySelector('.sh-search-btn');
     const groupToggle = drawer.querySelector('.sh-drawer__group-toggle');
     const group = drawer.querySelector('.sh-drawer__group');
+    let opener = openBtn;
 
+    const isOpen = () => drawer.classList.contains('is-open');
     const focusables = () => [...drawer.querySelectorAll('a[href], button, input')].filter(n => n.offsetParent !== null);
 
-    function setOpen(open) {
-      drawer.hidden = !open;
-      overlay.hidden = !open;
-      openBtn.setAttribute('aria-expanded', String(open));
-      document.documentElement.classList.toggle('sh-scroll-lock', open);
+    /* Opening and closing both slide; CSS visibility keeps the closed drawer out of the tab order. */
+    function setOpen(open, focusTarget) {
+      if (open === isOpen()) return;
+      const html = document.documentElement;
       if (open) {
-        requestAnimationFrame(() => drawer.classList.add('is-open'));
-        const close = drawer.querySelector('[data-drawer-close]');
-        if (close) close.focus();
-      } else {
-        drawer.classList.remove('is-open');
-        openBtn.focus();
+        /* Keep the page from jumping sideways when the scrollbar disappears. */
+        const gap = window.innerWidth - html.clientWidth;
+        html.style.setProperty('--sh-scrollbar-gap', gap + 'px');
+      }
+      html.classList.toggle('sh-scroll-lock', open);
+      drawer.classList.toggle('is-open', open);
+      overlay.classList.toggle('is-open', open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (searchBtn) searchBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const target = focusTarget || drawer.querySelector('[data-drawer-close]');
+        /* Wait a frame so the drawer is visible before focusing inside it. */
+        requestAnimationFrame(() => target && target.focus({ preventScroll: true }));
+      } else if (opener) {
+        opener.focus({ preventScroll: true });
       }
     }
 
-    openBtn.addEventListener('click', () => setOpen(true));
+    openBtn.addEventListener('click', () => { opener = openBtn; setOpen(true); });
+    if (searchBtn) searchBtn.addEventListener('click', () => {
+      opener = searchBtn;
+      setOpen(true, drawer.querySelector('input[type="search"]'));
+    });
     root.querySelectorAll('[data-drawer-close]').forEach(n => n.addEventListener('click', () => setOpen(false)));
+    /* Following a link closes the drawer (needed for same-page links such as Top Brands on the home page). */
+    drawer.addEventListener('click', event => {
+      const a = event.target.closest('a[href]');
+      if (a && !a.matches('.sh-drawer__head .sh-logo')) setOpen(false);
+    });
     groupToggle.addEventListener('click', () => {
       const open = groupToggle.getAttribute('aria-expanded') !== 'true';
       groupToggle.setAttribute('aria-expanded', String(open));
@@ -549,7 +628,7 @@
     });
 
     /* Close the drawer if the window grows past the mobile breakpoint. */
-    window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches && !drawer.hidden) setOpen(false); });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches && isOpen()) setOpen(false); });
   }
 
   /* ===== Newsletter ===== */
@@ -601,6 +680,38 @@
     input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); show('', 'info'); } });
   }
 
+  /* ===== Sticky header ===== */
+  /* The top bar scrolls away; the logo, search and navigation stay on screen.
+     A shadow appears once the page has scrolled. */
+  function setupSticky(headerRoot) {
+    const topbar = headerRoot.querySelector('.sh-topbar');
+    headerRoot.classList.add('sh-sticky');
+    const measure = () => headerRoot.style.setProperty('--sh-topbar-h', topbar.offsetHeight + 'px');
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      headerRoot.classList.toggle('is-scrolled', window.scrollY > topbar.offsetHeight);
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* Press "/" anywhere (outside a form field) to jump to the search box. */
+  function setupSearchShortcut(headerRoot) {
+    document.addEventListener('keydown', event => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const t = event.target;
+      if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      const input = headerRoot.querySelector('#sh-search');
+      if (!input || input.offsetParent === null) return; // hidden on mobile
+      event.preventDefault();
+      input.focus();
+      input.select();
+    });
+  }
+
   /* ===== Start ===== */
   function init() {
     const headerRoot = document.getElementById('site-header');
@@ -611,6 +722,8 @@
       setupMegaMenu(headerRoot);
       setupDrawer(headerRoot);
       headerRoot.querySelectorAll('[data-search]').forEach(setupSearch);
+      setupSticky(headerRoot);
+      setupSearchShortcut(headerRoot);
     }
     if (footerRoot) {
       footerRoot.innerHTML = footerMarkup();
