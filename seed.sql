@@ -6,6 +6,7 @@
 USE shop;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE reviews;
 TRUNCATE TABLE product_options;
 TRUNCATE TABLE product_images;
 TRUNCATE TABLE products;
@@ -418,3 +419,20 @@ Add the person by name on a card or a band. The products can stay standard while
 Order against confirmed start dates, with a small buffer for last-minute joiners. Kits that arrive a week late miss the point.
 
 Keep a stored list of sizes if the kit later grows to include a polo or a jacket. Apparel without a size check is the fastest way to create returns.', 'images/blog/welcome-kits.jpg', 'Alqoud Gifts', 1, '2026-11-22 09:00:00');
+
+INSERT INTO reviews (product_id, name, rating, comment, created_at)
+SELECT p.id, t.reviewer, t.stars,
+       CONCAT(t.opening, p.name, t.closing),
+       LEAST(NOW(), DATE_ADD(p.created_at, INTERVAL 1 + MOD(p.id * 3 + t.n * 5, 20) DAY))
+FROM products p
+JOIN (
+  SELECT 0 AS n, 'Fatima' AS reviewer, 5 AS stars, 'We ordered the ' AS opening, ' for our team and the quality is excellent.' AS closing
+  UNION ALL SELECT 1, 'Ali', 4, 'The ', ' looks great and works well as a corporate gift.'
+  UNION ALL SELECT 2, 'Mariam', 5, 'Our clients loved the ', '. We will order again.'
+  UNION ALL SELECT 3, 'Hassan', 3, 'The ', ' is good, but delivery took longer than expected.'
+  UNION ALL SELECT 4, 'Noor', 4, 'Good value for the ', ' and the logo marking came out neatly.'
+  UNION ALL SELECT 5, 'Yousif', 5, 'The ', ' is exactly as described. Very happy with it.'
+  UNION ALL SELECT 6, 'Zainab', 4, 'We chose the ', ' for a staff event and it was well packaged.'
+  UNION ALL SELECT 7, 'Khalid', 5, 'Great choice: the ', ' suited our branding perfectly.'
+) t ON MOD(p.id + t.n, 8) IN (0, 1, 2)
+WHERE p.is_active = 1;

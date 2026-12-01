@@ -21,6 +21,7 @@ DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS blog_posts;
 DROP TABLE IF EXISTS brands;
 DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS reviews;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -127,4 +128,19 @@ CREATE TABLE blog_posts (
   UNIQUE KEY uq_blog_posts_slug (slug),
   KEY idx_blog_posts_published (is_published, published_at),
   CONSTRAINT chk_blog_posts_published CHECK (is_published IN (0, 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE reviews (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  product_id INT UNSIGNED NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  rating TINYINT UNSIGNED NOT NULL,
+  comment TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_reviews_product (product_id, created_at),
+  CONSTRAINT fk_reviews_product
+    FOREIGN KEY (product_id) REFERENCES products (id)
+    ON DELETE CASCADE,
+  CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
