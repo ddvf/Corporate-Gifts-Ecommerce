@@ -116,7 +116,7 @@ function json_response(array $payload, int $status = 200): void
     header('Referrer-Policy: no-referrer');
     header('Cache-Control: no-store');
     header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: GET, OPTIONS');
+    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type');
 
     $json = json_encode(
@@ -140,16 +140,16 @@ function require_get(): void
 
     if ($method === 'OPTIONS') {
         http_response_code(204);
-        header('Allow: GET, OPTIONS');
+        header('Allow: GET, POST, PUT, DELETE, OPTIONS');
         header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, OPTIONS');
+        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
         header('Access-Control-Max-Age: 600');
         exit;
     }
 
     if ($method !== 'GET') {
-        header('Allow: GET, OPTIONS');
+        header('Allow: GET, POST, PUT, DELETE, OPTIONS');
         json_response([
             'success' => false,
             'message' => 'Method not allowed.',
@@ -410,13 +410,15 @@ function like_pattern(string $value): string
 }
 
 /**
- * @param list<int|string> $params
+ * @param list<int|string|null> $params
  */
 function execute_statement(PDO $pdo, string $sql, array $params = []): PDOStatement
 {
     $statement = $pdo->prepare($sql);
     foreach (array_values($params) as $index => $value) {
-        if (is_int($value)) {
+        if ($value === null) {
+            $statement->bindValue($index + 1, null, PDO::PARAM_NULL);
+        } elseif (is_int($value)) {
             $statement->bindValue($index + 1, $value, PDO::PARAM_INT);
         } else {
             $statement->bindValue($index + 1, (string) $value, PDO::PARAM_STR);
