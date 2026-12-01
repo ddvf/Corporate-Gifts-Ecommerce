@@ -382,7 +382,8 @@ lines.append(",\n".join(post_rows) + ";")
 lines.append("")
 
 text = "\n".join(lines)
-Path("seed.sql").write_text(text, encoding="utf-8")
+seed_path = Path(__file__).resolve().parents[1] / "seed.sql"
+seed_path.write_text(text, encoding="utf-8")
 print(f"products={len(products)} categories={len(categories)} brands={len(brands)} posts={len(posts)} bytes={len(text.encode('utf-8'))}")
 from collections import Counter
 print(Counter(p[1] for p in products))

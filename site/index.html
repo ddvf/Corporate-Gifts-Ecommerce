@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alqoud Gifts | Corporate gifts with your logo</title>
+  <meta name="description" content="Corporate gifts and branded merchandise for businesses across Bahrain.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" style="--hero-img:url('assets/catalogue/hero.webp')">
+      <div class="container">
+        <h1>Gifts your clients keep on their desk</h1>
+        <p>Choose from our range of corporate gifts, add your logo, and we deliver across Bahrain.</p>
+        <div class="hero__actions">
+          <a class="btn" href="all-products.html">Shop all products</a>
+          <a class="btn btn--outline" href="mailto:Gifts@AlQoud.com?subject=Corporate%20gift%20quote">Request a quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Intro + carousel -->
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2>Corporate gifts, made with your brand</h2>
+          <p>We help companies thank clients, welcome staff and stand out at events. Add your logo to any product and order from 50 units per item.</p>
+          <a class="btn" href="all-products.html">Browse the shop</a>
+        </div>
+        <div class="carousel" id="carousel">
+          <div class="carousel__track" id="track"></div>
+          <button class="carousel__btn carousel__btn--prev" id="prev" aria-label="Previous image">&#8249;</button>
+          <button class="carousel__btn carousel__btn--next" id="next" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Offer banner -->
+    <a class="offer" href="category.html?slug=combination-gift-sets">
+      <h2>Year-end gift sets, now with free logo setup</h2>
+      <p>Order before 15 December for delivery before the holidays.</p>
+    </a>
+
+    <!-- 4. Top categories -->
+    <section class="section">
+      <div class="container">
+        <div id="cat-title"></div>
+        <div class="grid" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. New arrivals -->
+    <section class="section section--alt">
+      <div class="container">
+        <div id="new-title"></div>
+        <div class="grid" id="new-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Top brands -->
+    <section class="section" id="brands">
+      <div class="container">
+        <div id="brand-title"></div>
+        <div class="brands" id="brand-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Behind the scenes -->
+    <section class="section section--alt bts">
+      <div class="container split">
+        <img src="assets/catalogue/sustainable-gifting.webp" loading="lazy" width="1000" height="667" alt="A reusable canvas gift bag filled with greenery">
+        <div>
+          <h2>Behind the scenes</h2>
+          <p>From artwork approval to the final packing, our team checks every order by hand. Get news and new products in your inbox.</p>
+          <form class="subscribe" id="sub-form">
+            <input type="email" id="sub-email" placeholder="Your work email" aria-label="Email address" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+          <p class="form-msg" id="sub-msg" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Request a quote -->
+    <section class="section quote">
+      <div class="container">
+        <h2>Tell us what you need</h2>
+        <p>Send your quantity and deadline. We reply with a quote within one working day.</p>
+        <a class="btn" href="mailto:Gifts@AlQoud.com?subject=Corporate%20gift%20quote">Request a quote</a>
+        <div class="features">
+          <div class="feature"><h3>Bulk orders</h3><p>From 50 pieces to 50,000, with steady pricing.</p></div>
+          <div class="feature"><h3>Custom branding</h3><p>Print, engrave or embroider your logo.</p></div>
+          <div class="feature"><h3>Fast delivery</h3><p>Manama in days, the rest of Bahrain shortly after.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="components.js"></script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="home.js"></script>
+</body>
+</html>

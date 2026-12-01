@@ -1,0 +1,2 @@
+/* Compatibility for pages that still link to the original stylesheet URL. */
+@import url("./storefront.css");

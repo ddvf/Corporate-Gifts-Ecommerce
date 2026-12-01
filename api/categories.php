@@ -26,7 +26,7 @@ try {
             'name' => (string) $row['name'],
             'slug' => (string) $row['slug'],
             'description' => $row['description'] !== null ? (string) $row['description'] : null,
-            'image' => $row['image_path'] !== null ? (string) $row['image_path'] : null,
+            'image' => catalogue_image_path($row['image_path']),
             'sort_order' => (int) $row['sort_order'],
             'product_count' => (int) $row['product_count'],
         ];

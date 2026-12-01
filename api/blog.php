@@ -47,7 +47,7 @@ try {
             'title' => (string) $row['title'],
             'slug' => (string) $row['slug'],
             'excerpt' => (string) $row['excerpt'],
-            'image' => $row['image_path'] !== null ? (string) $row['image_path'] : null,
+            'image' => catalogue_image_path($row['image_path']),
             'author' => (string) $row['author'],
             'published_at' => $row['published_at'] !== null ? (string) $row['published_at'] : null,
         ];

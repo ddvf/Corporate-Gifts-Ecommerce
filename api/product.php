@@ -49,7 +49,7 @@ try {
     foreach ($images as $image) {
         $imageList[] = [
             'id' => (int) $image['id'],
-            'path' => (string) $image['image_path'],
+            'path' => catalogue_image_path($image['image_path']),
             'alt' => $image['alt_text'] !== null ? (string) $image['alt_text'] : (string) $row['name'],
             'sort_order' => (int) $image['sort_order'],
             'is_primary' => (int) $image['is_primary'] === 1,

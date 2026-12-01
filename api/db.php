@@ -427,6 +427,46 @@ function execute_statement(PDO $pdo, string $sql, array $params = []): PDOStatem
 }
 
 /**
+ * Resolve sample image paths relative to site/. Keep uploaded assets and custom URLs.
+ */
+function catalogue_image_path(?string $path): ?string
+{
+    if ($path === null || !preg_match('~^images/(products|categories|blog)/([a-z0-9-]+)\.jpg$~D', $path, $match)) {
+        return $path;
+    }
+    $site = __DIR__ . '/../site/';
+    if (is_file($site . $path)) {
+        return $path;
+    }
+    static $records = null;
+    static $covers = [];
+    if ($records === null) {
+        $manifest = $site . 'assets/catalogue-manifest.json';
+        $records = is_file($manifest) ? (json_decode((string) file_get_contents($manifest), true) ?: []) : [];
+        foreach ($records as $record) {
+            if (isset($record['categoryCover'])) {
+                $covers[$record['categoryCover']] = $record['image'];
+            }
+        }
+    }
+    [, $section, $key] = $match;
+    if ($section === 'categories') {
+        return $covers[$key] ?? $path;
+    }
+    if ($section === 'blog') {
+        return $records[$key]['image'] ?? $path;
+    }
+    if (!preg_match('/^(.+)-([12])$/D', $key, $product)) {
+        return $path;
+    }
+    $record = $records[$product[1]] ?? [];
+    if ($product[2] === '2' && isset($record['gallery'][1]['image'])) {
+        return $record['gallery'][1]['image'];
+    }
+    return $record['image'] ?? $path;
+}
+
+/**
  * @param array<string, mixed> $row
  * @return array<string, mixed>
  */
@@ -441,7 +481,7 @@ function product_card(array $row): array
         'price' => number_format((float) $row['price'], 3, '.', ''),
         'currency' => 'BHD',
         'is_new' => (int) $row['is_new'] === 1,
-        'image' => $row['image'] !== null ? (string) $row['image'] : null,
+        'image' => catalogue_image_path($row['image']),
         'category' => [
             'name' => (string) $row['category_name'],
             'slug' => (string) $row['category_slug'],

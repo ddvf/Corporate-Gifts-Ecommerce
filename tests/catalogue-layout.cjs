@@ -1,0 +1,72 @@
+// Run against the seeded PHP site. See the repository README for the test commands.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const root = (process.env.SHOP_BASE_URL || 'http://127.0.0.1:8080').replace(/\/+$/, '');
+const site = new URL(root + '/site/');
+const pages = ['all-products.html#catalogue', 'category.html?slug=technology'];
+
+async function checkProducts(page, route, width) {
+  await page.goto(new URL(route, site).href);
+  const photos = page.locator('.product-media img');
+  await photos.first().waitFor();
+  const boxes = await photos.evaluateAll(images => images.map(image => {
+    const { width, height } = image.getBoundingClientRect();
+    const media = image.closest('.product-media').getBoundingClientRect();
+    return { width, height, frameHeight: media.height };
+  }));
+  for (const box of boxes) {
+    assert(box.width > 0 && Math.abs(box.width - box.height) <= 2 && box.frameHeight <= box.width + 3,
+      `${route} at ${width}px: thumbnail ${box.width} × ${box.height}, frame height ${box.frameHeight}`);
+  }
+  const columns = await page.locator('.product-grid').evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
+  assert.equal(columns, width <= 700 ? 2 : 4);
+  await page.locator('.quick-view').first().click();
+  const detail = page.locator('dialog .preview-image');
+  await detail.evaluate(image => image.decode());
+  assert(await detail.evaluate(image => image.naturalWidth >= 900 && !image.currentSrc.includes('/cards/')));
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({ state: 'detached' });
+  console.log(`${route} at ${width}px: ${Math.round(boxes[0].width)} × ${Math.round(boxes[0].height)} thumbnail`);
+}
+
+async function checkFilterRecovery(page) {
+  const tech = new URL('category.html?slug=technology', site);
+  await page.goto(tech.href + '&search=unmatched-catalogue-test');
+  const empty = page.locator('#product-grid .status-box');
+  await empty.getByRole('button', { name: 'Clear filters' }).click();
+  await page.locator('.product-card').first().waitFor();
+  assert.equal(page.url(), tech.href);
+  assert(await page.locator('input[value="technology"]').isChecked());
+  await page.locator('#category-options input[value=""]').check();
+  await page.waitForURL(new URL('all-products.html#catalogue', site).href);
+
+  await page.goto(tech.href + '&brand=retired-test-brand');
+  await empty.getByText('Brand not found.').waitFor();
+  await empty.getByRole('button', { name: 'Clear filters' }).click();
+  await page.locator('.product-card').first().waitFor();
+  assert.equal(page.url(), tech.href);
+  console.log('Category search and outdated brand links recover to the selected category.');
+}
+
+async function run() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || undefined });
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    for (const width of [390, 768, 1059, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const route of pages) await checkProducts(page, route, width);
+      await page.goto(new URL('blog.html', site).href);
+      const photo = page.locator('.story-photo').first();
+      await photo.evaluate(image => image.decode());
+      const box = await photo.boundingBox();
+      const expectedRatio = width <= 430 ? 1.95 : 1.5;
+      assert(Math.abs(box.width / box.height - expectedRatio) < 0.02, `Blog image at ${width}px: ${box.width} × ${box.height}`);
+    }
+    await checkFilterRecovery(page);
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(error => { console.error(error); process.exitCode = 1; });
