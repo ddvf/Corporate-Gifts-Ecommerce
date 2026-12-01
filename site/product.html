@@ -7,6 +7,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/storefront.css">
   <link rel="stylesheet" href="css/product.css">
 </head>
@@ -16,10 +17,23 @@
     <div class="container">
       <p id="product-status">Loading...</p>
       <div id="product-page"></div>
+      <section id="product-reviews" hidden>
+        <h2>Customer reviews</h2>
+        <div data-reviews></div>
+        <details><summary>Write a review</summary>
+          <form>
+            <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
+            <label>Rating <select name="rating" required><option value="">Choose a rating</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+            <label>Review <textarea name="comment" maxlength="1000" required></textarea></label>
+            <button type="submit" class="btn">Submit review</button>
+          </form>
+        </details>
+        <p role="status"></p>
+      </section>
     </div>
   </main>
   <div id="site-footer"></div>
-  <script src="components.js" defer></script>
+  <script src="js/header.js" defer></script>
   <script type="module" src="js/shell.js"></script>
   <script type="module" src="js/product.js"></script>
 </body>

@@ -26,6 +26,10 @@ function updateView() {
   if (listing) {
     renderResults();
   } else {
+    if (sidebar.classList.contains('is-open')) {
+      closeFilters();
+      $('#collection-search').focus({ preventScroll: true });
+    }
     document.title = 'All products | Alqoud Gifts';
     if (directoryMembers) renderDirectory();
     else if (!directoryLoading) loadDirectory();

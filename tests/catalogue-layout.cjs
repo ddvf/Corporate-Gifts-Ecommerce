@@ -49,6 +49,22 @@ async function checkFilterRecovery(page) {
   console.log('Category search and outdated brand links recover to the selected category.');
 }
 
+async function checkMobileFilterHistory(page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('all-products.html', site).href);
+  await page.getByRole('link', { name: 'Browse all products', exact: true }).click();
+  await page.locator('.product-card').first().waitFor();
+  await page.locator('#mobile-filters').click();
+  await page.goBack();
+  await page.locator('.directory-card').first().waitFor();
+  assert(await page.locator('#filter-overlay').isHidden());
+  assert(await page.evaluate(() => getComputedStyle(document.body).overflowY !== 'hidden'));
+  assert(await page.locator('#collection-search').evaluate(input => document.activeElement === input));
+  await page.goForward();
+  await page.locator('.product-card').first().waitFor();
+  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'), 'false');
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || undefined });
   try {
@@ -64,6 +80,7 @@ async function run() {
       assert(Math.abs(box.width / box.height - expectedRatio) < 0.02, `Blog image at ${width}px: ${box.width} × ${box.height}`);
     }
     await checkFilterRecovery(page);
+    await checkMobileFilterHistory(page);
   } finally {
     await browser.close();
   }
