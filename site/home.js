@@ -48,7 +48,17 @@ populate('new', 'New arrivals', 'Just added to the shop.', api('products.php', {
     href: route('product-link.php', { slug: p.slug }) }))));
 
 populate('brand', 'Top brands', 'Brands we work with.', api('brands.php'), (grid, brands) => {
-  for (const brand of brands) grid.append(el('a', { class: 'brand', text: brand.name, href: route('all-products.html', { brand: brand.slug }) }));
+  for (const brand of brands) {
+    const link = el('a', { class: 'brand', href: route('all-products.html', { brand: brand.slug }) });
+    if (brand.logo) {
+      const image = el('img', { src: brand.logo, alt: brand.name, loading: 'lazy' });
+      image.addEventListener('error', () => { link.textContent = brand.name; }, { once: true });
+      link.append(image);
+    } else {
+      link.textContent = brand.name;
+    }
+    grid.append(link);
+  }
 });
 
 $('#sub-form').addEventListener('submit', async event => {

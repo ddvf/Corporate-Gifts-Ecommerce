@@ -1,3 +1,6 @@
+import { addToCartForm } from './cart-handoff.js';
+import { el } from './common.js';
+
 const status = document.getElementById("product-status");
 const params = new URLSearchParams(window.location.search);
 const slug = params.get("slug");
@@ -37,7 +40,8 @@ function renderGallery(product) {
     });
   }
 
-  product.images.forEach(function (image, index) {
+  const photos = product.images.filter((photo, index, all) => all.findIndex(item => item.path === photo.path) === index);
+  photos.forEach(function (image, index) {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-label", "Show image " + (index + 1));
@@ -83,58 +87,6 @@ function renderOptions(product) {
     box.append(label);
   });
 
-  const qtyLabel = document.createElement("label");
-  qtyLabel.textContent = "Quantity: ";
-
-  const qty = document.createElement("input");
-  qty.type = "number";
-  qty.id = "quantity";
-  qty.min = 1;
-  qty.value = 1;
-
-  qtyLabel.append(qty);
-  box.append(qtyLabel);
-
-  return box;
-}
-
-function renderActions(product) {
-  const box = document.createElement("div");
-  box.className = "product-actions";
-
-  const addButton = document.createElement("button");
-  addButton.type = "button";
-  addButton.textContent = "Add to Cart";
-
-  const message = document.createElement("p");
-  message.setAttribute("role", "status");
-
-  addButton.addEventListener("click", function () {
-    const quantity = parseInt(document.getElementById("quantity").value, 10);
-
-    if (!quantity || quantity < 1) {
-      message.textContent = "Please enter a quantity of 1 or more.";
-      return;
-    }
-
-    const optionIds = [];
-    document
-      .querySelectorAll(".product-options select")
-      .forEach(function (select) {
-        optionIds.push(Number(select.value));
-      });
-
-    // The cart API will be called here later.
-    console.log({
-      product_id: product.id,
-      option_ids: optionIds,
-      quantity: quantity,
-    });
-    message.textContent =
-      "Ready to add " + quantity + " x " + product.name + " to the cart.";
-  });
-
-  box.append(addButton, message);
   return box;
 }
 
@@ -168,14 +120,16 @@ function renderProduct(product) {
   const summary = document.createElement("p");
   summary.textContent = product.short_description;
 
+  const options = renderOptions(product);
+  const purchase = addToCartForm(product, null, () => Array.from(options.querySelectorAll("select"), select => Number(select.value)));
   const info = document.createElement("div");
   info.className = "product-info";
   info.append(
     title,
     price,
     summary,
-    renderOptions(product),
-    renderActions(product),
+    options,
+    purchase,
   );
 
   const layout = document.createElement("div");
@@ -183,6 +137,44 @@ function renderProduct(product) {
   layout.append(renderGallery(product), info);
 
   page.append(breadcrumb, layout);
+  document.title = product.name + ' | Alqoud Gifts';
+  loadReviews(product.id);
+}
+
+async function loadReviews(productId) {
+  const section = document.querySelector('#product-reviews');
+  section.hidden = false;
+  const list = section.querySelector('[data-reviews]');
+  const status = section.querySelector('[role="status"]');
+  const form = section.querySelector('form');
+  const endpoint = '../api/reviews.php';
+  async function refresh() {
+    const response = await fetch(endpoint + '?product_id=' + productId);
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error('Reviews are temporarily unavailable.');
+    const { reviews, count, average } = result.data;
+    list.replaceChildren(el('p', { text: count ? `${average}/5 from ${count} reviews` : 'No reviews yet.' }));
+    for (const review of reviews) {
+      list.append(el('article', {}, el('strong', { text: `${review.name} · ${review.rating}/5` }), el('p', { text: review.comment })));
+    }
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = form.querySelector('button');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      const body = { product_id: productId, name: form.elements.name.value, rating: Number(form.elements.rating.value), comment: form.elements.comment.value };
+      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Review could not be saved.');
+      form.reset();
+      status.textContent = 'Thank you for your review.';
+      await refresh();
+    } catch (error) { status.textContent = error.message; }
+    finally { submit.disabled = false; }
+  });
+  try { await refresh(); } catch (error) { status.textContent = error.message; }
 }
 
 async function loadProduct() {

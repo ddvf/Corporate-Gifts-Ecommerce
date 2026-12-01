@@ -24,17 +24,12 @@ function formatBHD(amount) {
   return `${Number(amount).toFixed(3)} BHD`;
 }
 
-function renderHeader() {
-  document.querySelector('#site-header').innerHTML = `<div class="shell header-row"><a class="brand" href="index.html">ALQOUD GIFTS</a><nav class="nav" aria-label="Main navigation"><a href="custom-branding.html">Custom branding</a><a href="cart.html">Cart</a><a href="checkout.html">Checkout</a></nav></div>`;
-  document.querySelector('#site-footer').innerHTML = `<div class="shell">Alqoud Gifts · Thoughtful gifts for teams and events</div>`;
-}
-
 async function loadCart(element) {
   const cart = await apiRequest('cart.php');
   element.innerHTML = cart.items.length ? cart.items.map(item => `
-    <article class="cart-line" data-product-id="${item.product_id}">
-      <div><div class="product-name">${escapeHtml(item.name)}</div><div class="muted">${escapeHtml(item.sku)} · ${formatBHD(item.price)} each</div></div>
-      <div class="line-tools"><input class="qty" type="number" min="1" max="999" value="${item.quantity}" aria-label="Quantity for ${escapeHtml(item.name)}"><strong>${formatBHD(item.line_total)}</strong><button class="text-button remove" type="button">Remove</button></div>
+    <article class="cart-line" data-product-id="${item.product_id}" data-options="${escapeHtml(JSON.stringify(item.option_ids))}">
+      <div><div class="product-name">${escapeHtml(item.name)}</div><div class="muted">${item.option_label ? escapeHtml(item.option_label) + " · " : ""}${escapeHtml(item.sku)} · ${formatBHD(item.price)} each</div></div>
+      <div class="line-tools"><input class="qty" type="number" required min="50" max="65535" value="${item.quantity}" aria-label="Quantity for ${escapeHtml(item.name)}"><strong>${formatBHD(item.line_total)}</strong><button class="text-button remove" type="button">Remove</button></div>
     </article>`).join('') : `<div class="empty"><h2>Your cart is empty</h2><p class="muted">Add something useful for your next team event.</p><a class="button" href="custom-branding.html">Explore custom branding</a></div>`;
   document.querySelector('#subtotal').textContent = formatBHD(cart.subtotal);
   document.querySelector('#item-count').textContent = `${cart.item_count} item${cart.item_count === 1 ? '' : 's'}`;
@@ -56,17 +51,21 @@ function initCartPage() {
     if (!event.target.matches('.qty')) return;
     const row = event.target.closest('[data-product-id]');
     try {
-      const quantity = Math.max(1, Math.min(999, Number(event.target.value) || 1));
-      await apiRequest('cart.php', {method:'PUT', body:JSON.stringify({product_id:Number(row.dataset.productId), quantity})});
-      await refresh(); showStatus(status, 'Cart updated.');
+      if (!event.target.reportValidity()) {
+        showStatus(status, 'Enter a whole quantity from 50 to 65,535.', true);
+        return;
+      }
+      const quantity = event.target.valueAsNumber;
+      await apiRequest('cart.php', {method:'PUT', body:JSON.stringify({product_id:Number(row.dataset.productId), option_ids:JSON.parse(row.dataset.options), quantity})});
+      await refresh(); document.dispatchEvent(new Event('cart:updated')); showStatus(status, 'Cart updated.');
     } catch (error) { showStatus(status, error.message, true); }
   });
   list.addEventListener('click', async event => {
     if (!event.target.matches('.remove')) return;
     const row = event.target.closest('[data-product-id]');
     try {
-      await apiRequest('cart.php', {method:'DELETE', body:JSON.stringify({product_id:Number(row.dataset.productId)})});
-      await refresh(); showStatus(status, 'Item removed.');
+      await apiRequest('cart.php', {method:'DELETE', body:JSON.stringify({product_id:Number(row.dataset.productId), option_ids:JSON.parse(row.dataset.options)})});
+      await refresh(); document.dispatchEvent(new Event('cart:updated')); showStatus(status, 'Item removed.');
     } catch (error) { showStatus(status, error.message, true); }
   });
   refresh();
@@ -78,7 +77,7 @@ function initCheckoutPage() {
   const summary = document.querySelector('#checkout-summary');
   apiRequest('cart.php').then(cart => {
     summary.innerHTML = cart.items.length
-      ? `${cart.items.map(item => `<div class="summary-row"><span>${escapeHtml(item.name)} × ${item.quantity}</span><span>${formatBHD(item.line_total)}</span></div>`).join('')}<div class="summary-row summary-total"><span>Total</span><span>${formatBHD(cart.subtotal)}</span></div><p class="muted">Payment on delivery. Delivery cost will be confirmed by our team.</p>`
+      ? `${cart.items.map(item => `<div class="summary-row"><span>${escapeHtml(item.name)} ${escapeHtml(item.option_label)} × ${item.quantity}</span><span>${formatBHD(item.line_total)}</span></div>`).join('')}<div class="summary-row summary-total"><span>Total</span><span>${formatBHD(cart.subtotal)}</span></div><p class="muted">Payment on delivery. Delivery cost will be confirmed by our team.</p>`
       : '<p class="muted">Your cart is empty.</p>';
     form.querySelector('button[type="submit"]').disabled = cart.items.length === 0;
   }).catch(error => showStatus(status, error.message, true));
@@ -90,6 +89,7 @@ function initCheckoutPage() {
       const data = Object.fromEntries(new FormData(form));
       const order = await apiRequest('orders.php', {method:'POST', body:JSON.stringify(data)});
       summary.innerHTML = `<div class="notice"><strong>Order received.</strong><br>Order ${escapeHtml(order.order_number)} · ${formatBHD(order.subtotal)} · Pay on delivery</div>`;
+      document.dispatchEvent(new Event('cart:updated'));
       form.reset(); showStatus(status, 'We will contact you to confirm delivery.');
     } catch (error) { showStatus(status, error.message, true); button.disabled = false; }
   });
@@ -126,7 +126,6 @@ function initBrandingPage() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderHeader();
   if (document.body.dataset.page === 'cart') initCartPage();
   if (document.body.dataset.page === 'checkout') initCheckoutPage();
   if (document.body.dataset.page === 'branding') initBrandingPage();

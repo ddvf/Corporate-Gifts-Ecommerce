@@ -260,6 +260,12 @@ html.sh-scroll-lock .sh-whatsapp { visibility: hidden; }
   .sh-payments { margin-right: 0 !important; }
   .sh-whatsapp { right: 16px; bottom: 16px; width: 54px; height: 54px; }
 }
+:is([data-page="catalogue"], [data-page="category"], [data-page="blog"], [data-page="post"]) .sh-topbar { display: none; }
+
+@media (max-width: 380px) {
+  .sh-main__tools a[href="login.html"] { display: none; }
+}
+
 @media (min-width: 768px) {
   .sh-drawer, .sh-overlay { display: none !important; }
 }

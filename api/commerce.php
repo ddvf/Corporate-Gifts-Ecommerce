@@ -96,13 +96,13 @@ function start_commerce_session(): string
 function load_cart(PDO $pdo, string $sessionKey): array
 {
     $rows = execute_statement($pdo,
-        'SELECT ci.product_id, ci.quantity, p.name, p.slug, p.sku, p.price,
+        'SELECT ci.product_id, ci.quantity, ci.option_label, ci.option_key, p.name, p.slug, p.sku, p.price,
                 (SELECT pi.image_path FROM product_images pi WHERE pi.product_id=p.id
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image
          FROM cart_items ci INNER JOIN products p ON p.id=ci.product_id
          WHERE ci.session_key=? AND p.is_active=1 ORDER BY ci.created_at ASC, ci.id ASC', [$sessionKey])->fetchAll();
 
-    $subtotal = 0.0;
+    $subtotal = 0;
     $itemCount = 0;
     $items = [];
     foreach ($rows as $row) {
@@ -114,6 +114,8 @@ function load_cart(PDO $pdo, string $sessionKey): array
             'product_id' => (int) $row['product_id'], 'name' => (string) $row['name'],
             'slug' => (string) $row['slug'], 'sku' => (string) $row['sku'],
             'price' => number_format((float) $row['price'], 3, '.', ''),
+            'option_ids' => $row['option_key'] === '' ? [] : array_map('intval', explode(',', $row['option_key'])),
+            'option_label' => $row['option_label'],
             'quantity' => $quantity, 'line_total' => amount_from_fils($lineTotal),
             'image' => $row['image'] !== null ? (string) $row['image'] : null,
         ];

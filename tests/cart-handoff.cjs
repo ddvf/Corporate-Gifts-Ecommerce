@@ -14,6 +14,7 @@ async function run() {
     const requests = [];
     await page.route(cart, route => route.fulfill({ status: pageReady ? 200 : 404, contentType: 'text/html', body: '' }));
     await page.route(root + '/api/cart.php', route => {
+      if (route.request().method() === 'GET') return route.fulfill({ json: { success: true, data: { item_count: 0 } } });
       assert.equal(route.request().method(), 'POST');
       requests.push(route.request().postDataJSON());
       return apiReady ? route.fulfill({ status: 201, json: { success: true } }) : route.fulfill({ status: 404 });
@@ -25,7 +26,7 @@ async function run() {
     const minus = card.getByRole('button', { name: /^Decrease quantity/ });
     const plus = card.getByRole('button', { name: /^Increase quantity/ });
     const add = card.getByRole('button', { name: 'Add to cart', exact: true });
-    const dialog = page.getByRole('dialog');
+    const dialog = page.locator('dialog.product-dialog');
     const slug = await card.getAttribute('data-product-slug');
     const product = await (await page.request.get(root + '/api/product.php', { params: { slug } })).json();
     assert.equal(await field.inputValue(), '50');
@@ -84,7 +85,7 @@ async function run() {
     assert.deepEqual(requests[2], { product_id: product.data.id, quantity: 50 });
 
     await page.goto(category);
-    await Promise.all([page.waitForURL(cart), page.locator('#site-header').getByRole('link', { name: 'Cart', exact: true }).click()]);
+    await Promise.all([page.waitForURL(cart), page.locator('#site-header').locator('a.sh-cart').click()]);
     assert.equal(requests.length, 3);
     console.log('Passed quantity validation, card and Quick View handoff, pending-cart feedback and automatic cart navigation.');
   } finally {

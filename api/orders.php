@@ -33,7 +33,7 @@ try {
 
     $pdo->beginTransaction();
     $rows = execute_statement($pdo,
-        'SELECT ci.product_id, ci.quantity, p.name, p.sku, p.price FROM cart_items ci
+        'SELECT ci.product_id, ci.quantity, ci.option_label, p.name, p.sku, p.price FROM cart_items ci
          INNER JOIN products p ON p.id=ci.product_id WHERE ci.session_key=? AND p.is_active=1 FOR UPDATE', [$sessionKey])->fetchAll();
     if ($rows === []) {
         $pdo->rollBack();
@@ -41,6 +41,10 @@ try {
     }
     $subtotal = 0;
     foreach ($rows as $row) {
+        if ((int) $row['quantity'] < 50) {
+            $pdo->rollBack();
+            json_response(['success' => false, 'message' => 'Update each cart line to at least 50 units before checkout.'], 422);
+        }
         $subtotal += (int) round((float) $row['price'] * 1000) * (int) $row['quantity'];
     }
     $orderNumber = 'AG-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
@@ -52,8 +56,8 @@ try {
     foreach ($rows as $row) {
         $lineTotal = (int) round((float) $row['price'] * 1000) * (int) $row['quantity'];
         execute_statement($pdo,
-            'INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity, line_total) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [$orderId, (int) $row['product_id'], (string) $row['name'], (string) $row['sku'], (string) $row['price'], (int) $row['quantity'], amount_from_fils($lineTotal)]);
+            'INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity, line_total, option_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [$orderId, (int) $row['product_id'], (string) $row['name'], (string) $row['sku'], (string) $row['price'], (int) $row['quantity'], amount_from_fils($lineTotal), $row['option_label']]);
     }
     execute_statement($pdo, 'DELETE FROM cart_items WHERE session_key=?', [$sessionKey]);
     $pdo->commit();

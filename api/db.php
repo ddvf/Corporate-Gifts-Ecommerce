@@ -140,16 +140,16 @@ function require_get(): void
 
     if ($method === 'OPTIONS') {
         http_response_code(204);
-        header('Allow: GET, POST, PUT, DELETE, OPTIONS');
+        header('Allow: GET, OPTIONS');
         header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+        header('Access-Control-Allow-Methods: GET, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
         header('Access-Control-Max-Age: 600');
         exit;
     }
 
     if ($method !== 'GET') {
-        header('Allow: GET, POST, PUT, DELETE, OPTIONS');
+        header('Allow: GET, OPTIONS');
         json_response([
             'success' => false,
             'message' => 'Method not allowed.',

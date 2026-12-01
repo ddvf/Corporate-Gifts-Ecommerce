@@ -155,11 +155,13 @@ CREATE TABLE reviews (
 CREATE TABLE cart_items (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   session_key CHAR(64) NOT NULL,
+  option_key VARCHAR(255) NOT NULL DEFAULT '',
+  option_label VARCHAR(600) NOT NULL DEFAULT '',
   product_id INT UNSIGNED NOT NULL,
   quantity SMALLINT UNSIGNED NOT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id), UNIQUE KEY uq_cart_session_product (session_key, product_id),
+  PRIMARY KEY (id), UNIQUE KEY uq_cart_variant (session_key, product_id, option_key),
   KEY idx_cart_session (session_key),
   CONSTRAINT fk_cart_items_product FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE,
   CONSTRAINT chk_cart_items_quantity CHECK (quantity >= 1)
@@ -186,6 +188,7 @@ CREATE TABLE order_items (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   order_id BIGINT UNSIGNED NOT NULL,
   product_id INT UNSIGNED NULL,
+  option_label VARCHAR(600) NOT NULL DEFAULT '',
   product_name VARCHAR(200) NOT NULL,
   product_sku VARCHAR(64) NOT NULL,
   unit_price DECIMAL(10, 3) NOT NULL,

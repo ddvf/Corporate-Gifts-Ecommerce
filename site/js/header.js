@@ -40,9 +40,7 @@
      "coming soon" note for links with data-team-page instead of a 404. */
   const TEAM_PAGES = {
     'login.html': 'Sign in',
-    'contactus.html': 'The contact page',
-    'dealer-portal.html': 'The dealer portal',
-    'custom-branding.html': 'The custom branding tool'
+    'dealer-portal.html': 'The dealer portal'
   };
 
   const SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
@@ -64,7 +62,7 @@
     return node;
   }
 
-  const teamAttr = href => TEAM_PAGES[href] ? ` data-team-page="${esc(TEAM_PAGES[href])}"` : '';
+  const teamAttr = href => TEAM_PAGES[href.split('#')[0]] ? ` data-team-page="${esc(TEAM_PAGES[href.split('#')[0]])}"` : '';
   const link = (href, text, extra = '') => `<a href="${esc(href)}"${teamAttr(href)}${extra}>${esc(text)}</a>`;
 
   let mockPromise = null;
@@ -175,7 +173,7 @@
         <h3 class="sh-mega__title">For dealers</h3>
         <p>Sell our branded gifts to your own clients with trade pricing and ready-made catalogues.</p>
         ${link('dealer-portal.html', 'Dealer login', ' class="sh-btn sh-btn--ghost"')}
-        ${link('contactus.html', 'Become a reseller', ' class="sh-btn"')}
+        ${link('#contact-details', 'Become a reseller', ' class="sh-btn"')}
       </div>`;
   }
 
@@ -201,7 +199,7 @@
             <p class="sh-drawer__subtitle">Resources</p>
             <ul>${RESELLER_LINKS.map(l => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>
             <p class="sh-drawer__subtitle">For dealers</p>
-            <ul><li>${link('dealer-portal.html', 'Dealer login')}</li><li>${link('contactus.html', 'Become a reseller')}</li></ul>
+            <ul><li>${link('dealer-portal.html', 'Dealer login')}</li><li>${link('#contact-details', 'Become a reseller')}</li></ul>
           </div>
         </li>`;
       }
@@ -217,7 +215,7 @@
           <ul class="sh-topbar__links">
             <li><a href="${esc(whatsappURL)}" target="_blank" rel="noopener">${ICONS.phone}<span>WhatsApp ${esc(CONTACT_PHONE)}</span></a></li>
             <li><a href="mailto:${esc(CONTACT_EMAIL)}">${ICONS.mail}<span>${esc(CONTACT_EMAIL)}</span></a></li>
-            <li>${link('contactus.html', 'Contact Us')}</li>
+            <li>${link('#contact-details', 'Contact Us')}</li>
           </ul>
         </div>
       </div>
@@ -253,7 +251,7 @@
       <ul class="sh-drawer__extra">
         <li>${link('login.html', 'Sign in')}</li>
         <li><a href="cart.html">Cart (<span data-cart-count>0</span>)</a></li>
-        <li>${link('contactus.html', 'Contact Us')}</li>
+        <li>${link('#contact-details', 'Contact Us')}</li>
         <li><a href="${esc(whatsappURL)}" target="_blank" rel="noopener">WhatsApp us</a></li>
       </ul>
     </div>`;
@@ -264,7 +262,7 @@
     const year = new Date().getFullYear();
     const social = Object.entries(SOCIAL_LINKS).map(([name, url]) =>
       `<li><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(COMPANY_NAME)} on ${esc(name)}">${ICONS[name] || esc(name)}</a></li>`).join('');
-    const payments = ['Visa', 'Mastercard', 'BenefitPay', 'Apple Pay', 'Cash on delivery']
+    const payments = ['Pay on delivery']
       .map(p => `<li class="sh-pay" title="${esc(p)}">${esc(p)}</li>`).join('');
 
     return `
@@ -291,7 +289,7 @@
             <li>${link('custom-branding.html', 'Custom Branding')}</li>
             <li>${link('blog.html', 'Blog')}</li>
             <li>${link('dealer-portal.html', 'Reseller Portal')}</li>
-            <li>${link('contactus.html', 'Contact Us')}</li>
+            <li>${link('#contact-details', 'Contact Us')}</li>
           </ul>
         </div>
 
@@ -301,7 +299,7 @@
         </div>
 
         <div>
-          <h2 class="sh-footer__title">Contact</h2>
+          <h2 id="contact-details" class="sh-footer__title">Contact</h2>
           <ul class="sh-footer__contact">
             <li>${ICONS.pin}<span>${esc(CONTACT_ADDRESS)}</span></li>
             <li>${ICONS.phone}<a href="tel:${esc(CONTACT_PHONE.replace(/\s/g, ''))}">${esc(CONTACT_PHONE)}</a></li>

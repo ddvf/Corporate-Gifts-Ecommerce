@@ -39,9 +39,9 @@ export async function openTeamPage(link) {
   if (await pageReady(link, path, link.dataset.teamPage)) location.assign(path);
 }
 
-export function addToCartForm(product, cardQuantity) {
+export function addToCartForm(product, cardQuantity, selectedOptions) {
   const quantity = el('input', {
-    type: 'number', name: 'quantity', min: minimumQuantity, max: Number.MAX_SAFE_INTEGER, step: 1, required: true,
+    type: 'number', name: 'quantity', min: minimumQuantity, max: 65535, step: 1, required: true,
     inputmode: 'numeric', value: cardQuantity?.validity.valid ? cardQuantity.value : minimumQuantity,
     'aria-label': `Quantity for ${product.name}`
   });
@@ -79,10 +79,12 @@ export function addToCartForm(product, cardQuantity) {
     picker.disabled = true;
     try {
       if (!await pageReady(control)) return;
+      const payload = { product_id: product.id, quantity: count };
+      if (selectedOptions) payload.option_ids = selectedOptions();
       const response = await fetch('../api/cart.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ product_id: product.id, quantity: count })
+        body: JSON.stringify(payload)
       });
       const isJson = response.headers.get('content-type')?.includes('json');
       if ([404, 410].includes(response.status) && !isJson) {
