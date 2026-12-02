@@ -23,8 +23,8 @@ async function checkTheme(page, active) {
   for (const family of ['Fraunces', 'Manrope']) assert(theme.loaded.includes(family), family + ' did not load');
   assert(theme.width <= theme.viewport, 'Page overflows horizontally at ' + theme.viewport);
   assert.equal(await page.locator('nav[aria-label="Main"] a[aria-current="page"]').textContent(), active);
-  assert.equal(await page.locator('header .logo').innerText(), 'Alqoud Gifts');
-  assert.equal(await page.locator('footer h3').first().innerText(), 'Alqoud Gifts');
+  assert.equal(await page.locator('header .sh-logo').innerText(), 'Alqoud Gifts');
+  assert.equal(await page.locator('footer .sh-logo').innerText(), 'Alqoud Gifts');
 }
 
 async function run() {
@@ -46,7 +46,7 @@ async function run() {
     await page.waitForFunction(() => document.querySelector('#track').scrollLeft === 0);
 
     const brand = page.locator('#brand-grid a').first();
-    const name = await brand.innerText();
+    const name = (await brand.locator('img').count()) ? await brand.locator('img').getAttribute('alt') : await brand.innerText();
     await brand.click();
     await page.locator('.product-card').first().waitFor();
     assert((await page.locator('.product-brand').allTextContents()).every(item => item === name));
@@ -61,7 +61,7 @@ async function run() {
     await product.click();
     await page.getByRole('heading', { name: title, exact: true }).first().waitFor();
     await page.goto(home);
-    const search = page.getByRole('searchbox', { name: 'Search all products' });
+    const search = page.getByRole('combobox', { name: 'Search products', exact: true });
     await search.fill('bamboo');
     await search.press('Enter');
     await page.locator('.product-card').first().waitFor();
@@ -71,19 +71,19 @@ async function run() {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(home);
       await checkTheme(page, 'Home');
-      if (width <= 900) await page.getByRole('button', { name: 'Menu' }).click();
-      await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'All Products' }).click();
+      if (width < 768) await page.getByRole('button', { name: 'Open menu' }).click();
+      await page.getByRole('navigation', { name: width < 768 ? 'Mobile' : 'Main', exact: true }).getByRole('link', { name: 'All Products' }).click();
       await page.locator('.directory-card').first().waitFor();
       await checkTheme(page, 'All Products');
-      if (width <= 900) await page.getByRole('button', { name: 'Menu' }).click();
-      await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blog' }).click();
+      if (width < 768) await page.getByRole('button', { name: 'Open menu' }).click();
+      await page.getByRole('navigation', { name: width < 768 ? 'Mobile' : 'Main', exact: true }).getByRole('link', { name: 'Blog' }).click();
       await page.locator('.story-card').first().waitFor();
       await checkTheme(page, 'Blog');
       await page.locator('.story-card h3 a').first().click();
       await page.locator('.article-body p').first().waitFor();
       await checkTheme(page, 'Blog');
       assert.match(await page.locator('.article-body p').first().evaluate(p => getComputedStyle(p).fontFamily), /Manrope/);
-      await page.locator('header .logo').click();
+      await page.locator('header .sh-logo').click();
       await page.waitForURL(home);
     }
     assert.deepEqual(errors, []);

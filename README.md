@@ -6,7 +6,7 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 
 | Location | Purpose |
 | --- | --- |
-| `site/` | Public pages. `styles.css` defines the theme, `components.css` styles shared components, and `components.js` renders the header and footer. |
+| `site/` | Public pages. `styles.css` defines the theme, `components.css` styles shared components, and `js/header.js` renders the shared header and footer. |
 | `site/css/storefront.css` | Page layouts, product cards, quick view and animations. |
 | `site/js/` | Page controllers and shared UI components, including `product-card.js`. |
 | `site/assets/` | Local fonts in `fonts/` and images used by the storefront. Full-size product and blog photos live in `catalogue/`, with generated thumbnails in `catalogue/cards/`. |
@@ -20,7 +20,7 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 ## Requirements
 
 - XAMPP (or Laragon) with PHP and MySQL.
-- A local web server configured to serve the project directory and execute PHP files.
+- PHP with PDO MySQL, mbstring and fileinfo enabled. Serve the project directory with a local web server that executes PHP files.
 - The storefront runs directly on PHP and MySQL.
 
 ## XAMPP Setup
@@ -57,7 +57,7 @@ The database is named `shop`.
    - 40 sample products
    - 5 published blog posts
 
-**Important:** Importing `schema.sql` drops and recreates the six catalogue tables. Running `seed.sql` replaces the sample catalogue data. Back up any data you need before importing these files.
+**Important:** Importing `schema.sql` drops and recreates the project tables, including carts, orders and reviews. Running `seed.sql` replaces the sample catalogue data. Back up any data you need before importing these files.
 
 ### MySQL Command Line (Optional)
 
@@ -95,6 +95,38 @@ mysql -u root -p shop < seed.sql
 
 4. `api/db.php` reads this configuration through PDO, uses prepared statements, and returns a generic JSON error if the configuration or database connection is invalid.
 
+## Commerce setup
+
+The commerce APIs use PHP sessions for the visitor identity and store cart lines in MySQL. They use the same `api/config.php` PDO connection as the catalogue endpoints.
+
+For a new local database, import `schema.sql` followed by `seed.sql` as described above. The schema creates the catalogue tables, product reviews and the commerce tables (`cart_items`, `orders`, `order_items`, `quote_requests`, `contact_messages`, and `newsletter_subscribers`). **Importing `schema.sql` drops and recreates the project tables**, so use it only for a fresh development database or after backing up data. If the catalogue already exists and you need to retain its data, apply `migrations/001_commerce_tables.sql`, then `migrations/002_reviews_and_cart_options.sql`. Both preserve existing data. The second adds product reviews and saves selected options on cart and order lines.
+
+Open the pages through Apache, not by double-clicking the HTML files:
+
+```text
+http://localhost/Corporate-Gifts-Ecommerce/site/cart.html
+http://localhost/Corporate-Gifts-Ecommerce/site/checkout.html
+http://localhost/Corporate-Gifts-Ecommerce/site/custom-branding.html
+```
+
+The quote endpoint accepts an optional `logo` upload. It validates the actual PNG/JPG MIME type, image contents, and 2 MB limit, then stores a randomized filename under `api/uploads/logos/`. The upload directory denies script execution. Set PHP's `post_max_size` to at least `3M` so a 2 MB file plus multipart form fields can reach the endpoint.
+
+### Commerce endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `api/cart.php` | Read the session cart and server-calculated BHD totals |
+| `POST` | `api/cart.php` | Add `{ "product_id": 8, "quantity": 50 }` |
+| `PUT` | `api/cart.php` | Replace a line quantity (50–65,535). Pass the same `option_ids` for configured lines. |
+| `DELETE` | `api/cart.php` | Remove a product using `{ "product_id": 8 }` |
+| `POST` | `api/orders.php` | Checkout with `{ "name", "phone", "address", "notes" }`; creates order and items transactionally, sets pay-on-delivery, and empties cart |
+| `GET` | `api/orders.php?mine=1` | List orders for the signed-in `$_SESSION['user_id']` (provided by the account API) |
+| `POST` | `api/quotes.php` | Accept quote fields; supports `multipart/form-data` with optional PNG/JPG `logo` |
+| `POST` | `api/contact.php` | Save `{ "name", "email", "phone", "message" }` |
+| `POST` | `api/newsletter.php` | Subscribe `{ "email" }`; repeated email submissions are idempotent |
+
+All mutation endpoints accept JSON except quote requests, which use `multipart/form-data` for the optional file. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
+
 ## Run the checks
 
 Start the seeded PHP site first. From the repository root, `python tests/api_smoke.py` checks the API. It defaults to `http://127.0.0.1:8080`. For a different server, set `SHOP_BASE_URL` to the repository URL, including any subdirectory.
@@ -107,4 +139,25 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
+With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. This test creates a local order, review, branding quote and newsletter signup.
+
 The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
+
+## Header & footer
+
+The header, navigation, Reseller Portal mega menu, mobile drawer, footer and floating WhatsApp button come from one script, `site/js/header.js` (owner: Vivan). To use them on a page in `site/`, add these three things:
+
+```html
+<link rel="stylesheet" href="css/header.css">          <!-- in <head>, after styles.css -->
+
+<div id="site-header"></div>   <!-- top of <body> -->
+...
+<div id="site-footer"></div>   <!-- end of <body> -->
+
+<script src="js/header.js" defer></script>
+```
+
+- After adding an item to the cart, update the header count with `document.dispatchEvent(new Event('cart:updated'))` or `window.SiteHeader.refreshCartCount()`.
+- The script calls `api/cart.php`, `api/brands.php`, `api/categories.php`, `api/products.php?search=` and `api/newsletter.php`. If any of them fail, it uses `site/js/mock-header-data.js` and logs a console warning.
+- The company name, contact details and WhatsApp number are constants at the top of `header.js`.
+- Test page: `site/header-demo.html`.

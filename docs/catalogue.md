@@ -22,7 +22,7 @@ const images = await imageManifest();
 document.querySelector('#products').append(ProductCard(product, { images }));
 ```
 
-The component links to `product.html?slug=` by default. Sayed's pages use `product-link.php` so that the preview works before the product team's page arrives. Once `site/product.html` exists, the same link opens the full detail page. All pages mount the shared header and footer from `site/components.js` at `#site-header` and `#site-footer`. `site/js/shell.js` handles navigation to team pages that are still in development.
+Catalogue links open the shared product page by slug. Product details include the gallery, reviews and product options. All storefront pages mount the shared header and footer using `site/js/header.js` and `site/css/header.css`.
 
 The site uses the Alqoud identity and Aqeela’s shared design tokens, with Fraunces headings and Manrope body text bundled under `site/assets/fonts/`. Names, specifications and prices come from the sample product database.
 
@@ -44,4 +44,4 @@ For a supplier match or a photo rebuild, look up the image’s repository-relati
 
 Product cards and Quick View use `site/js/cart-handoff.js`. Each product starts at 50 units. Shoppers can type any whole quantity of 50 or more or adjust it one unit at a time. **Add to cart** checks that `site/cart.html` is available and posts JSON to `api/cart.php` using the visitor’s PHP session. Choosing 75 units of product 12 sends `{"product_id": 12, "quantity": 75}`. A successful HTTP response with `{"success": true}` or a 204 response opens the cart. The header **Cart** link opens the page directly.
 
-Yousif owns the cart page and API. When implementing the cart, enforce the same per-product minimum on the server for additions and quantity updates, and allow shoppers to remove an entire line. A missing page or endpoint shows a coming-soon message on the current page. API errors leave the shopper there and display the returned message.
+The cart API accepts whole quantities of 50–65,535 per line. Product details pass selected option IDs. The cart and checkout display those selections and preserve them on the order. The header count refreshes after cart edits and checkout.
