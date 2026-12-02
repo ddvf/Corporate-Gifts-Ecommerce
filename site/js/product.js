@@ -1,5 +1,5 @@
-import { addToCartForm } from './cart-handoff.js';
-import { el } from './common.js';
+import { addToCartForm } from "./cart-handoff.js";
+import { el } from "./common.js";
 
 const status = document.getElementById("product-status");
 const params = new URLSearchParams(window.location.search);
@@ -40,7 +40,10 @@ function renderGallery(product) {
     });
   }
 
-  const photos = product.images.filter((photo, index, all) => all.findIndex(item => item.path === photo.path) === index);
+  const photos = product.images.filter(
+    (photo, index, all) =>
+      all.findIndex((item) => item.path === photo.path) === index,
+  );
   photos.forEach(function (image, index) {
     const button = document.createElement("button");
     button.type = "button";
@@ -90,74 +93,22 @@ function renderOptions(product) {
   return box;
 }
 
-function renderQuote(product) {
-  const box = document.createElement("div");
-  box.className = "product-quote";
+function setupQuote(product) {
+  const dialog = document.getElementById("quote-dialog");
+  const form = document.getElementById("quote-form");
+  const message = document.getElementById("quote-message");
 
-  const openButton = document.createElement("button");
-  openButton.type = "button";
-  openButton.textContent = "Request a Quote";
+  document.getElementById("quote-product").textContent = product.name;
 
-  const message = document.createElement("p");
-  message.setAttribute("role", "status");
-
-  const dialog = document.createElement("dialog");
-  dialog.className = "quote-dialog";
-
-  const form = document.createElement("form");
-
-  const heading = document.createElement("h2");
-  heading.textContent = "Request a quote";
-
-  const productName = document.createElement("p");
-  productName.textContent = product.name;
-
-  form.append(heading, productName);
-
-  function addField(labelText, type, name, required) {
-    const label = document.createElement("label");
-    label.textContent = labelText;
-
-    let input;
-    if (type === "textarea") {
-      input = document.createElement("textarea");
-      input.rows = 4;
-    } else {
-      input = document.createElement("input");
-      input.type = type;
-    }
-    input.name = name;
-    input.required = required;
-
-    label.append(input);
-    form.append(label);
-  }
-
-  addField("Full name", "text", "name", true);
-  addField("Email", "email", "email", true);
-  addField("Company", "text", "company", false);
-  addField("Quantity needed", "number", "quantity", true);
-  addField("Message", "textarea", "message", false);
-
-  const sendButton = document.createElement("button");
-  sendButton.type = "submit";
-  sendButton.textContent = "Send request";
-
-  const cancelButton = document.createElement("button");
-  cancelButton.type = "button";
-  cancelButton.className = "quote-cancel";
-  cancelButton.textContent = "Cancel";
-
-  form.append(sendButton, cancelButton);
-  dialog.append(form);
-
-  openButton.addEventListener("click", function () {
+  document.getElementById("quote-open").addEventListener("click", function () {
     dialog.showModal();
   });
 
-  cancelButton.addEventListener("click", function () {
-    dialog.close();
-  });
+  document
+    .getElementById("quote-cancel")
+    .addEventListener("click", function () {
+      dialog.close();
+    });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -171,96 +122,101 @@ function renderQuote(product) {
     dialog.close();
     message.textContent = "Thank you. Your quote request is ready to be sent.";
   });
-
-  box.append(openButton, message, dialog);
-  return box;
 }
 
 function renderProduct(product) {
-  const page = document.getElementById("product-page");
-  page.replaceChildren();
-
-  const breadcrumb = document.createElement("nav");
-  breadcrumb.className = "breadcrumb";
-  breadcrumb.setAttribute("aria-label", "Breadcrumb");
-
-  const catalogueLink = document.createElement("a");
-  catalogueLink.href = "all-products.html";
-  catalogueLink.textContent = "Catalogue";
-
-  const categoryName = document.createElement("span");
-  categoryName.textContent = product.category.name;
-
-  const current = document.createElement("span");
-  current.textContent = product.name;
-
-  breadcrumb.append(catalogueLink, " / ", categoryName, " / ", current);
-
-  const title = document.createElement("h1");
-  title.textContent = product.name;
-
-  const price = document.createElement("p");
-  price.className = "product-price";
-  price.textContent = Number(product.price).toFixed(3) + " " + product.currency;
-
-  const summary = document.createElement("p");
-  summary.textContent = product.short_description;
+  document.getElementById("product-category").textContent =
+    product.category.name;
+  document.getElementById("product-breadcrumb-name").textContent = product.name;
+  document.getElementById("product-title").textContent = product.name;
+  document.getElementById("product-price").textContent =
+    Number(product.price).toFixed(3) + " " + product.currency;
+  document.getElementById("product-summary").textContent =
+    product.short_description;
 
   const options = renderOptions(product);
-  const purchase = addToCartForm(product, null, () => Array.from(options.querySelectorAll("select"), select => Number(select.value)));
-  const info = document.createElement("div");
-  info.className = "product-info";
-  info.append(
-    title,
-    price,
-    summary,
-    options,
-    purchase,
-  );
-
-  const layout = document.createElement("div");
-  layout.className = "product-layout";
-  layout.append(renderGallery(product), info);
-
-  page.append(breadcrumb, layout);
-  document.title = product.name + ' | Alqoud Gifts';
+  document
+    .getElementById("product-gallery")
+    .replaceChildren(renderGallery(product));
+  document.getElementById("product-options").replaceChildren(options);
+  document
+    .getElementById("product-purchase")
+    .replaceChildren(
+      addToCartForm(product, null, () =>
+        Array.from(options.querySelectorAll("select"), (select) =>
+          Number(select.value),
+        ),
+      ),
+    );
+  setupQuote(product);
+  document.getElementById("product-page").hidden = false;
+  document.title = product.name + " | Alqoud Gifts";
   loadReviews(product.id);
 }
 
 async function loadReviews(productId) {
-  const section = document.querySelector('#product-reviews');
+  const section = document.querySelector("#product-reviews");
   section.hidden = false;
-  const list = section.querySelector('[data-reviews]');
+  const list = section.querySelector("[data-reviews]");
   const status = section.querySelector('[role="status"]');
-  const form = section.querySelector('form');
-  const endpoint = '../api/reviews.php';
+  const form = section.querySelector("form");
+  const endpoint = "../api/reviews.php";
   async function refresh() {
-    const response = await fetch(endpoint + '?product_id=' + productId);
+    const response = await fetch(endpoint + "?product_id=" + productId);
     const result = await response.json();
-    if (!response.ok || !result.success) throw new Error('Reviews are temporarily unavailable.');
+    if (!response.ok || !result.success)
+      throw new Error("Reviews are temporarily unavailable.");
     const { reviews, count, average } = result.data;
-    list.replaceChildren(el('p', { text: count ? `${average}/5 from ${count} reviews` : 'No reviews yet.' }));
+    list.replaceChildren(
+      el("p", {
+        text: count ? `${average}/5 from ${count} reviews` : "No reviews yet.",
+      }),
+    );
     for (const review of reviews) {
-      list.append(el('article', {}, el('strong', { text: `${review.name} · ${review.rating}/5` }), el('p', { text: review.comment })));
+      list.append(
+        el(
+          "article",
+          {},
+          el("strong", { text: `${review.name} · ${review.rating}/5` }),
+          el("p", { text: review.comment }),
+        ),
+      );
     }
   }
-  form.addEventListener('submit', async event => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const submit = form.querySelector('button');
+    const submit = form.querySelector("button");
     if (submit.disabled) return;
     submit.disabled = true;
     try {
-      const body = { product_id: productId, name: form.elements.name.value, rating: Number(form.elements.rating.value), comment: form.elements.comment.value };
-      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const body = {
+        product_id: productId,
+        name: form.elements.name.value,
+        rating: Number(form.elements.rating.value),
+        comment: form.elements.comment.value,
+      };
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || 'Review could not be saved.');
+      if (!response.ok || !result.success)
+        throw new Error(result.message || "Review could not be saved.");
       form.reset();
-      status.textContent = 'Thank you for your review.';
+      status.textContent = "Thank you for your review.";
       await refresh();
-    } catch (error) { status.textContent = error.message; }
-    finally { submit.disabled = false; }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
   });
-  try { await refresh(); } catch (error) { status.textContent = error.message; }
+  try {
+    await refresh();
+  } catch (error) {
+    status.textContent = error.message;
+  }
 }
 
 async function loadProduct() {

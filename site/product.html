@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,12 +12,71 @@
   <link rel="stylesheet" href="css/storefront.css">
   <link rel="stylesheet" href="css/product.css">
 </head>
+
 <body data-page="product">
   <div id="site-header"></div>
   <main id="main">
     <div class="container">
       <p id="product-status">Loading...</p>
-      <div id="product-page"></div>
+      <div id="product-page" hidden>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="all-products.html">Catalogue</a> /
+          <span id="product-category"></span> /
+          <span id="product-breadcrumb-name"></span>
+        </nav>
+
+        <div class="product-layout">
+          <div id="product-gallery"></div>
+
+          <div class="product-info">
+            <h1 id="product-title"></h1>
+            <p class="product-price" id="product-price"></p>
+            <p id="product-summary"></p>
+            <div id="product-options"></div>
+            <div id="product-purchase"></div>
+            <div id="product-quote" class="product-quote">
+              <button type="button" id="quote-open">Request a Quote</button>
+              <p id="quote-message" role="status"></p>
+
+              <dialog id="quote-dialog" class="quote-dialog">
+                <form id="quote-form">
+                  <h2>Request a quote</h2>
+                  <p id="quote-product"></p>
+                  <label>Full name <input type="text" name="name" required></label>
+                  <label>Email <input type="email" name="email" required></label>
+                  <label>Company <input type="text" name="company"></label>
+                  <label>Quantity needed <input type="number" name="quantity" min="1" required></label>
+                  <label>Message <textarea name="message" rows="4"></textarea></label>
+                  <button type="submit">Send request</button>
+                  <button type="button" id="quote-cancel" class="quote-cancel">Cancel</button>
+                </form>
+              </dialog>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="product-reviews" hidden>
+        <h2>Customer reviews</h2>
+        <div data-reviews></div>
+        <details>
+          <summary>Write a review</summary>
+          <form>
+            <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
+            <label>Rating <select name="rating" required>
+                <option value="">Choose a rating</option>
+                <option>5</option>
+                <option>4</option>
+                <option>3</option>
+                <option>2</option>
+                <option>1</option>
+              </select></label>
+            <label>Review <textarea name="comment" maxlength="1000" required></textarea></label>
+            <button type="submit" class="btn">Submit review</button>
+          </form>
+        </details>
+        <p role="status"></p>
+      </section>
     </div>
   </main>
   <div id="site-footer"></div>
@@ -24,4 +84,5 @@
   <script type="module" src="js/shell.js"></script>
   <script type="module" src="js/product.js"></script>
 </body>
+
 </html>
