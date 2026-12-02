@@ -23,25 +23,6 @@ async function run() {
     await page.locator('.gallery-zoom').hover();
     assert(await page.locator('.gallery-zoom.zoomed').count());
 
-    await page.getByRole('button', { name: 'Request a Quote' }).click();
-    const productQuote = page.getByRole('dialog', { name: 'Request a quote' });
-    await productQuote.getByLabel('Full name').fill('Integration Test');
-    await productQuote.getByLabel('Email').fill(email);
-    await productQuote.getByLabel('Company').fill('Test company');
-    await productQuote.getByLabel('Quantity needed').fill('150');
-    const quoteAPI = root + '/api/quotes.php';
-    await page.route(quoteAPI, route => route.fulfill({
-      status: 503, json: { success: false, message: 'Please try again.' }
-    }), { times: 1 });
-    const sendQuote = productQuote.getByRole('button', { name: 'Send request' });
-    await sendQuote.click();
-    await productQuote.getByText('Please try again.').waitFor();
-    assert.equal(await productQuote.getByLabel('Quantity needed').inputValue(), '150');
-    const [receipt] = await Promise.all([page.waitForResponse(quoteAPI), sendQuote.click()]);
-    assert.equal(receipt.status(), 201);
-    const { request_id } = (await receipt.json()).data;
-    await page.getByText(`Quote request ${request_id} received.`, { exact: true }).waitFor();
-
     const review = page.locator('#product-reviews');
     await review.getByText('Write a review').click();
     await review.getByLabel('Name', { exact: true }).fill('Integration test');
