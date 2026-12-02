@@ -90,6 +90,92 @@ function renderOptions(product) {
   return box;
 }
 
+function renderQuote(product) {
+  const box = document.createElement("div");
+  box.className = "product-quote";
+
+  const openButton = document.createElement("button");
+  openButton.type = "button";
+  openButton.textContent = "Request a Quote";
+
+  const message = document.createElement("p");
+  message.setAttribute("role", "status");
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "quote-dialog";
+
+  const form = document.createElement("form");
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Request a quote";
+
+  const productName = document.createElement("p");
+  productName.textContent = product.name;
+
+  form.append(heading, productName);
+
+  function addField(labelText, type, name, required) {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    let input;
+    if (type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = 4;
+    } else {
+      input = document.createElement("input");
+      input.type = type;
+    }
+    input.name = name;
+    input.required = required;
+
+    label.append(input);
+    form.append(label);
+  }
+
+  addField("Full name", "text", "name", true);
+  addField("Email", "email", "email", true);
+  addField("Company", "text", "company", false);
+  addField("Quantity needed", "number", "quantity", true);
+  addField("Message", "textarea", "message", false);
+
+  const sendButton = document.createElement("button");
+  sendButton.type = "submit";
+  sendButton.textContent = "Send request";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "quote-cancel";
+  cancelButton.textContent = "Cancel";
+
+  form.append(sendButton, cancelButton);
+  dialog.append(form);
+
+  openButton.addEventListener("click", function () {
+    dialog.showModal();
+  });
+
+  cancelButton.addEventListener("click", function () {
+    dialog.close();
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    data.product_id = product.id;
+
+    // The quotes API will be called here later.
+    console.log(data);
+
+    form.reset();
+    dialog.close();
+    message.textContent = "Thank you. Your quote request is ready to be sent.";
+  });
+
+  box.append(openButton, message, dialog);
+  return box;
+}
+
 function renderProduct(product) {
   const page = document.getElementById("product-page");
   page.replaceChildren();
