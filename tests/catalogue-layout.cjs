@@ -21,12 +21,22 @@ async function checkProducts(page, route, width) {
   }
   const columns = await page.locator('.product-grid').evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
   assert.equal(columns, width <= 700 ? 2 : 4);
-  await page.locator('.quick-view').first().click();
+  const listingURL = page.url();
+  const card = page.locator('.product-card').first();
+  const slug = await card.getAttribute('data-product-slug');
+  const titleLink = card.locator('h3 a');
+  const name = await titleLink.innerText();
+  await card.getByRole('button', { name: 'Quick view ' + name, exact: true }).click();
+  await page.locator('dialog').getByRole('heading', { name, exact: true }).waitFor();
+  assert.equal(page.url(), listingURL);
   const detail = page.locator('dialog .preview-image');
   await detail.evaluate(image => image.decode());
   assert(await detail.evaluate(image => image.naturalWidth >= 900 && !image.currentSrc.includes('/cards/')));
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'detached' });
+  await titleLink.click();
+  await page.waitForURL(new URL('product.html?slug=' + slug, site).href);
+  await page.getByRole('heading', { level: 1, name, exact: true }).waitFor();
   console.log(`${route} at ${width}px: ${Math.round(boxes[0].width)} × ${Math.round(boxes[0].height)} thumbnail`);
 }
 

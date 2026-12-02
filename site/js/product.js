@@ -90,6 +90,115 @@ function renderOptions(product) {
   return box;
 }
 
+function renderQuote(product) {
+  const box = document.createElement("div");
+  box.className = "product-quote";
+
+  const openButton = document.createElement("button");
+  openButton.type = "button";
+  openButton.textContent = "Request a Quote";
+
+  const message = document.createElement("p");
+  message.setAttribute("role", "status");
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "quote-dialog";
+  dialog.setAttribute("aria-labelledby", "quote-title");
+
+  const form = document.createElement("form");
+
+  const heading = document.createElement("h2");
+  heading.id = "quote-title";
+  heading.textContent = "Request a quote";
+
+  const productName = document.createElement("p");
+  productName.textContent = product.name;
+
+  form.append(heading, productName);
+
+  function addField(labelText, type, name, required) {
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    let input;
+    if (type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = 4;
+    } else {
+      input = document.createElement("input");
+      input.type = type;
+    }
+    input.name = name;
+    input.required = required;
+
+    label.append(input);
+    form.append(label);
+    return input;
+  }
+
+  addField("Full name", "text", "name", true).maxLength = 120;
+  addField("Email", "email", "email", true).maxLength = 254;
+  addField("Company", "text", "company", true).maxLength = 160;
+  const quantity = addField("Quantity needed", "number", "quantity", true);
+  quantity.min = "1";
+  quantity.max = "1000000";
+  addField("Message", "textarea", "message", false).maxLength = 3000;
+  const formStatus = el("p", { role: "status" });
+
+  const sendButton = document.createElement("button");
+  sendButton.type = "submit";
+  sendButton.textContent = "Send request";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "quote-cancel";
+  cancelButton.textContent = "Cancel";
+
+  form.append(formStatus, sendButton, cancelButton);
+  dialog.append(form);
+
+  openButton.addEventListener("click", function () {
+    message.textContent = "";
+    formStatus.textContent = "";
+    dialog.showModal();
+  });
+
+  cancelButton.addEventListener("click", function () {
+    dialog.close();
+  });
+
+  dialog.addEventListener("cancel", function (event) {
+    if (sendButton.disabled) event.preventDefault();
+  });
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (sendButton.disabled) return;
+    const data = new FormData(form);
+    data.set("product", product.name);
+    sendButton.disabled = cancelButton.disabled = true;
+    formStatus.textContent = "Sending request…";
+    try {
+      const response = await fetch("../api/quotes.php", { method: "POST", body: data });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        formStatus.textContent = result.message || "Your request could not be sent. Please try again.";
+        return;
+      }
+      form.reset();
+      dialog.close();
+      message.textContent = `Quote request ${result.data.request_id} received.`;
+    } catch {
+      formStatus.textContent = "Your request could not be confirmed. Please check your connection.";
+    } finally {
+      sendButton.disabled = cancelButton.disabled = false;
+    }
+  });
+
+  box.append(openButton, message, dialog);
+  return box;
+}
+
 function renderProduct(product) {
   const page = document.getElementById("product-page");
   page.replaceChildren();
@@ -130,6 +239,7 @@ function renderProduct(product) {
     summary,
     options,
     purchase,
+    renderQuote(product),
   );
 
   const layout = document.createElement("div");

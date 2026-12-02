@@ -86,3 +86,69 @@
 #product-reviews form, #product-reviews label { display: grid; gap: .5rem; }
 #product-reviews form { max-width: 28rem; margin-block: 1rem; }
 #product-reviews input, #product-reviews select, #product-reviews textarea { padding: .6rem; font: inherit; }
+
+.product-layout .product-price {
+  font-family: var(--f-head);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--c-primary);
+}
+.product-quote {
+  margin: var(--s2) 0;
+}
+.product-quote > button {
+  background: transparent;
+  color: var(--c-primary);
+  border: 2px solid var(--c-primary);
+  padding: var(--s2) var(--s4);
+  border-radius: var(--r-sm);
+  font-family: var(--f-body);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+.product-quote > button:hover {
+  background: var(--c-alt);
+}
+
+.quote-dialog {
+  border: 0;
+  border-radius: var(--r-md);
+  padding: var(--s3);
+  width: min(520px, 92vw);
+}
+.quote-dialog::backdrop {
+  background: rgba(22, 32, 42, 0.6);
+}
+.quote-dialog form {
+  display: grid;
+  gap: var(--s2);
+}
+.quote-dialog label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+.quote-dialog input,
+.quote-dialog textarea {
+  padding: var(--s1);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  font-family: var(--f-body);
+  font-size: var(--fs-md);
+}
+.quote-dialog button[type="submit"] {
+  background: var(--c-primary);
+  color: #fff;
+  border: 0;
+  padding: var(--s2);
+  border-radius: var(--r-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.quote-cancel {
+  background: none;
+  border: 0;
+  color: var(--c-muted);
+  cursor: pointer;
+}
