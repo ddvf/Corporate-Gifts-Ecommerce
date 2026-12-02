@@ -87,9 +87,12 @@ function start_commerce_session(): string
             'samesite' => 'Lax',
             'path' => '/',
         ]);
-        session_start();
+        if (!session_start(['use_strict_mode' => 1, 'use_only_cookies' => 1])) {
+            json_response(['success' => false, 'message' => 'The session could not be started.'], 500);
+        }
     }
-    return hash('sha256', session_id());
+    // Keep the existing cart key when sign-in or logout rotates the session ID.
+    return $_SESSION['cart_key'] ??= hash('sha256', session_id());
 }
 
 /** @return array{items:list<array<string,mixed>>,subtotal:string,item_count:int} */

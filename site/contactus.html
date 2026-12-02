@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us | Alqoud Gifts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/commerce.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script src="js/header.js" defer></script>
+  <script type="module" src="js/shell.js"></script>
+  <script src="js/account-pages.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page shell commerce account-pages">
+    <h1 class="page-title">Contact us</h1>
+<div class="layout">
+  <section class="card" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Send a message</h2>
+    <form method="post" id="contact">
+      <label class="field">Name <input name="name" autocomplete="name" maxlength="120" required></label>
+      <label class="field">Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label class="field">Phone (optional) <input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+      <label class="field">Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+      <button type="submit">Send message</button>
+    </form>
+    <p id="contact-status" role="status"></p>
+  </section>
+  <section class="card" aria-labelledby="company-heading">
+    <h2 id="company-heading">Alqoud Gifts</h2>
+    <p>Corporate gifts, bulk orders and custom branding.</p>
+    <address id="company-contact">Manama, Kingdom of Bahrain</address>
+    <div class="contact-map">Company location map placeholder</div>
+  </section>
+</div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

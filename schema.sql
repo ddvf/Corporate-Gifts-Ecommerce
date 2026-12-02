@@ -167,10 +167,18 @@ CREATE TABLE cart_items (
   CONSTRAINT chk_cart_items_quantity CHECK (quantity >= 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('customer', 'dealer') NOT NULL DEFAULT 'customer'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE orders (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   order_number VARCHAR(32) NOT NULL,
-  customer_user_id INT UNSIGNED NULL COMMENT 'Links to users.id once the account table is added',
+  customer_user_id INT UNSIGNED NULL,
   customer_name VARCHAR(120) NOT NULL,
   customer_phone VARCHAR(40) NOT NULL,
   delivery_address TEXT NOT NULL,

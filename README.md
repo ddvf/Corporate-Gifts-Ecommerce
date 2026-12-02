@@ -161,3 +161,21 @@ The header, navigation, Reseller Portal mega menu, mobile drawer, footer and flo
 - The script calls `api/cart.php`, `api/brands.php`, `api/categories.php`, `api/products.php?search=` and `api/newsletter.php`. If any of them fail, it uses `site/js/mock-header-data.js` and logs a console warning.
 - The company name, contact details and WhatsApp number are constants at the top of `header.js`.
 - Test page: `site/header-demo.html`.
+
+## Accounts and reseller portal
+
+For an existing database, import `migrations/001-create-users.sql` to add
+accounts without rerunning the catalogue schema or deleting orders. Fresh
+installs get the users table from `schema.sql`.
+
+Open `site/login.html` to create a customer account and sign in. The account
+page shows orders placed while signed in. An authorised database operator
+can promote an existing account to `dealer` by updating its `users.role`.
+New registrations are always customers. Both the reseller portal and its PDF
+downloads check the current role on the server. The PDFs are placeholders.
+
+The account API uses the same PHP session as checkout. `register.php`, `login.php`
+and `logout.php` accept POST JSON, and `me.php` and `dealer.php` accept GET.
+Authentication responses use the existing `success`, `message`, and `data`
+format. Contact messages submitted through `site/contactus.html` use the
+existing commerce API and are stored in `contact_messages`.

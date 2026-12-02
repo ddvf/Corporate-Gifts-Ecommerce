@@ -1,0 +1,23 @@
+.account-pages [hidden] { display: none !important; }
+.account-pages { overflow-wrap: anywhere; }
+.account-pages .card { min-width: 0; }
+.account-pages form { display: grid; gap: 1rem; }
+.account-pages form button { justify-self: start; }
+.account-pages details { margin-top: 1rem; }
+.account-pages details form { margin-top: 1rem; }
+.account-pages summary { cursor: pointer; font-weight: 650; }
+.account-pages dd { margin: 0 0 1rem; }
+.account-pages dt { font-weight: 650; }
+.account-pages [data-error="true"] { color: #8d2e27; }
+.account-pages [role="status"]:empty { display: none; }
+.account-pages address { font-style: normal; }
+.contact-map {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--c-alt);
+  border-radius: var(--r-sm);
+  text-align: center;
+}
