@@ -145,9 +145,29 @@
   cursor: pointer;
 }
 
-#product-reviews { margin-block: 0 3rem; max-width: 48rem; }
-#product-reviews article { padding-block: .75rem; border-bottom: 1px solid var(--c-line); }
-#product-reviews details { margin-top: 1rem; }
-#product-reviews form, #product-reviews label { display: grid; gap: .5rem; }
-#product-reviews form { max-width: 28rem; margin-block: 1rem; }
-#product-reviews input, #product-reviews select, #product-reviews textarea { padding: .6rem; font: inherit; }
+#product-reviews {
+  margin-block: 0 3rem;
+  max-width: 48rem;
+}
+#product-reviews article {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--c-line);
+}
+#product-reviews details {
+  margin-top: 1rem;
+}
+#product-reviews form,
+#product-reviews label {
+  display: grid;
+  gap: 0.5rem;
+}
+#product-reviews form {
+  max-width: 28rem;
+  margin-block: 1rem;
+}
+#product-reviews input,
+#product-reviews select,
+#product-reviews textarea {
+  padding: 0.6rem;
+  font: inherit;
+}
