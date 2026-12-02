@@ -6,3 +6,6 @@ api/config.php
 
 # Local browser-test dependencies
 /tests/node_modules/
+
+# Logos submitted with local quote requests
+/api/uploads/logos/
