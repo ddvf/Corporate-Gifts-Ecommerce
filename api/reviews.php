@@ -3,6 +3,28 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 
+/**
+ * @return array{id:int,name:string}|null
+ */
+function current_user(): ?array
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start(['read_and_close' => true]);
+    }
+
+    $id = $_SESSION['user_id'] ?? null;
+    $name = $_SESSION['user_name'] ?? null;
+
+    if (!(is_int($id) || (is_string($id) && ctype_digit($id)))) {
+        return null;
+    }
+    if (!is_string($name) || trim($name) === '') {
+        return null;
+    }
+
+    return ['id' => (int) $id, 'name' => mb_substr(trim($name), 0, 80)];
+}
+
 $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
 if ($method === 'OPTIONS') {
@@ -18,6 +40,7 @@ if ($method !== 'GET' && $method !== 'POST') {
 
 try {
     $pdo = db();
+    $user = current_user();
 
     if ($method === 'GET') {
         $productId = query_int('product_id', 0, 1, 999999999);
@@ -59,8 +82,13 @@ try {
                 'reviews' => $reviews,
                 'count' => (int) $summary['total'],
                 'average' => $summary['average'] !== null ? round((float) $summary['average'], 1) : null,
+                'user' => $user !== null ? $user['name'] : null,
             ],
         ]);
+    }
+
+    if ($user === null) {
+        json_response(['success' => false, 'message' => 'Please sign in to write a review.'], 401);
     }
 
     $raw = (string) file_get_contents('php://input');
@@ -75,7 +103,6 @@ try {
 
     $productId = filter_var($input['product_id'] ?? null, FILTER_VALIDATE_INT);
     $rating = filter_var($input['rating'] ?? null, FILTER_VALIDATE_INT);
-    $name = is_string($input['name'] ?? null) ? trim($input['name']) : '';
     $comment = is_string($input['comment'] ?? null) ? trim($input['comment']) : '';
 
     if ($productId === false || $productId < 1) {
@@ -83,9 +110,6 @@ try {
     }
     if ($rating === false || $rating < 1 || $rating > 5) {
         json_response(['success' => false, 'message' => 'Rating must be between 1 and 5.'], 400);
-    }
-    if ($name === '' || mb_strlen($name) > 80) {
-        json_response(['success' => false, 'message' => 'Name is required (maximum 80 characters).'], 400);
     }
     if ($comment === '' || mb_strlen($comment) > 1000) {
         json_response(['success' => false, 'message' => 'Comment is required (maximum 1000 characters).'], 400);
@@ -104,7 +128,7 @@ try {
     execute_statement(
         $pdo,
         'INSERT INTO reviews (product_id, name, rating, comment) VALUES (?, ?, ?, ?)',
-        [$productId, $name, $rating, $comment]
+        [$productId, $user['name'], $rating, $comment]
     );
 
     json_response([
@@ -112,7 +136,7 @@ try {
         'message' => 'Thank you for your review.',
         'data' => [
             'id' => (int) $pdo->lastInsertId(),
-            'name' => $name,
+            'name' => $user['name'],
             'rating' => $rating,
             'comment' => $comment,
         ],
