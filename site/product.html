@@ -26,13 +26,23 @@
         </nav>
 
         <div class="product-layout">
-          <div id="product-gallery"></div>
-
+          <div id="product-gallery" class="product-gallery">
+            <div id="gallery-zoom" class="gallery-zoom">
+              <img id="gallery-main" class="gallery-main" alt="">
+            </div>
+            <div id="gallery-thumbs" class="gallery-thumbs"></div>
+            <template id="thumb-template">
+              <button type="button"><img alt=""></button>
+            </template>
+          </div>
           <div class="product-info">
             <h1 id="product-title"></h1>
             <p class="product-price" id="product-price"></p>
             <p id="product-summary"></p>
-            <div id="product-options"></div>
+            <div id="product-options" class="product-options"></div>
+            <template id="option-template">
+              <label><span data-option-name></span> <select></select></label>
+            </template>
             <div id="product-purchase"></div>
             <div id="product-quote" class="product-quote">
               <button type="button" id="quote-open">Request a Quote</button>

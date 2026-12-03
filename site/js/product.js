@@ -6,15 +6,11 @@ const params = new URLSearchParams(window.location.search);
 const slug = params.get("slug");
 
 function renderGallery(product) {
-  const gallery = document.createElement("div");
-  gallery.className = "product-gallery";
-
-  const mainImage = document.createElement("img");
-  mainImage.className = "gallery-main";
-
-  const zoomBox = document.createElement("div");
-  zoomBox.className = "gallery-zoom";
-  zoomBox.append(mainImage);
+  const zoomBox = document.getElementById("gallery-zoom");
+  const mainImage = document.getElementById("gallery-main");
+  const thumbs = document.getElementById("gallery-thumbs");
+  const template = document.getElementById("thumb-template");
+  thumbs.replaceChildren();
 
   zoomBox.addEventListener("mouseenter", function () {
     zoomBox.classList.add("zoomed");
@@ -29,9 +25,6 @@ function renderGallery(product) {
     mainImage.style.transformOrigin = x + "% " + y + "%";
   });
 
-  const thumbs = document.createElement("div");
-  thumbs.className = "gallery-thumbs";
-
   function showImage(image, button) {
     mainImage.src = image.path;
     mainImage.alt = image.alt;
@@ -44,50 +37,38 @@ function renderGallery(product) {
     (photo, index, all) =>
       all.findIndex((item) => item.path === photo.path) === index,
   );
+
   photos.forEach(function (image, index) {
-    const button = document.createElement("button");
-    button.type = "button";
+    const copy = template.content.cloneNode(true);
+    const button = copy.querySelector("button");
     button.setAttribute("aria-label", "Show image " + (index + 1));
-
-    const thumb = document.createElement("img");
-    thumb.src = image.path;
-    thumb.alt = "";
-    button.append(thumb);
-
+    button.querySelector("img").src = image.path;
     button.addEventListener("click", function () {
       showImage(image, button);
     });
-
-    thumbs.append(button);
+    thumbs.append(copy);
     if (index === 0) {
       showImage(image, button);
     }
   });
-
-  gallery.append(zoomBox, thumbs);
-  return gallery;
 }
 
 function renderOptions(product) {
-  const box = document.createElement("div");
-  box.className = "product-options";
+  const box = document.getElementById("product-options");
+  const template = document.getElementById("option-template");
+  box.replaceChildren();
 
   product.options.forEach(function (option) {
-    const label = document.createElement("label");
-    label.textContent = option.name + ": ";
+    const row = template.content.cloneNode(true);
+    row.querySelector("[data-option-name]").textContent = option.name + ": ";
 
-    const select = document.createElement("select");
+    const select = row.querySelector("select");
     select.name = option.name;
-
     option.values.forEach(function (item) {
-      const choice = document.createElement("option");
-      choice.value = item.id;
-      choice.textContent = item.value;
-      select.append(choice);
+      select.add(new Option(item.value, item.id));
     });
 
-    label.append(select);
-    box.append(label);
+    box.append(row);
   });
 
   return box;
@@ -158,10 +139,7 @@ function renderProduct(product) {
     product.short_description;
 
   const options = renderOptions(product);
-  document
-    .getElementById("product-gallery")
-    .replaceChildren(renderGallery(product));
-  document.getElementById("product-options").replaceChildren(options);
+   renderGallery(product);
   document
     .getElementById("product-purchase")
     .replaceChildren(

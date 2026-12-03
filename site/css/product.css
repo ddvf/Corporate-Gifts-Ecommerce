@@ -171,3 +171,56 @@
   padding: 0.6rem;
   font: inherit;
 }
+/* Make the Colour/Capacity dropdowns and the quantity box the same size */
+.product-info .product-options select,
+.product-info .quantity-stepper {
+  width: 160px;
+  height: 44px;
+}
+
+/* Quantity row: label on the left, box on the right (like the dropdown rows) */
+.product-info .add-to-cart {
+  display: grid;
+  gap: var(--s2);
+  max-width: 320px;
+}
+.product-info .quantity-picker {
+  display: flow-root;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.product-info .quantity-picker legend {
+  float: left;
+  padding: 0;
+  line-height: 44px;
+}
+.product-info .quantity-stepper {
+  float: right;
+  display: flex;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.product-info .quantity-stepper input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  text-align: center;
+  font-family: var(--f-body);
+  font-size: var(--fs-md);
+}
+.product-info .quantity-stepper button {
+  width: 40px;
+  border: 0;
+  background: var(--c-alt);
+  cursor: pointer;
+}
+.product-info .quantity-stepper button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.product-info .buy-button {
+  width: 100%;
+}
