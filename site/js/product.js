@@ -1,9 +1,12 @@
-// import { addToCartForm } from "./cart-handoff.js";
-import { el } from "./common.js";
+import { $, el, imageManifest } from './common.js';
+import { renderReviews } from './reviews.js';
+import { ProductCard } from './product-card.js';
+import { addToCartForm } from './cart-handoff.js';
 
 const status = document.getElementById("product-status");
 const params = new URLSearchParams(window.location.search);
 const slug = params.get("slug");
+const tabsRoot = document.getElementById("product-tabs");
 
 function renderGallery(product) {
   const zoomBox = document.getElementById("gallery-zoom");
@@ -208,77 +211,107 @@ function renderProduct(product) {
     product.short_description;
 
   const options = renderOptions(product);
-  renderGallery(product);
-  setupCart(product, options);
-  setupQuote(product);
-  document.getElementById("product-page").hidden = false;
-  document.title = product.name + " | Alqoud Gifts";
-  loadReviews(product.id);
+  const purchase = addToCartForm(product, null, () => Array.from(options.querySelectorAll("select"), select => Number(select.value)));
+  const info = document.createElement("div");
+  info.className = "product-info";
+  info.append(
+    title,
+    price,
+    summary,
+    options,
+    purchase,
+  );
+
+  const layout = document.createElement("div");
+  layout.className = "product-layout";
+  layout.append(renderGallery(product), info);
+
+  page.append(breadcrumb, layout);
+  document.title = product.name + ' | Alqoud Gifts';
 }
 
-async function loadReviews(productId) {
-  const section = document.querySelector("#product-reviews");
-  section.hidden = false;
-  const list = section.querySelector("[data-reviews]");
-  const status = section.querySelector('[role="status"]');
-  const form = section.querySelector("form");
-  const endpoint = "../api/reviews.php";
-  async function refresh() {
-    const response = await fetch(endpoint + "?product_id=" + productId);
-    const result = await response.json();
-    if (!response.ok || !result.success)
-      throw new Error("Reviews are temporarily unavailable.");
-    const { reviews, count, average } = result.data;
-    list.replaceChildren(
-      el("p", {
-        text: count ? `${average}/5 from ${count} reviews` : "No reviews yet.",
-      }),
-    );
-    for (const review of reviews) {
-      list.append(
-        el(
-          "article",
-          {},
-          el("strong", { text: `${review.name} · ${review.rating}/5` }),
-          el("p", { text: review.comment }),
-        ),
-      );
+const TABS = [
+    { id: 'description', label: 'Description' },
+    { id: 'specifications', label: 'Specifications' },
+    { id: 'reviews', label: 'Reviews' },
+];
+
+const empty = text => el('p', { class: 'tabs-empty', text });
+
+function descriptionPanel(product) {
+    const parts = (product.description || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    return parts.length ? parts.map(p => el('p', { text: p })) : [empty('No description yet.')];
+}
+
+function specificationsPanel(product) {
+    const items = product.specification_items || [];
+    if (!items.length) return [empty('No specifications listed for this product.')];
+    return [el('dl', { class: 'spec-list' }, items.flatMap(item => [
+        el('dt', { text: item.label }),
+        el('dd', { text: item.value }),
+    ]))];
+}
+
+function reviewsPanel(product) {
+    const reviewsRoot = el('div', { id: 'reviews-root' });
+    renderReviews(reviewsRoot, product.id);
+    return [reviewsRoot];
+}
+
+const BUILDERS = { description: descriptionPanel, specifications: specificationsPanel, reviews: reviewsPanel };
+
+function buildTabs(product) {
+    const buttons = {};
+    const panels = {};
+
+    const list = el('div', { class: 'tab-list', role: 'tablist', 'aria-label': 'Product information' });
+
+    function select(id, { focus = false, updateHash = true } = {}) {
+        for (const tab of TABS) {
+            const active = tab.id === id;
+            buttons[tab.id].setAttribute('aria-selected', String(active));
+            buttons[tab.id].tabIndex = active ? 0 : -1;
+            panels[tab.id].hidden = !active;
+        }
+        if (focus) buttons[id].focus();
+        if (updateHash) history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
     }
-  }
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const submit = form.querySelector("button");
-    if (submit.disabled) return;
-    submit.disabled = true;
-    try {
-      const body = {
-        product_id: productId,
-        name: form.elements.name.value,
-        rating: Number(form.elements.rating.value),
-        comment: form.elements.comment.value,
-      };
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success)
-        throw new Error(result.message || "Review could not be saved.");
-      form.reset();
-      status.textContent = "Thank you for your review.";
-      await refresh();
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      submit.disabled = false;
+
+    for (const tab of TABS) {
+        buttons[tab.id] = el('button', {
+            type: 'button', role: 'tab', class: 'tab-button', id: `tab-${tab.id}`,
+            'aria-controls': `panel-${tab.id}`, 'aria-selected': 'false', tabindex: '-1', text: tab.label,
+        });
+        buttons[tab.id].addEventListener('click', () => select(tab.id));
+        panels[tab.id] = el('div', {
+            role: 'tabpanel', class: 'tab-panel', id: `panel-${tab.id}`,
+            'aria-labelledby': `tab-${tab.id}`, tabindex: '0', hidden: true,
+        }, BUILDERS[tab.id](product));
+        list.append(buttons[tab.id]);
     }
-  });
-  try {
-    await refresh();
-  } catch (error) {
-    status.textContent = error.message;
-  }
+
+    list.addEventListener('keydown', event => {
+        const index = TABS.findIndex(tab => buttons[tab.id] === document.activeElement);
+        if (index < 0) return;
+        const last = TABS.length - 1;
+        const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(TABS[next].id, { focus: true });
+    });
+
+    const fromHash = () => TABS.find(tab => `#${tab.id}` === location.hash)?.id || TABS[0].id;
+    window.addEventListener('hashchange', () => select(fromHash(), { updateHash: false }));
+    select(fromHash(), { updateHash: false });
+
+    return [list, ...TABS.map(tab => panels[tab.id])];
+}
+
+async function renderRelated(products) {
+    if (!products || !products.length) return;
+    const images = await imageManifest();
+    $('#related-grid').replaceChildren(...products.slice(0, 4).map(product => ProductCard(product, { images })));
+    $('#related-products').hidden = false;
 }
 
 async function loadProduct() {
@@ -301,6 +334,9 @@ async function loadProduct() {
     const product = result.data;
     status.hidden = true;
     renderProduct(product);
+    tabsRoot.replaceChildren(...buildTabs(product));
+    tabsRoot.removeAttribute('aria-busy');
+    await renderRelated(product.related);
   } catch (error) {
     status.textContent = "Something went wrong. Please try again.";
   }
