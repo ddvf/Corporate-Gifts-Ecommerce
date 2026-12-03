@@ -43,54 +43,67 @@
             <template id="option-template">
               <label><span data-option-name></span> <select></select></label>
             </template>
-            <div id="product-purchase"></div>
-            <div id="product-quote" class="product-quote">
-              <button type="button" id="quote-open">Request a Quote</button>
-              <p id="quote-message" role="status"></p>
+            <div class="product-buttons">
+              <form id="cart-form" class="add-to-cart">
+                <div class="quantity-row">
+                  <label for="quantity">Quantity:</label>
+                  <div class="quantity-stepper">
+                    <button type="button" id="quantity-down" aria-label="Decrease quantity">−</button>
+                    <input type="number" id="quantity" name="quantity" min="50" max="65535" step="1" value="50"
+                      inputmode="numeric" required>
+                    <button type="button" id="quantity-up" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn buy-button">Add to cart</button>
+                <p id="cart-message" role="status"></p>
+              </form>
+              <div id="product-quote" class="product-quote">
+                <button type="button" id="quote-open">Request a Quote</button>
+                <p id="quote-message" role="status"></p>
 
-              <dialog id="quote-dialog" class="quote-dialog">
-                <form id="quote-form">
-                  <h2>Request a quote</h2>
-                  <p id="quote-product"></p>
-                  <label>Full name <input type="text" name="name" maxlength="120" required></label>
-                  <label>Email <input type="email" name="email" required></label>
-                  <label>Company <input type="text" name="company" maxlength="160" required></label>
-                  <label>Quantity needed <input type="number" name="quantity" min="1" required></label>
-                  <label>Message <textarea name="message" rows="4" maxlength="3000"></textarea></label>
-                  <label>Logo (PNG or JPG, optional) <input type="file" name="logo"
-                      accept="image/png,image/jpeg"></label>
-                  <p id="quote-error" role="alert"></p>
-                  <button type="submit">Send request</button>
-                  <button type="button" id="quote-cancel" class="quote-cancel">Cancel</button>
-                </form>
-              </dialog>
+                <dialog id="quote-dialog" class="quote-dialog">
+                  <form id="quote-form">
+                    <h2>Request a quote</h2>
+                    <p id="quote-product"></p>
+                    <label>Full name <input type="text" name="name" maxlength="120" required></label>
+                    <label>Email <input type="email" name="email" required></label>
+                    <label>Company <input type="text" name="company" maxlength="160" required></label>
+                    <label>Quantity needed <input type="number" name="quantity" min="1" required></label>
+                    <label>Message <textarea name="message" rows="4" maxlength="3000"></textarea></label>
+                    <label>Logo (PNG or JPG, optional) <input type="file" name="logo"
+                        accept="image/png,image/jpeg"></label>
+                    <p id="quote-error" role="alert"></p>
+                    <button type="submit">Send request</button>
+                    <button type="button" id="quote-cancel" class="btn">Cancel</button>
+                  </form>
+                </dialog>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <section id="product-reviews" hidden>
-        <h2>Customer reviews</h2>
-        <div data-reviews></div>
-        <details>
-          <summary>Write a review</summary>
-          <form>
-            <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
-            <label>Rating <select name="rating" required>
-                <option value="">Choose a rating</option>
-                <option>5</option>
-                <option>4</option>
-                <option>3</option>
-                <option>2</option>
-                <option>1</option>
-              </select></label>
-            <label>Review <textarea name="comment" maxlength="1000" required></textarea></label>
-            <button type="submit" class="btn">Submit review</button>
-          </form>
-        </details>
-        <p role="status"></p>
-      </section>
-    </div>
+        <section id="product-reviews" hidden>
+          <h2>Customer reviews</h2>
+          <div data-reviews></div>
+          <details>
+            <summary>Write a review</summary>
+            <form>
+              <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
+              <label>Rating <select name="rating" required>
+                  <option value="">Choose a rating</option>
+                  <option>5</option>
+                  <option>4</option>
+                  <option>3</option>
+                  <option>2</option>
+                  <option>1</option>
+                </select></label>
+              <label>Review <textarea name="comment" maxlength="1000" required></textarea></label>
+              <button type="submit" class="btn">Submit review</button>
+            </form>
+          </details>
+          <p role="status"></p>
+        </section>
+      </div>
   </main>
   <div id="site-footer"></div>
   <script src="js/header.js" defer></script>

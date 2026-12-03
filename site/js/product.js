@@ -1,4 +1,4 @@
-import { addToCartForm } from "./cart-handoff.js";
+// import { addToCartForm } from "./cart-handoff.js";
 import { el } from "./common.js";
 
 const status = document.getElementById("product-status");
@@ -128,6 +128,73 @@ function setupQuote(product) {
   });
 }
 
+function setupCart(product, options) {
+  const form = document.getElementById("cart-form");
+  const quantity = document.getElementById("quantity");
+  const down = document.getElementById("quantity-down");
+  const up = document.getElementById("quantity-up");
+  const button = form.querySelector(".buy-button");
+  const message = document.getElementById("cart-message");
+
+  function updateSteps() {
+    down.disabled = !(quantity.valueAsNumber > Number(quantity.min));
+    up.disabled = quantity.valueAsNumber >= Number(quantity.max);
+  }
+  updateSteps();
+
+  down.addEventListener("click", function () {
+    quantity.stepDown();
+    updateSteps();
+  });
+  up.addEventListener("click", function () {
+    quantity.stepUp();
+    updateSteps();
+  });
+  quantity.addEventListener("input", updateSteps);
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (button.disabled || !quantity.reportValidity()) return;
+
+    button.disabled = true;
+    message.textContent = "";
+
+    const payload = {
+      product_id: product.id,
+      quantity: quantity.valueAsNumber,
+      option_ids: Array.from(
+        options.querySelectorAll("select"),
+        function (select) {
+          return Number(select.value);
+        },
+      ),
+    };
+
+    try {
+      const response = await fetch("../api/cart.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = response.status === 204 ? null : await response.json();
+
+      if (!response.ok || (result && result.success !== true)) {
+        throw new Error(
+          (result && result.message) || "The cart could not add this item.",
+        );
+      }
+      location.assign("cart.html");
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 function renderProduct(product) {
   document.getElementById("product-category").textContent =
     product.category.name;
@@ -139,16 +206,8 @@ function renderProduct(product) {
     product.short_description;
 
   const options = renderOptions(product);
-   renderGallery(product);
-  document
-    .getElementById("product-purchase")
-    .replaceChildren(
-      addToCartForm(product, null, () =>
-        Array.from(options.querySelectorAll("select"), (select) =>
-          Number(select.value),
-        ),
-      ),
-    );
+  renderGallery(product);
+  setupCart(product, options);
   setupQuote(product);
   document.getElementById("product-page").hidden = false;
   document.title = product.name + " | Alqoud Gifts";

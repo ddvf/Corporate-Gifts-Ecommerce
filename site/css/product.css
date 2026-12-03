@@ -53,6 +53,7 @@
   gap: 48px;
   align-items: start;
   margin-top: 24px;
+  margin-bottom: 24px;
   min-width: 0;
 }
 .product-info h1 {
@@ -81,7 +82,7 @@
 }
 .product-price {
   font-family: var(--f-head);
-  font-size: var(--fs-xl);
+  font-size: 1rem;
   font-weight: 700;
   color: var(--c-primary);
 }
@@ -178,7 +179,6 @@
   height: 44px;
 }
 
-/* Quantity row: label on the left, box on the right (like the dropdown rows) */
 .product-info .add-to-cart {
   display: grid;
   gap: var(--s2);
@@ -220,4 +220,40 @@
 .product-info .quantity-stepper button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+.product-info .buy-button {
+  height: 56px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  /* letter-spacing: 0.3px; */
+  border-radius: var(--r-md);
+  box-shadow: 0 4px 12px rgba(22, 32, 42, 0.15);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+.product-info .buy-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(22, 32, 42, 0.22);
+  filter: brightness(1.05);
+}
+.product-info .buy-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(22, 32, 42, 0.2);
+}
+.product-info .buy-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.product-info {
+  margin-top: 1.5rem;
+}
+.product-info .quantity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
