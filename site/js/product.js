@@ -196,8 +196,10 @@ function setupCart(product, options) {
 }
 
 function renderProduct(product) {
-  document.getElementById("product-category").textContent =
-    product.category.name;
+  const categoryLink = document.getElementById("product-category");
+  categoryLink.textContent = product.category.name;
+  categoryLink.href =
+    "category.html?slug=" + encodeURIComponent(product.category.slug);
   document.getElementById("product-breadcrumb-name").textContent = product.name;
   document.getElementById("product-title").textContent = product.name;
   document.getElementById("product-price").textContent =
