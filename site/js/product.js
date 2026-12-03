@@ -110,17 +110,40 @@ function setupQuote(product) {
       dialog.close();
     });
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    data.product_id = product.id;
 
-    // The quotes API will be called here later.
-    console.log(data);
+    const submitButton = form.querySelector('button[type="submit"]');
+    const errorLine = document.getElementById("quote-error");
+    if (submitButton.disabled) return;
 
-    form.reset();
-    dialog.close();
-    message.textContent = "Thank you. Your quote request is ready to be sent.";
+    submitButton.disabled = true;
+    errorLine.textContent = "";
+
+    const body = new FormData(form);
+    body.set("product", product.name);
+
+    try {
+      const response = await fetch("../api/quotes.php", {
+        method: "POST",
+        body: body,
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Your quote request could not be sent.",
+        );
+      }
+
+      form.reset();
+      dialog.close();
+      message.textContent = "Thank you. Your quote request has been sent.";
+    } catch (error) {
+      errorLine.textContent = error.message;
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
 

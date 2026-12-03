@@ -42,11 +42,14 @@
                 <form id="quote-form">
                   <h2>Request a quote</h2>
                   <p id="quote-product"></p>
-                  <label>Full name <input type="text" name="name" required></label>
+                  <label>Full name <input type="text" name="name" maxlength="120" required></label>
                   <label>Email <input type="email" name="email" required></label>
-                  <label>Company <input type="text" name="company"></label>
+                  <label>Company <input type="text" name="company" maxlength="160" required></label>
                   <label>Quantity needed <input type="number" name="quantity" min="1" required></label>
-                  <label>Message <textarea name="message" rows="4"></textarea></label>
+                  <label>Message <textarea name="message" rows="4" maxlength="3000"></textarea></label>
+                  <label>Logo (PNG or JPG, optional) <input type="file" name="logo"
+                      accept="image/png,image/jpeg"></label>
+                  <p id="quote-error" role="alert"></p>
                   <button type="submit">Send request</button>
                   <button type="button" id="quote-cancel" class="quote-cancel">Cancel</button>
                 </form>
