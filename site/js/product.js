@@ -1,4 +1,4 @@
-import { $, el } from './common.js';
+import { $, el, imageManifest } from './common.js';
 import { renderReviews } from './reviews.js';
 import { ProductCard } from './product-card.js';
 import { addToCartForm } from './cart-handoff.js';
@@ -306,9 +306,10 @@ function buildTabs(product) {
     return [list, ...TABS.map(tab => panels[tab.id])];
 }
 
-function renderRelated(products) {
+async function renderRelated(products) {
     if (!products || !products.length) return;
-    $('#related-grid').replaceChildren(...products.slice(0, 4).map(product => ProductCard(product)));
+    const images = await imageManifest();
+    $('#related-grid').replaceChildren(...products.slice(0, 4).map(product => ProductCard(product, { images })));
     $('#related-products').hidden = false;
 }
 
@@ -334,7 +335,7 @@ async function loadProduct() {
     renderProduct(product);
     tabsRoot.replaceChildren(...buildTabs(product));
     tabsRoot.removeAttribute('aria-busy');
-    renderRelated(product.related);
+    await renderRelated(product.related);
   } catch (error) {
     status.textContent = "Something went wrong. Please try again.";
   }

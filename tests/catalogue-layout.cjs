@@ -65,6 +65,20 @@ async function checkMobileFilterHistory(page) {
   assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'), 'false');
 }
 
+async function checkRelatedProductPreview(page) {
+  await page.goto(new URL('product.html?slug=recycled-cotton-tote', site).href);
+  const card = page.locator('#related-grid [data-product-slug="bamboo-desk-organiser"]');
+  assert(await card.locator('.product-media img').getAttribute('srcset'), 'Related cards should use responsive thumbnails');
+  await card.getByRole('button', { name: 'Quick view Bamboo Desk Organiser' }).click();
+  const dialog = page.getByRole('dialog');
+  const picture = dialog.locator('.preview-image');
+  const original = await picture.evaluate(image => image.src);
+  await dialog.getByRole('button', { name: 'In use', exact: true }).click();
+  await picture.evaluate(image => image.decode());
+  assert.notEqual(await picture.evaluate(image => image.src), original);
+  await page.keyboard.press('Escape');
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || undefined });
   try {
@@ -81,6 +95,7 @@ async function run() {
     }
     await checkFilterRecovery(page);
     await checkMobileFilterHistory(page);
+    await checkRelatedProductPreview(page);
   } finally {
     await browser.close();
   }
