@@ -50,7 +50,17 @@ function renderSummary(box, data) {
 function signInPrompt() {
     return el('div', { class: 'review-form' },
         el('h3', { text: 'Write a review' }),
-        el('p', {}, el('a', { href: 'login.html', text: 'Sign in' }), ' to write a review.'));
+        el('p', {}, el('a', { href: 'login.html', class: 'review-signin',  text: 'Sign in' }), ' to write a review.'));
+}
+
+function starRating() {
+    const row = el('div', { class: 'star-row' });
+    for (const value of [5, 4, 3, 2, 1]) {
+        row.append(
+            el('input', { type: 'radio', name: 'rating', id: `star-${value}`, value }),
+            el('label', { for: `star-${value}`, title: `${value} ${value === 1 ? 'star' : 'stars'}`, text: '★' }));
+    }
+    return el('fieldset', { class: 'star-rating' }, el('legend', { text: 'Rating' }), row);
 }
 
 export async function renderReviews(root, productId) {
@@ -60,26 +70,36 @@ export async function renderReviews(root, productId) {
     root.replaceChildren(summary, list, formArea);
 
     function buildForm(userName) {
-        const rating = el('select', { id: 'review-rating', name: 'rating', required: true },
-            el('option', { value: '', text: 'Choose a rating' }),
-            ...[5, 4, 3, 2, 1].map(value => el('option', { value, text: `${value} ${value === 1 ? 'star' : 'stars'}` })));
         const comment = el('textarea', { id: 'review-comment', name: 'comment', rows: 4, maxlength: 1000, required: true });
-        const submit = el('button', { type: 'submit', class: 'review-submit', text: 'Submit review' });
+        const submit = el('button', { type: 'submit', class: 'btn buy-button', text: 'Submit review' });
         const message = el('p', { class: 'review-message', role: 'status' });
+        const notice = el('p', { class: 'review-message', role: 'status' });
+        const close = el('button', { type: 'button', class: 'dialog-close', 'aria-label': 'Close review form', text: '×' });
 
         const form = el('form', { class: 'review-form', novalidate: true },
-            el('h3', { text: 'Write a review' }),
-            el('p', { class: 'review-as', text: `Posting as ${userName}` }),
-            el('label', { for: 'review-rating', text: 'Rating' }), rating,
+            el('h2', { text: 'Write a review' }),
+            el('label', { for: 'review-name', text: 'Your name' }),
+            el('input', { id: 'review-name', type: 'text', value: userName, readonly: true }),
+            starRating(),
             el('label', { for: 'review-comment', text: 'Your review' }), comment,
             submit, message);
+
+        const dialog = el('dialog', { class: 'product-dialog review-dialog', 'aria-label': 'Write a review' }, close, form);
+        const open = el('button', { type: 'button', class: 'btn buy-button', text: 'Write a review' });
+        open.addEventListener('click', () => {
+            notice.textContent = '';
+            message.textContent = '';
+            dialog.showModal();
+        });
+        close.addEventListener('click', () => dialog.close());
 
         form.addEventListener('submit', async event => {
             event.preventDefault();
             message.className = 'review-message';
             message.textContent = '';
 
-            if (!rating.value || !comment.value.trim()) {
+            const ratingValue = form.querySelector('input[name="rating"]:checked')?.value;
+            if (!ratingValue || !comment.value.trim()) {
                 message.classList.add('is-error');
                 message.textContent = 'Please choose a rating and write a review.';
                 return;
@@ -92,12 +112,13 @@ export async function renderReviews(root, productId) {
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                     body: JSON.stringify({
                         product_id: productId,
-                        rating: Number(rating.value),
+                        rating: Number(ratingValue),
                         comment: comment.value.trim(),
                     }),
                 });
                 form.reset();
-                message.textContent = 'Thank you for your review.';
+                dialog.close();
+                notice.textContent = 'Thank you for your review.';
                 await load({ keepForm: true });
             } catch (error) {
                 message.classList.add('is-error');
@@ -108,7 +129,7 @@ export async function renderReviews(root, productId) {
             }
         });
 
-        return form;
+        return el('div', { class: 'review-write' }, open, notice, dialog);
     }
 
     async function load({ keepForm = false } = {}) {
