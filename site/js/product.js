@@ -9,15 +9,11 @@ const slug = params.get("slug");
 const tabsRoot = document.getElementById("product-tabs");
 
 function renderGallery(product) {
-  const gallery = document.createElement("div");
-  gallery.className = "product-gallery";
-
-  const mainImage = document.createElement("img");
-  mainImage.className = "gallery-main";
-
-  const zoomBox = document.createElement("div");
-  zoomBox.className = "gallery-zoom";
-  zoomBox.append(mainImage);
+  const zoomBox = document.getElementById("gallery-zoom");
+  const mainImage = document.getElementById("gallery-main");
+  const thumbs = document.getElementById("gallery-thumbs");
+  const template = document.getElementById("thumb-template");
+  thumbs.replaceChildren();
 
   zoomBox.addEventListener("mouseenter", function () {
     zoomBox.classList.add("zoomed");
@@ -32,9 +28,6 @@ function renderGallery(product) {
     mainImage.style.transformOrigin = x + "% " + y + "%";
   });
 
-  const thumbs = document.createElement("div");
-  thumbs.className = "gallery-thumbs";
-
   function showImage(image, button) {
     mainImage.src = image.path;
     mainImage.alt = image.alt;
@@ -43,171 +36,179 @@ function renderGallery(product) {
     });
   }
 
-  const photos = product.images.filter((photo, index, all) => all.findIndex(item => item.path === photo.path) === index);
+  const photos = product.images.filter(
+    (photo, index, all) =>
+      all.findIndex((item) => item.path === photo.path) === index,
+  );
+
   photos.forEach(function (image, index) {
-    const button = document.createElement("button");
-    button.type = "button";
+    const copy = template.content.cloneNode(true);
+    const button = copy.querySelector("button");
     button.setAttribute("aria-label", "Show image " + (index + 1));
-
-    const thumb = document.createElement("img");
-    thumb.src = image.path;
-    thumb.alt = "";
-    button.append(thumb);
-
+    button.querySelector("img").src = image.path;
     button.addEventListener("click", function () {
       showImage(image, button);
     });
-
-    thumbs.append(button);
+    thumbs.append(copy);
     if (index === 0) {
       showImage(image, button);
     }
   });
-
-  gallery.append(zoomBox, thumbs);
-  return gallery;
 }
 
 function renderOptions(product) {
-  const box = document.createElement("div");
-  box.className = "product-options";
+  const box = document.getElementById("product-options");
+  const template = document.getElementById("option-template");
+  box.replaceChildren();
 
   product.options.forEach(function (option) {
-    const label = document.createElement("label");
-    label.textContent = option.name + ": ";
+    const row = template.content.cloneNode(true);
+    row.querySelector("[data-option-name]").textContent = option.name + ": ";
 
-    const select = document.createElement("select");
+    const select = row.querySelector("select");
     select.name = option.name;
-
     option.values.forEach(function (item) {
-      const choice = document.createElement("option");
-      choice.value = item.id;
-      choice.textContent = item.value;
-      select.append(choice);
+      select.add(new Option(item.value, item.id));
     });
 
-    label.append(select);
-    box.append(label);
+    box.append(row);
   });
 
   return box;
 }
 
-function renderQuote(product) {
-  const box = document.createElement("div");
-  box.className = "product-quote";
+function setupQuote(product) {
+  const dialog = document.getElementById("quote-dialog");
+  const form = document.getElementById("quote-form");
+  const message = document.getElementById("quote-message");
 
-  const openButton = document.createElement("button");
-  openButton.type = "button";
-  openButton.textContent = "Request a Quote";
+  document.getElementById("quote-product").textContent = product.name;
 
-  const message = document.createElement("p");
-  message.setAttribute("role", "status");
-
-  const dialog = document.createElement("dialog");
-  dialog.className = "quote-dialog";
-
-  const form = document.createElement("form");
-
-  const heading = document.createElement("h2");
-  heading.textContent = "Request a quote";
-
-  const productName = document.createElement("p");
-  productName.textContent = product.name;
-
-  form.append(heading, productName);
-
-  function addField(labelText, type, name, required) {
-    const label = document.createElement("label");
-    label.textContent = labelText;
-
-    let input;
-    if (type === "textarea") {
-      input = document.createElement("textarea");
-      input.rows = 4;
-    } else {
-      input = document.createElement("input");
-      input.type = type;
-    }
-    input.name = name;
-    input.required = required;
-
-    label.append(input);
-    form.append(label);
-  }
-
-  addField("Full name", "text", "name", true);
-  addField("Email", "email", "email", true);
-  addField("Company", "text", "company", false);
-  addField("Quantity needed", "number", "quantity", true);
-  addField("Message", "textarea", "message", false);
-
-  const sendButton = document.createElement("button");
-  sendButton.type = "submit";
-  sendButton.textContent = "Send request";
-
-  const cancelButton = document.createElement("button");
-  cancelButton.type = "button";
-  cancelButton.className = "quote-cancel";
-  cancelButton.textContent = "Cancel";
-
-  form.append(sendButton, cancelButton);
-  dialog.append(form);
-
-  openButton.addEventListener("click", function () {
+  document.getElementById("quote-open").addEventListener("click", function () {
     dialog.showModal();
   });
 
-  cancelButton.addEventListener("click", function () {
-    dialog.close();
-  });
+  document
+    .getElementById("quote-cancel")
+    .addEventListener("click", function () {
+      dialog.close();
+    });
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    data.product_id = product.id;
 
-    // The quotes API will be called here later.
-    console.log(data);
+    const submitButton = form.querySelector('button[type="submit"]');
+    const errorLine = document.getElementById("quote-error");
+    if (submitButton.disabled) return;
 
-    form.reset();
-    dialog.close();
-    message.textContent = "Thank you. Your quote request is ready to be sent.";
+    submitButton.disabled = true;
+    errorLine.textContent = "";
+
+    const body = new FormData(form);
+    body.set("product", product.name);
+
+    try {
+      const response = await fetch("../api/quotes.php", {
+        method: "POST",
+        body: body,
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Your quote request could not be sent.",
+        );
+      }
+
+      form.reset();
+      dialog.close();
+      message.textContent = "Thank you. Your quote request has been sent.";
+    } catch (error) {
+      errorLine.textContent = error.message;
+    } finally {
+      submitButton.disabled = false;
+    }
   });
+}
 
-  box.append(openButton, message, dialog);
-  return box;
+function setupCart(product, options) {
+  const form = document.getElementById("cart-form");
+  const quantity = document.getElementById("quantity");
+  const down = document.getElementById("quantity-down");
+  const up = document.getElementById("quantity-up");
+  const button = form.querySelector(".buy-button");
+  const message = document.getElementById("cart-message");
+
+  function updateSteps() {
+    down.disabled = !(quantity.valueAsNumber > Number(quantity.min));
+    up.disabled = quantity.valueAsNumber >= Number(quantity.max);
+  }
+  updateSteps();
+
+  down.addEventListener("click", function () {
+    quantity.stepDown();
+    updateSteps();
+  });
+  up.addEventListener("click", function () {
+    quantity.stepUp();
+    updateSteps();
+  });
+  quantity.addEventListener("input", updateSteps);
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (button.disabled || !quantity.reportValidity()) return;
+
+    button.disabled = true;
+    message.textContent = "";
+
+    const payload = {
+      product_id: product.id,
+      quantity: quantity.valueAsNumber,
+      option_ids: Array.from(
+        options.querySelectorAll("select"),
+        function (select) {
+          return Number(select.value);
+        },
+      ),
+    };
+
+    try {
+      const response = await fetch("../api/cart.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = response.status === 204 ? null : await response.json();
+
+      if (!response.ok || (result && result.success !== true)) {
+        throw new Error(
+          (result && result.message) || "The cart could not add this item.",
+        );
+      }
+      location.assign("cart.html");
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 
 function renderProduct(product) {
-  const page = document.getElementById("product-page");
-  page.replaceChildren();
-
-  const breadcrumb = document.createElement("nav");
-  breadcrumb.className = "breadcrumb";
-  breadcrumb.setAttribute("aria-label", "Breadcrumb");
-
-  const catalogueLink = document.createElement("a");
-  catalogueLink.href = "all-products.html";
-  catalogueLink.textContent = "Catalogue";
-
-  const categoryName = document.createElement("span");
-  categoryName.textContent = product.category.name;
-
-  const current = document.createElement("span");
-  current.textContent = product.name;
-
-  breadcrumb.append(catalogueLink, " / ", categoryName, " / ", current);
-
-  const title = document.createElement("h1");
-  title.textContent = product.name;
-
-  const price = document.createElement("p");
-  price.className = "product-price";
-  price.textContent = Number(product.price).toFixed(3) + " " + product.currency;
-
-  const summary = document.createElement("p");
-  summary.textContent = product.short_description;
+  const categoryLink = document.getElementById("product-category");
+  categoryLink.textContent = product.category.name;
+  categoryLink.href =
+    "category.html?slug=" + encodeURIComponent(product.category.slug);
+  document.getElementById("product-breadcrumb-name").textContent = product.name;
+  document.getElementById("product-title").textContent = product.name;
+  document.getElementById("product-price").textContent =
+    Number(product.price).toFixed(3) + " " + product.currency;
+  document.getElementById("product-summary").textContent =
+    product.short_description;
 
   const options = renderOptions(product);
   const purchase = addToCartForm(product, null, () => Array.from(options.querySelectorAll("select"), select => Number(select.value)));
