@@ -1,7 +1,6 @@
-import { $, el, imageManifest } from './common.js';
-import { renderReviews } from './reviews.js';
-import { ProductCard } from './product-card.js';
-import { addToCartForm } from './cart-handoff.js';
+import { $, el, imageManifest } from "./common.js";
+import { renderReviews } from "./reviews.js";
+import { ProductCard } from "./product-card.js";
 
 const status = document.getElementById("product-status");
 const params = new URLSearchParams(window.location.search);
@@ -211,107 +210,147 @@ function renderProduct(product) {
     product.short_description;
 
   const options = renderOptions(product);
-  const purchase = addToCartForm(product, null, () => Array.from(options.querySelectorAll("select"), select => Number(select.value)));
-  const info = document.createElement("div");
-  info.className = "product-info";
-  info.append(
-    title,
-    price,
-    summary,
-    options,
-    purchase,
-  );
+  renderGallery(product);
+  setupCart(product, options);
+  setupQuote(product);
 
-  const layout = document.createElement("div");
-  layout.className = "product-layout";
-  layout.append(renderGallery(product), info);
-
-  page.append(breadcrumb, layout);
-  document.title = product.name + ' | Alqoud Gifts';
+  document.getElementById("product-page").hidden = false;
+  document.title = product.name + " | Alqoud Gifts";
 }
 
 const TABS = [
-    { id: 'description', label: 'Description' },
-    { id: 'specifications', label: 'Specifications' },
-    { id: 'reviews', label: 'Reviews' },
+  { id: "description", label: "Description" },
+  { id: "specifications", label: "Specifications" },
+  { id: "reviews", label: "Reviews" },
 ];
 
-const empty = text => el('p', { class: 'tabs-empty', text });
+const empty = (text) => el("p", { class: "tabs-empty", text });
 
 function descriptionPanel(product) {
-    const parts = (product.description || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    return parts.length ? parts.map(p => el('p', { text: p })) : [empty('No description yet.')];
+  const parts = (product.description || "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length
+    ? parts.map((p) => el("p", { text: p }))
+    : [empty("No description yet.")];
 }
 
 function specificationsPanel(product) {
-    const items = product.specification_items || [];
-    if (!items.length) return [empty('No specifications listed for this product.')];
-    return [el('dl', { class: 'spec-list' }, items.flatMap(item => [
-        el('dt', { text: item.label }),
-        el('dd', { text: item.value }),
-    ]))];
+  const items = product.specification_items || [];
+  if (!items.length)
+    return [empty("No specifications listed for this product.")];
+  return [
+    el(
+      "dl",
+      { class: "spec-list" },
+      items.flatMap((item) => [
+        el("dt", { text: item.label }),
+        el("dd", { text: item.value }),
+      ]),
+    ),
+  ];
 }
 
 function reviewsPanel(product) {
-    const reviewsRoot = el('div', { id: 'reviews-root' });
-    renderReviews(reviewsRoot, product.id);
-    return [reviewsRoot];
+  const reviewsRoot = el("div", { id: "reviews-root" });
+  renderReviews(reviewsRoot, product.id);
+  return [reviewsRoot];
 }
 
-const BUILDERS = { description: descriptionPanel, specifications: specificationsPanel, reviews: reviewsPanel };
+const BUILDERS = {
+  description: descriptionPanel,
+  specifications: specificationsPanel,
+  reviews: reviewsPanel,
+};
 
 function buildTabs(product) {
-    const buttons = {};
-    const panels = {};
+  const buttons = {};
+  const panels = {};
 
-    const list = el('div', { class: 'tab-list', role: 'tablist', 'aria-label': 'Product information' });
+  const list = el("div", {
+    class: "tab-list",
+    role: "tablist",
+    "aria-label": "Product information",
+  });
 
-    function select(id, { focus = false, updateHash = true } = {}) {
-        for (const tab of TABS) {
-            const active = tab.id === id;
-            buttons[tab.id].setAttribute('aria-selected', String(active));
-            buttons[tab.id].tabIndex = active ? 0 : -1;
-            panels[tab.id].hidden = !active;
-        }
-        if (focus) buttons[id].focus();
-        if (updateHash) history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
-    }
-
+  function select(id, { focus = false, updateHash = true } = {}) {
     for (const tab of TABS) {
-        buttons[tab.id] = el('button', {
-            type: 'button', role: 'tab', class: 'tab-button', id: `tab-${tab.id}`,
-            'aria-controls': `panel-${tab.id}`, 'aria-selected': 'false', tabindex: '-1', text: tab.label,
-        });
-        buttons[tab.id].addEventListener('click', () => select(tab.id));
-        panels[tab.id] = el('div', {
-            role: 'tabpanel', class: 'tab-panel', id: `panel-${tab.id}`,
-            'aria-labelledby': `tab-${tab.id}`, tabindex: '0', hidden: true,
-        }, BUILDERS[tab.id](product));
-        list.append(buttons[tab.id]);
+      const active = tab.id === id;
+      buttons[tab.id].setAttribute("aria-selected", String(active));
+      buttons[tab.id].tabIndex = active ? 0 : -1;
+      panels[tab.id].hidden = !active;
     }
+    if (focus) buttons[id].focus();
+    if (updateHash)
+      history.replaceState(
+        null,
+        "",
+        `${location.pathname}${location.search}#${id}`,
+      );
+  }
 
-    list.addEventListener('keydown', event => {
-        const index = TABS.findIndex(tab => buttons[tab.id] === document.activeElement);
-        if (index < 0) return;
-        const last = TABS.length - 1;
-        const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
-        if (next === undefined) return;
-        event.preventDefault();
-        select(TABS[next].id, { focus: true });
+  for (const tab of TABS) {
+    buttons[tab.id] = el("button", {
+      type: "button",
+      role: "tab",
+      class: "tab-button",
+      id: `tab-${tab.id}`,
+      "aria-controls": `panel-${tab.id}`,
+      "aria-selected": "false",
+      tabindex: "-1",
+      text: tab.label,
     });
+    buttons[tab.id].addEventListener("click", () => select(tab.id));
+    panels[tab.id] = el(
+      "div",
+      {
+        role: "tabpanel",
+        class: "tab-panel",
+        id: `panel-${tab.id}`,
+        "aria-labelledby": `tab-${tab.id}`,
+        tabindex: "0",
+        hidden: true,
+      },
+      BUILDERS[tab.id](product),
+    );
+    list.append(buttons[tab.id]);
+  }
 
-    const fromHash = () => TABS.find(tab => `#${tab.id}` === location.hash)?.id || TABS[0].id;
-    window.addEventListener('hashchange', () => select(fromHash(), { updateHash: false }));
-    select(fromHash(), { updateHash: false });
+  list.addEventListener("keydown", (event) => {
+    const index = TABS.findIndex(
+      (tab) => buttons[tab.id] === document.activeElement,
+    );
+    if (index < 0) return;
+    const last = TABS.length - 1;
+    const next = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(TABS[next].id, { focus: true });
+  });
 
-    return [list, ...TABS.map(tab => panels[tab.id])];
+  const fromHash = () =>
+    TABS.find((tab) => `#${tab.id}` === location.hash)?.id || TABS[0].id;
+  window.addEventListener("hashchange", () =>
+    select(fromHash(), { updateHash: false }),
+  );
+  select(fromHash(), { updateHash: false });
+
+  return [list, ...TABS.map((tab) => panels[tab.id])];
 }
 
 async function renderRelated(products) {
-    if (!products || !products.length) return;
-    const images = await imageManifest();
-    $('#related-grid').replaceChildren(...products.slice(0, 4).map(product => ProductCard(product, { images })));
-    $('#related-products').hidden = false;
+  if (!products || !products.length) return;
+  const images = await imageManifest();
+  $("#related-grid").replaceChildren(
+    ...products.slice(0, 4).map((product) => ProductCard(product, { images })),
+  );
+  $("#related-products").hidden = false;
 }
 
 async function loadProduct() {
@@ -335,9 +374,10 @@ async function loadProduct() {
     status.hidden = true;
     renderProduct(product);
     tabsRoot.replaceChildren(...buildTabs(product));
-    tabsRoot.removeAttribute('aria-busy');
+    tabsRoot.removeAttribute("aria-busy");
     await renderRelated(product.related);
   } catch (error) {
+    console.error(error);
     status.textContent = "Something went wrong. Please try again.";
   }
 }
