@@ -43,9 +43,9 @@ function showStatus(id, message, error = false) {
 
 function bindForm(id, statusId, submit) {
   const form = byId(id);
+  const button = form.querySelector('button[type="submit"]');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const button = form.querySelector('button[type="submit"]');
     if (button.disabled) return;
     button.disabled = true;
     showStatus(statusId, '');
@@ -57,6 +57,8 @@ function bindForm(id, statusId, submit) {
       button.disabled = false;
     }
   });
+  // A fast visitor can reach the form before deferred scripts have loaded.
+  button.disabled = false;
 }
 
 function configureLogin() {

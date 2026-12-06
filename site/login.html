@@ -15,23 +15,26 @@
 </head>
 <body>
   <div id="site-header"></div>
-  <main class="page shell commerce account-pages">
+  <main class="page shell commerce account-pages account-login">
+    <span class="eyebrow">Alqoud Gifts</span>
     <h1 class="page-title">Sign in</h1>
+    <p class="lede">View your orders and write product reviews.</p>
+    <noscript>Enable JavaScript to sign in or create an account.</noscript>
 <section class="card">
-  <form method="post" id="sign-in">
+  <form method="post" action="../api/login.php" id="sign-in">
     <label class="field">Email <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
     <label class="field">Password <input type="password" name="password" autocomplete="current-password" required></label>
-    <button type="submit">Sign in</button>
+    <button type="submit" disabled>Sign in</button>
   </form>
   <p id="login-status" role="status"></p>
   <details id="create-account">
     <summary>Create account</summary>
-    <form method="post" id="register">
+    <form method="post" action="../api/register.php" id="register">
       <label class="field">Name <input name="name" autocomplete="name" maxlength="120" required></label>
       <label class="field">Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
       <label class="field">Password <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="password-help" required></label>
       <small id="password-help">Use at least 8 characters and at most 72 bytes.</small>
-      <button type="submit">Create account</button>
+      <button type="submit" disabled>Create account</button>
     </form>
     <p id="register-status" role="status"></p>
   </details>
