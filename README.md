@@ -37,6 +37,12 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 
    A JSON response means Apache and PHP are working.
 
+## Upgrading an existing shop
+
+If you already have the cart, orders and reviews on `main`, select the existing `shop` database in phpMyAdmin and import only [the users migration](migrations/001-create-users.sql). It adds the users table without replacing catalogue data, orders or reviews. Keep your existing `api/config.php`.
+
+For older catalogue-only installations, apply [commerce](migrations/001_commerce_tables.sql) and [reviews and cart options](migrations/002_reviews_and_cart_options.sql) first, then import the users migration into `shop`. Back up your database before upgrading.
+
 ## Create the Database and Import the Data
 
 The database is named `shop`.
@@ -99,7 +105,7 @@ mysql -u root -p shop < seed.sql
 
 The commerce APIs use PHP sessions for the visitor identity and store cart lines in MySQL. They use the same `api/config.php` PDO connection as the catalogue endpoints.
 
-For a new local database, import `schema.sql` followed by `seed.sql` as described above. The schema creates the catalogue tables, product reviews and the commerce tables (`cart_items`, `orders`, `order_items`, `quote_requests`, `contact_messages`, and `newsletter_subscribers`). **Importing `schema.sql` drops and recreates the project tables**, so use it only for a fresh development database or after backing up data. If the catalogue already exists and you need to retain its data, apply `migrations/001_commerce_tables.sql`, then `migrations/002_reviews_and_cart_options.sql`. Both preserve existing data. The second adds product reviews and saves selected options on cart and order lines.
+For a new local database, import `schema.sql` followed by `seed.sql` as described above. The schema creates the catalogue tables, users, product reviews and the commerce tables (`cart_items`, `orders`, `order_items`, `quote_requests`, `contact_messages`, and `newsletter_subscribers`). **Importing `schema.sql` drops and recreates the project tables**, so use it only for a fresh development database or after backing up data. For an existing shop, follow the [upgrade instructions](#upgrading-an-existing-shop). The second adds product reviews and saves selected options on cart and order lines.
 
 Open the pages through Apache, not by double-clicking the HTML files:
 
@@ -165,3 +171,21 @@ The header, navigation, Reseller Portal mega menu, mobile drawer, footer and flo
 - The script calls `api/cart.php`, `api/brands.php`, `api/categories.php`, `api/products.php?search=` and `api/newsletter.php`. If any of them fail, it uses `site/js/mock-header-data.js` and logs a console warning.
 - The company website, contact details and WhatsApp number are constants at the top of `header.js`. On screens narrower than 1360 px the WhatsApp link moves into the header so it stays clear of the shopping controls.
 - Test page: `site/header-demo.html`.
+
+## Accounts and reseller portal
+
+For an existing database, import `migrations/001-create-users.sql` to add
+accounts without rerunning the catalogue schema or deleting orders. Fresh
+installs get the users table from `schema.sql`.
+
+Open `site/login.html` to create a customer account and sign in. The account
+page shows orders placed while signed in. An authorised database operator
+can promote an existing account to `dealer` by updating its `users.role`.
+New registrations are always customers. Both the reseller portal and its PDF
+downloads check the current role on the server. The PDFs are placeholders.
+
+The account API uses the same PHP session as checkout. `register.php`, `login.php`
+and `logout.php` accept POST JSON, and `me.php` and `dealer.php` accept GET.
+Authentication responses use the existing `success`, `message`, and `data`
+format. Contact messages submitted through `site/contactus.html` use the
+existing commerce API and are stored in `contact_messages`.

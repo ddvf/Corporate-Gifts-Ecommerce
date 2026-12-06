@@ -31,13 +31,6 @@
   const MAX_SUGGESTIONS = 5;
   const FOOTER_CATEGORY_LIMIT = 8;
 
-  /* Pages that other interns have not published yet. shell.js shows a
-     "coming soon" note for links with data-team-page instead of a 404. */
-  const TEAM_PAGES = {
-    'login.html': 'Sign in',
-    'dealer-portal.html': 'The dealer portal'
-  };
-
   const SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
   const whatsappURL = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(WHATSAPP_MESSAGE);
 
@@ -57,8 +50,7 @@
     return node;
   }
 
-  const teamAttr = href => TEAM_PAGES[href.split('#')[0]] ? ` data-team-page="${esc(TEAM_PAGES[href.split('#')[0]])}"` : '';
-  const link = (href, text, extra = '') => `<a href="${esc(href)}"${teamAttr(href)}${extra}>${esc(text)}</a>`;
+  const link = (href, text, extra = '') => `<a href="${esc(href)}"${extra}>${esc(text)}</a>`;
 
   let mockPromise = null;
   function loadMock() {
@@ -159,14 +151,14 @@
       <div class="sh-mega__col">
         <h3 class="sh-mega__title">Resources</h3>
         <ul class="sh-mega__list">
-          ${RESELLER_LINKS.map(l => `<li><a href="${esc(l.href)}"${teamAttr(l.href.split('#')[0])}><strong>${esc(l.text)}</strong><span>${esc(l.note)}</span></a></li>`).join('')}
+          ${RESELLER_LINKS.map(l => `<li><a href="${esc(l.href)}"><strong>${esc(l.text)}</strong><span>${esc(l.note)}</span></a></li>`).join('')}
         </ul>
       </div>
       <div class="sh-mega__col sh-mega__cta">
         <h3 class="sh-mega__title">For dealers</h3>
         <p>Sell our branded gifts to your own clients with trade pricing and ready-made catalogues.</p>
         ${link('dealer-portal.html', 'Dealer login', ' class="sh-btn sh-btn--ghost"')}
-        ${link('#contact-details', 'Become a reseller', ' class="sh-btn"')}
+        ${link('contactus.html?topic=reseller', 'Become a reseller', ' class="sh-btn"')}
       </div>`;
   }
 
@@ -179,7 +171,7 @@
           <div class="sh-mega" id="sh-mega-panel"><div class="sh-container sh-mega__inner">${megaPanelMarkup('sh-mega')}</div></div>
         </li>`;
       }
-      return `<li class="sh-nav__item"><a class="sh-nav__link" href="${esc(item.href)}"${teamAttr(item.href)}${current}>${esc(item.text)}</a></li>`;
+      return `<li class="sh-nav__item"><a class="sh-nav__link" href="${esc(item.href)}"${current}>${esc(item.text)}</a></li>`;
     }).join('');
 
     const drawerItems = NAV.map(item => {
@@ -192,12 +184,12 @@
             <p class="sh-drawer__subtitle">Resources</p>
             <ul>${RESELLER_LINKS.map(l => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>
             <p class="sh-drawer__subtitle">For dealers</p>
-            <ul><li>${link('dealer-portal.html', 'Dealer login')}</li><li>${link('#contact-details', 'Become a reseller')}</li></ul>
+            <ul><li>${link('dealer-portal.html', 'Dealer login')}</li><li>${link('contactus.html?topic=reseller', 'Become a reseller')}</li></ul>
           </div>
         </li>`;
       }
       const current = isCurrent(item) ? ' aria-current="page"' : '';
-      return `<li><a class="sh-drawer__link" href="${esc(item.href)}"${teamAttr(item.href)}${current}>${esc(item.text)}</a></li>`;
+      return `<li><a class="sh-drawer__link" href="${esc(item.href)}"${current}>${esc(item.text)}</a></li>`;
     }).join('');
 
     return `
@@ -208,7 +200,7 @@
           <ul class="sh-topbar__links">
             <li><a href="${esc(whatsappURL)}" target="_blank" rel="noopener">${ICONS.phone}<span>WhatsApp ${esc(CONTACT_PHONE)}</span></a></li>
             <li><a href="mailto:${esc(CONTACT_EMAIL)}">${ICONS.mail}<span>${esc(CONTACT_EMAIL)}</span></a></li>
-            <li>${link('#contact-details', 'Contact Us')}</li>
+            <li>${link('contactus.html', 'Contact Us')}</li>
           </ul>
         </div>
       </div>
@@ -220,7 +212,7 @@
           <div class="sh-main__search">${searchForm('sh-search')}</div>
           <div class="sh-main__tools">
             <button class="sh-icon-btn sh-search-btn" type="button" aria-label="Search products" aria-controls="sh-drawer">${ICONS.search}</button>
-            <a class="sh-tool" href="login.html"${teamAttr('login.html')}>${ICONS.user}<span class="sh-tool__label">Sign in</span></a>
+            <a class="sh-tool" href="account.html">${ICONS.user}<span class="sh-tool__label">Account</span></a>
             <a class="sh-tool sh-cart" href="cart.html" aria-label="Cart">${ICONS.cart}<span class="sh-tool__label">Cart</span><span class="sh-cart__count" data-cart-count aria-hidden="true">0</span></a>
           </div>
         </div>
@@ -242,9 +234,9 @@
         <ul class="sh-drawer__list">${drawerItems}</ul>
       </nav>
       <ul class="sh-drawer__extra">
-        <li>${link('login.html', 'Sign in')}</li>
+        <li>${link('account.html', 'Account')}</li>
         <li><a href="cart.html">Cart (<span data-cart-count>0</span>)</a></li>
-        <li>${link('#contact-details', 'Contact Us')}</li>
+        <li>${link('contactus.html', 'Contact Us')}</li>
         <li><a href="${esc(whatsappURL)}" target="_blank" rel="noopener">WhatsApp us</a></li>
       </ul>
     </div>`;
@@ -284,7 +276,7 @@
             <li>${link('custom-branding.html', 'Custom Branding')}</li>
             <li>${link('blog.html', 'Blog')}</li>
             <li>${link('dealer-portal.html', 'Reseller Portal')}</li>
-            <li>${link('#contact-details', 'Contact Us')}</li>
+            <li>${link('contactus.html', 'Contact Us')}</li>
           </ul>
         </div>
 
@@ -742,7 +734,12 @@
 
   document.addEventListener('cart:updated', () => { refreshCartCount().catch(() => {}); });
 
-  window.SiteHeader = { refreshCartCount };
+  window.SiteHeader = {
+    refreshCartCount,
+    contact: Object.freeze({
+      address: CONTACT_ADDRESS, email: CONTACT_EMAIL, phone: CONTACT_PHONE, hours: OPENING_HOURS
+    })
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

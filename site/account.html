@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account | Alqoud Gifts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/commerce.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script src="js/header.js" defer></script>
+  <script type="module" src="js/shell.js"></script>
+  <script src="js/account-pages.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page shell commerce account-pages">
+    <h1 class="page-title">Your account</h1>
+<p id="account-status" role="status">Loading your account…</p>
+<a id="account-sign-in" class="button" href="login.html" hidden>Sign in</a>
+<div id="account-content" class="layout" hidden>
+  <section class="card" aria-labelledby="profile-heading">
+    <h2 id="profile-heading">Profile</h2>
+    <dl><dt>Name</dt><dd id="profile-name"></dd><dt>Email</dt><dd id="profile-email"></dd></dl>
+    <button class="button" type="button" id="log-out">Log out</button>
+  </section>
+  <section class="card" aria-labelledby="orders-heading">
+    <h2 id="orders-heading">Order history</h2>
+    <p id="orders-status" role="status">Loading orders…</p>
+    <ul id="orders"></ul>
+  </section>
+</div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
