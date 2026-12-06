@@ -86,6 +86,11 @@
 .brand{text-decoration:none;display:flex;align-items:center;justify-content:center;height:90px;border:1px solid var(--c-line);border-radius:var(--r-md);background:#fff;font-weight:800;color:var(--c-muted);filter:grayscale(1);transition:filter .2s,color .2s;padding:var(--s1);text-align:center}
 .brand:hover{filter:none;color:var(--c-primary)}
 .brand img{max-height:48px;width:auto}
+@media (max-width: 520px) {
+  #brand-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  #brand-grid .brand { min-width: 0; height: 72px; padding: 6px; font-size: .875rem; line-height: 1.25; text-wrap: balance; }
+  #brand-grid img { width: 100%; max-height: 44px; object-fit: contain; }
+}
 
 /* ---- Behind the scenes + subscribe ---- */
 .bts img{border-radius:var(--r-md);aspect-ratio:4/3;object-fit:cover;width:100%}

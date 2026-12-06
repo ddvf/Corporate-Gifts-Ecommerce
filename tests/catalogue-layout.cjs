@@ -79,6 +79,28 @@ async function checkRelatedProductPreview(page) {
   await page.keyboard.press('Escape');
 }
 
+async function checkProductRecovery(page) {
+  for (const path of ['product.html', 'product.html?slug=missing-test-product']) {
+    await page.goto(new URL(path, site).href);
+    await page.locator('#product-status a[href="all-products.html"]').waitFor();
+    assert.equal(await page.locator('#product-tabs').isVisible(), false);
+    assert.doesNotMatch(await page.locator('main').innerText(), /Loading/);
+  }
+
+  await page.route('**/api/product.php?*', route => route.fulfill({
+    status: 503, json: { success: false, message: 'Temporarily unavailable' }
+  }), { times: 1 });
+  await page.goto(new URL('product.html?slug=recycled-cotton-tote', site).href);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.getByRole('tab', { name: 'Description' }).waitFor();
+  assert.equal(await page.locator('#product-status').isVisible(), false);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.locator('#quote-open').click();
+  const dialog = page.locator('#quote-dialog');
+  assert(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth), 'Quote form must fit the dialog');
+  await page.keyboard.press('Escape');
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || undefined });
   try {
@@ -96,6 +118,7 @@ async function run() {
     await checkFilterRecovery(page);
     await checkMobileFilterHistory(page);
     await checkRelatedProductPreview(page);
+    await checkProductRecovery(page);
   } finally {
     await browser.close();
   }

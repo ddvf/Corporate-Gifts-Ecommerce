@@ -67,8 +67,16 @@
 }
 
 @media (max-width: 520px) {
+    .tab-list {
+        display: grid;
+        grid-template-columns: 1fr 1.14fr .82fr;
+        gap: 0;
+    }
     .tab-button {
-        padding: 12px 14px;
+        min-width: 0;
+        min-height: 46px;
+        padding: 10px 1px;
+        font-size: clamp(.78rem, 3.55vw, .96rem);
     }
 
     .spec-list {
@@ -101,6 +109,7 @@
 .review {
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
 }
 
 .review-head {
@@ -252,22 +261,14 @@ main a.review-signin:hover {
 }
 
 .product-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-  margin-top: 24px;
-  margin-bottom: 24px;
-  min-width: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px;
     align-items: start;
-    margin-top: 24px;
-    min-width: 0;
+    margin-block: 24px;
 }
 
-.product-info h1 {
+.product-layout > .product-info h1 {
     margin-top: 0;
 }
 
@@ -296,15 +297,10 @@ main a.review-signin:hover {
     transform: scale(2);
 }
 
-.product-price {
-  font-family: var(--f-head);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--c-primary);
-    font-family: var(--f-head);
-    font-size: var(--fs-xl);
-    font-weight: 700;
+#product-price {
+    font: 700 1.3rem/1.4 var(--f-body);
     color: var(--c-primary);
+    margin: 10px 0;
 }
 
 .product-quote {
@@ -340,17 +336,21 @@ main a.review-signin:hover {
 
 .quote-dialog form {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s2);
 }
 
 .quote-dialog label {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     font-weight: 600;
 }
 
 .quote-dialog input,
 .quote-dialog textarea {
+    width: 100%;
+    min-width: 0;
     padding: var(--s1);
     border: 1px solid var(--c-line);
     border-radius: var(--r-sm);
@@ -407,37 +407,37 @@ main a.review-signin:hover {
     font: inherit;
 }
 /* Make the Colour/Capacity dropdowns and the quantity box the same size */
-.product-info .product-options select,
-.product-info .quantity-stepper {
+.product-layout > .product-info .product-options select,
+.product-layout > .product-info .quantity-stepper {
   width: 160px;
   height: 44px;
 }
 
-.product-info .add-to-cart {
+.product-layout > .product-info .add-to-cart {
   display: grid;
   gap: var(--s2);
   max-width: 320px;
 }
-.product-info .quantity-picker {
+.product-layout > .product-info .quantity-picker {
   display: flow-root;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
-.product-info .quantity-picker legend {
+.product-layout > .product-info .quantity-picker legend {
   float: left;
   padding: 0;
   line-height: 44px;
 }
-.product-info .quantity-stepper {
+.product-layout > .product-info .quantity-stepper {
   float: right;
   display: flex;
   border: 1px solid var(--c-line);
   border-radius: var(--r-sm);
   overflow: hidden;
 }
-.product-info .quantity-stepper input {
+.product-layout > .product-info .quantity-stepper input {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -445,18 +445,18 @@ main a.review-signin:hover {
   font-family: var(--f-body);
   font-size: var(--fs-md);
 }
-.product-info .quantity-stepper button {
+.product-layout > .product-info .quantity-stepper button {
   width: 40px;
   border: 0;
   background: var(--c-alt);
   cursor: pointer;
 }
-.product-info .quantity-stepper button:disabled {
+.product-layout > .product-info .quantity-stepper button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.product-info .buy-button {
+.product-layout > .product-info .buy-button {
   height: 56px;
   font-size: 1.1rem;
   font-weight: 700;
@@ -469,23 +469,23 @@ main a.review-signin:hover {
     box-shadow 0.15s ease,
     filter 0.15s ease;
 }
-.product-info .buy-button:hover:not(:disabled) {
+.product-layout > .product-info .buy-button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(22, 32, 42, 0.22);
   filter: brightness(1.05);
 }
-.product-info .buy-button:active:not(:disabled) {
+.product-layout > .product-info .buy-button:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: 0 2px 6px rgba(22, 32, 42, 0.2);
 }
-.product-info .buy-button:disabled {
+.product-layout > .product-info .buy-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
-.product-info {
+.product-layout > .product-info {
   margin-top: 1.5rem;
 }
-.product-info .quantity-row {
+.product-layout > .product-info .quantity-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -543,6 +543,43 @@ main a.review-signin:hover {
 
 .review-dialog {
     width: min(91vw, 520px);
+}
+
+@media (max-width: 800px) {
+    #product-page { padding-bottom: 10px; }
+    #product-page .breadcrumb { flex-wrap: wrap; gap: 4px 7px; font-size: .8rem; }
+    .product-layout { gap: 16px; margin-block: 12px 18px; }
+    .product-layout > .product-info { padding: 0; margin-top: 0; }
+    #product-title { font-size: clamp(1.65rem, 6.8vw, 2rem); line-height: 1.15; }
+    #product-summary { line-height: 1.55; }
+    .gallery-main { height: clamp(190px, 34svh, 340px); object-fit: contain; }
+    .gallery-thumbs { justify-content: center; }
+    .gallery-thumbs button { width: 52px; height: 52px; }
+    .gallery-thumbs:has(button:only-child) { display: none; }
+    .product-layout > .product-info .product-options,
+    .product-layout > .product-info .add-to-cart { max-width: none; gap: 12px; }
+    .product-layout > .product-info .product-options select,
+    .product-layout > .product-info .quantity-stepper {
+        width: min(58%, 240px);
+        min-width: 0;
+        font-size: 1rem;
+        border: 1px solid var(--c-line);
+        border-radius: var(--r-sm);
+        color: var(--c-ink);
+    }
+    .product-layout > .product-info .quantity-stepper button { width: 44px; }
+    .product-layout > .product-info .buy-button, .product-quote > button {
+        width: 100%; height: 48px; padding: 0 12px; font-size: 1rem; border-radius: var(--r-sm);
+    }
+    #cart-message:empty, #quote-message:empty { display: none; }
+    .product-quote { margin: 10px 0; }
+    .quote-dialog { padding: 18px; max-height: 90dvh; }
+    .quote-dialog input, .quote-dialog textarea, .review-form textarea { font-size: 1rem; }
+    .quote-dialog input[type="file"] { font-size: .86rem; }
+    .review-form .star-row label { padding-inline: 5px; line-height: 1.3; }
+    .tab-panel { padding-block: 18px 26px; }
+    .review-head { row-gap: 6px; }
+    .review-date { font-size: .78rem; }
 }
 
 .review-form {

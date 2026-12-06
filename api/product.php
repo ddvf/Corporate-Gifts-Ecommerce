@@ -65,6 +65,27 @@ try {
         [(int) $row['id']]
     )->fetchAll();
 
+    // Rank other categories only after every match in this one. Keep the two
+    // groups separate in the API so a suggestion never changes category.
+    $pairings = [
+        'eco-friendly-and-sustainable-gifts' => ['office-essentials-and-writing-instruments', 'drinkware-and-tableware'],
+        'technology' => ['office-essentials-and-writing-instruments', 'travel-gear-and-bags'],
+        'drinkware-and-tableware' => ['active-lifestyle-and-sports-gear', 'custom-bottled-water'],
+        'office-essentials-and-writing-instruments' => ['eco-friendly-and-sustainable-gifts', 'combination-gift-sets'],
+        'apparel-and-headwear' => ['active-lifestyle-and-sports-gear', 'travel-gear-and-bags'],
+        'exhibition-and-conference' => ['promotional-giveaways', 'custom-bottled-water'],
+        'combination-gift-sets' => ['thematic-and-seasonal-gifts', 'customized-gifts'],
+        'awards' => ['customized-gifts', 'thematic-and-seasonal-gifts'],
+        'travel-gear-and-bags' => ['personal-accessories', 'active-lifestyle-and-sports-gear'],
+        'personal-accessories' => ['travel-gear-and-bags', 'customized-gifts'],
+        'promotional-giveaways' => ['exhibition-and-conference', 'customized-gifts'],
+        'thematic-and-seasonal-gifts' => ['combination-gift-sets', 'customized-gifts'],
+        'safety-gear-and-utility-tools' => ['active-lifestyle-and-sports-gear', 'travel-gear-and-bags'],
+        'customized-gifts' => ['awards', 'combination-gift-sets'],
+        'active-lifestyle-and-sports-gear' => ['apparel-and-headwear', 'drinkware-and-tableware'],
+        'custom-bottled-water' => ['drinkware-and-tableware', 'exhibition-and-conference'],
+    ];
+    [$first, $second] = $pairings[$row['category_slug']] ?? [null, null];
     $relatedRows = execute_statement(
         $pdo,
         'SELECT p.id, p.name, p.slug, p.sku, p.short_description, p.price,
@@ -81,15 +102,23 @@ try {
          FROM products p
          INNER JOIN categories c ON c.id = p.category_id
          INNER JOIN brands b ON b.id = p.brand_id
-         WHERE p.category_id = ? AND p.id <> ? AND p.is_active = 1
-         ORDER BY p.created_at DESC, p.id DESC
+         WHERE p.id <> ? AND p.is_active = 1
+         ORDER BY CASE WHEN p.category_id = ? THEN 0
+                       WHEN c.slug = ? THEN 1
+                       WHEN c.slug = ? THEN 2
+                       ELSE 3 END, p.created_at DESC, p.id DESC
          LIMIT 4',
-        [(int) $row['category_id'], (int) $row['id']]
+        [(int) $row['id'], (int) $row['category_id'], $first, $second]
     )->fetchAll();
 
     $related = [];
+    $complementary = [];
     foreach ($relatedRows as $relatedRow) {
-        $related[] = product_card($relatedRow);
+        if ($relatedRow['category_slug'] === $row['category_slug']) {
+            $related[] = product_card($relatedRow);
+        } else {
+            $complementary[] = product_card($relatedRow);
+        }
     }
 
     $product = product_card($row);
@@ -101,6 +130,7 @@ try {
     $product['images'] = $imageList;
     $product['options'] = group_options($optionRows);
     $product['related'] = $related;
+    $product['complementary'] = $complementary;
 
     json_response([
         'success' => true,

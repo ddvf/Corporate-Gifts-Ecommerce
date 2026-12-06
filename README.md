@@ -115,11 +115,13 @@ The quote endpoint accepts an optional `logo` upload. It validates the actual PN
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `api/cart.php` | Read the session cart and server-calculated BHD totals |
+| `GET` | `api/reviews.php?product_id=8` | Read public reviews, count, average rating and the current reviewer’s display name if signed in. |
+| `POST` | `api/reviews.php` | Submit JSON with `product_id`, `rating` and `comment`. The server uses the signed-in customer’s name. |
+| `GET` | `api/cart.php` | Read the session cart, server-calculated BHD totals and the cart `version` |
 | `POST` | `api/cart.php` | Add `{ "product_id": 8, "quantity": 50 }` |
 | `PUT` | `api/cart.php` | Replace a line quantity (50–65,535). Pass the same `option_ids` for configured lines. |
 | `DELETE` | `api/cart.php` | Remove a product using `{ "product_id": 8 }` |
-| `POST` | `api/orders.php` | Checkout with `{ "name", "phone", "address", "notes" }`; creates order and items transactionally, sets pay-on-delivery, and empties cart |
+| `POST` | `api/orders.php` | Send `name`, `phone`, `address`, optional `notes` and the reviewed `cart_version`. If the cart changed, HTTP 409 leaves it intact. Reload the summary and ask the customer to confirm again. Older clients can omit the version but then lose this check. |
 | `GET` | `api/orders.php?mine=1` | List orders for the signed-in `$_SESSION['user_id']` (provided by the account API) |
 | `POST` | `api/quotes.php` | Accept quote fields; supports `multipart/form-data` with optional PNG/JPG `logo` |
 | `POST` | `api/contact.php` | Save `{ "name", "email", "phone", "message" }` |
@@ -139,7 +141,9 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
-With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. This test creates a local order, review, branding quote and newsletter signup.
+Use `pnpm run test:storefront` from `tests/` with `SHOP_BASE_URL` pointing to the seeded site with account pages. This checks the four forms while JavaScript loads, suggested gifts on every product, mobile product tabs and footer links.
+
+With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, order, review, branding quote and newsletter signup. It also checks that checkout waits for pending edits and rejects an outdated order summary.
 
 The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
 
@@ -159,5 +163,5 @@ The header, navigation, Reseller Portal mega menu, mobile drawer, footer and flo
 
 - After adding an item to the cart, update the header count with `document.dispatchEvent(new Event('cart:updated'))` or `window.SiteHeader.refreshCartCount()`.
 - The script calls `api/cart.php`, `api/brands.php`, `api/categories.php`, `api/products.php?search=` and `api/newsletter.php`. If any of them fail, it uses `site/js/mock-header-data.js` and logs a console warning.
-- The company name, contact details and WhatsApp number are constants at the top of `header.js`.
+- The company website, contact details and WhatsApp number are constants at the top of `header.js`. On screens narrower than 1360 px the WhatsApp link moves into the header so it stays clear of the shopping controls.
 - Test page: `site/header-demo.html`.

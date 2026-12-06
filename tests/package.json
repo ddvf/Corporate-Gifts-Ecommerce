@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test": "node catalogue-layout.cjs && node cart-handoff.cjs && node home-integration.cjs && node storefront-images.cjs",
-    "test:commerce": "node commerce-integration.cjs"
+    "test:commerce": "node commerce-integration.cjs",
+    "test:storefront": "node storefront-regressions.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

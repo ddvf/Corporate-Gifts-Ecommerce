@@ -32,37 +32,38 @@ try {
     $notes = optional_text($data, 'notes', 2000, 'Notes');
 
     $pdo->beginTransaction();
-    $rows = execute_statement($pdo,
-        'SELECT ci.product_id, ci.quantity, ci.option_label, p.name, p.sku, p.price FROM cart_items ci
-         INNER JOIN products p ON p.id=ci.product_id WHERE ci.session_key=? AND p.is_active=1 FOR UPDATE', [$sessionKey])->fetchAll();
+    $cart = load_cart($pdo, $sessionKey, true);
+    // Compare the reviewed cart while its lines and prices are locked for this order.
+    if (array_key_exists('cart_version', $data) && $data['cart_version'] !== $cart['version']) {
+        $pdo->rollBack();
+        json_response(['success' => false, 'message' => 'Your cart changed. Review the updated order before placing it.'], 409);
+    }
+    $rows = $cart['items'];
     if ($rows === []) {
         $pdo->rollBack();
         json_response(['success' => false, 'message' => 'Your cart is empty.'], 422);
     }
-    $subtotal = 0;
     foreach ($rows as $row) {
         if ((int) $row['quantity'] < 50) {
             $pdo->rollBack();
             json_response(['success' => false, 'message' => 'Update each cart line to at least 50 units before checkout.'], 422);
         }
-        $subtotal += (int) round((float) $row['price'] * 1000) * (int) $row['quantity'];
     }
     $orderNumber = 'AG-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
     execute_statement($pdo,
         'INSERT INTO orders (order_number, customer_user_id, customer_name, customer_phone, delivery_address, notes, subtotal, payment_method)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [$orderNumber, !empty($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null, $name, $phone, $address, $notes, amount_from_fils($subtotal), 'pay_on_delivery']);
+        [$orderNumber, !empty($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null, $name, $phone, $address, $notes, $cart['subtotal'], 'pay_on_delivery']);
     $orderId = (int) $pdo->lastInsertId();
     foreach ($rows as $row) {
-        $lineTotal = (int) round((float) $row['price'] * 1000) * (int) $row['quantity'];
         execute_statement($pdo,
             'INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity, line_total, option_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [$orderId, (int) $row['product_id'], (string) $row['name'], (string) $row['sku'], (string) $row['price'], (int) $row['quantity'], amount_from_fils($lineTotal), $row['option_label']]);
+            [$orderId, $row['product_id'], $row['name'], $row['sku'], $row['price'], $row['quantity'], $row['line_total'], $row['option_label']]);
     }
     execute_statement($pdo, 'DELETE FROM cart_items WHERE session_key=?', [$sessionKey]);
     $pdo->commit();
     json_response(['success' => true, 'message' => 'Order placed successfully.', 'data' => [
-        'order_number' => $orderNumber, 'subtotal' => amount_from_fils($subtotal),
+        'order_number' => $orderNumber, 'subtotal' => $cart['subtotal'],
         'currency' => 'BHD', 'payment_method' => 'pay_on_delivery',
     ]], 201);
 } catch (Throwable $exception) {

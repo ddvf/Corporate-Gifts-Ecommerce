@@ -25,12 +25,7 @@
   const OPENING_HOURS = 'Sun to Thu, 8 am to 5 pm';
   const WHATSAPP_NUMBER = '97317600090'; // international format, digits only
   const WHATSAPP_MESSAGE = 'Hello, I would like a quote for corporate gifts.';
-  const SOCIAL_LINKS = {
-    Instagram: 'https://www.instagram.com/',
-    LinkedIn: 'https://www.linkedin.com/',
-    Facebook: 'https://www.facebook.com/',
-    X: 'https://x.com/'
-  };
+  const COMPANY_SITE = 'https://alqoud.com/';
   const API_BASE = '../api/'; // pages live in site/, the API in api/
   const SEARCH_DELAY_MS = 300;
   const MAX_SUGGESTIONS = 5;
@@ -105,6 +100,8 @@
   const svg = (body, size = 20, extra = '') =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${extra}>${body}</svg>`;
   const ICONS = {
+    globe: svg('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'),
+    cash: svg('<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1M18 12h.1"/>', 18),
     search: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
     cart: svg('<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/>', 22),
@@ -116,10 +113,6 @@
     pin: svg('<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>', 16),
     clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 16),
     whatsapp: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>',
-    Instagram: svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
-    LinkedIn: svg('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
-    Facebook: svg('<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'),
-    X: svg('<path d="M4 4l16 16M20 4 4 20"/>')
   };
 
   /* Swappable logo: an inline SVG mark plus the company name. */
@@ -260,10 +253,12 @@
   /* ===== Footer markup ===== */
   function footerMarkup() {
     const year = new Date().getFullYear();
-    const social = Object.entries(SOCIAL_LINKS).map(([name, url]) =>
-      `<li><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(COMPANY_NAME)} on ${esc(name)}">${ICONS[name] || esc(name)}</a></li>`).join('');
-    const payments = ['Pay on delivery']
-      .map(p => `<li class="sh-pay" title="${esc(p)}">${esc(p)}</li>`).join('');
+    const contactLinks = [
+      ['globe', COMPANY_SITE, 'Al Qoud Foundation website'],
+      ['whatsapp', whatsappURL, 'Contact Alqoud Gifts on WhatsApp'],
+      ['mail', 'mailto:' + CONTACT_EMAIL, 'Email Alqoud Gifts']
+    ].map(([icon, url, label]) =>
+      `<li><a href="${esc(url)}"${icon === 'mail' ? '' : ' target="_blank" rel="noopener"'} aria-label="${label}" title="${label}">${ICONS[icon]}</a></li>`).join('');
 
     return `
     <footer class="sh-footer">
@@ -306,14 +301,14 @@
             <li>${ICONS.mail}<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a></li>
             <li>${ICONS.clock}<span>${esc(OPENING_HOURS)}</span></li>
           </ul>
-          <ul class="sh-social">${social}</ul>
+          <ul class="sh-social" aria-label="Contact options">${contactLinks}</ul>
         </div>
       </div>
 
       <div class="sh-footer__bottom">
         <div class="sh-container sh-footer__bottom-row">
           <p>&copy; ${year} ${esc(COMPANY_NAME)}. All rights reserved.</p>
-          <ul class="sh-payments" aria-label="Payment methods we accept">${payments}</ul>
+          <ul class="sh-payments" aria-label="Payment methods we accept"><li class="sh-pay">${ICONS.cash} Pay on delivery</li></ul>
         </div>
       </div>
     </footer>
@@ -725,6 +720,15 @@
     }
     if (footerRoot) {
       footerRoot.innerHTML = footerMarkup();
+      // Keep chat within the sticky header whenever there is no clear side gutter.
+      const chat = footerRoot.querySelector('.sh-whatsapp');
+      const tools = headerRoot?.querySelector('.sh-main__tools');
+      if (tools && chat) {
+        const compact = matchMedia('(max-width: 1359px)');
+        const positionChat = () => compact.matches ? tools.prepend(chat) : footerRoot.append(chat);
+        compact.addEventListener('change', positionChat);
+        positionChat();
+      }
       setupNewsletter(footerRoot.querySelector('[data-newsletter]'));
     }
 

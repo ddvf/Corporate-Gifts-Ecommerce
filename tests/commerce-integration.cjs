@@ -1,7 +1,8 @@
 const assert = require('node:assert/strict');
+const { randomUUID } = require('node:crypto');
 const { chromium } = require('playwright');
 
-// This suite writes an order, a review, a quote and a newsletter signup to the test database.
+// This suite creates a customer, an order, a review, a quote and a newsletter signup in the test database.
 const root = process.env.SHOP_BASE_URL?.replace(/\/$/, '');
 if (!root) throw new Error('Set SHOP_BASE_URL to a storefront using a disposable seeded database.');
 
@@ -23,21 +24,47 @@ async function run() {
     await page.locator('.gallery-zoom').hover();
     assert(await page.locator('.gallery-zoom.zoomed').count());
 
-    const review = page.locator('#product-reviews');
-    await review.getByText('Write a review').click();
-    await review.getByLabel('Name', { exact: true }).fill('Integration test');
-    await review.getByLabel('Rating').selectOption('4');
-    const comment = `Review from the integration test ${Date.now()}`;
-    await review.getByLabel('Review', { exact: true }).fill(comment);
+    await page.getByRole('tab', { name: 'Reviews' }).click();
+    const review = page.locator('#reviews-root');
+    const guest = await page.request.post(`${root}/api/reviews.php`, {
+      data: { product_id: product.id, rating: 5, comment: 'Guest review', name: 'Unverified' }
+    });
+    assert.equal(guest.status(), 401);
+    await review.getByRole('link', { name: 'Sign in' }).click();
+    await page.waitForURL(`${root}/site/login.html`);
+    const customer = { name: 'Integration Shopper', email, password: randomUUID() };
+    const registration = await page.request.post(`${root}/api/register.php`, { data: customer });
+    assert.equal(registration.status(), 201);
+    const login = page.locator('#sign-in');
+    await login.getByLabel('Email').fill(email);
+    await login.getByLabel('Password').fill(customer.password);
+    await page.evaluate(() => document.fonts.ready);
+    await login.getByRole('button', { name: 'Sign in' }).click();
+    await page.waitForURL(`${root}/site/account.html`);
+    await page.locator('#profile-email').filter({ hasText: email }).waitFor();
+    await page.goto(url + '#reviews');
+    await review.getByRole('button', { name: 'Write a review' }).click();
+    const name = review.getByLabel('Your name');
+    assert.equal(await name.inputValue(), customer.name);
+    assert.equal(await name.isEditable(), false);
+    await review.locator('label[for="star-4"]').click();
+    const comment = `Review from the integration test ${Date.now()} ${'X'.repeat(100)}`;
+    await review.getByLabel('Your review', { exact: true }).fill(comment);
     await review.getByRole('button', { name: 'Submit review' }).click();
-    await review.getByText(comment, { exact: true }).waitFor();
+    const posted = review.locator('.review').filter({ hasText: comment });
+    await posted.getByText(customer.name, { exact: true }).waitFor();
+    await posted.getByRole('img', { name: '4 out of 5' }).waitFor();
+    await page.setViewportSize({ width: 320, height: 740 });
+    assert(await posted.evaluate(node => node.scrollWidth <= node.clientWidth), 'Long reviews must wrap');
+    await page.setViewportSize({ width: 1280, height: 850 });
 
     // Same product, two option combinations. Editing and removing one must preserve the other.
     for (let index = 0; index < 2; index++) {
       if (index) await page.goto(url);
       await page.locator('.product-options select').first().selectOption({ index });
-      await page.getByRole('spinbutton').fill(index ? '50' : '1200');
-      await page.getByRole('button', { name: 'Add to cart' }).click();
+      const purchase = page.locator('#cart-form');
+      await purchase.getByRole('spinbutton').fill(index ? '50' : '1200');
+      await purchase.getByRole('button', { name: 'Add to cart' }).click();
       await page.waitForURL(`${root}/site/cart.html`);
       await page.locator('.cart-line').nth(index).waitFor();
     }
@@ -58,27 +85,66 @@ async function run() {
     assert.equal(line.quantity, 1500);
     assert.deepEqual(line.option_ids, JSON.parse(selected));
     assert.equal(line.line_total, (1500 * Number(product.price)).toFixed(3));
-    await page.getByRole('link', { name: 'Continue to checkout' }).click();
-    await page.locator('#checkout-summary').getByText(line.option_label, { exact: false }).waitFor();
+    // Hold the save until the checkout click has been dispatched.
+    let release;
+    const saved = new Promise(resolve => { release = resolve; });
+    const delaySave = async route => {
+      if (route.request().method() === 'PUT') await saved;
+      await route.continue();
+    };
+    await page.route('**/api/cart.php', delaySave);
+    const checkout = page.getByRole('link', { name: 'Continue to checkout' });
+    await rows.first().getByRole('spinbutton').fill('1550');
+    try {
+      await checkout.click();
+      assert.equal(page.url(), `${root}/site/cart.html`);
+    } finally {
+      release();
+    }
+    const summary = page.locator('#checkout-summary');
+    await summary.getByText(`${line.option_label} × 1550`, { exact: false }).waitFor();
+    await page.unroute('**/api/cart.php', delaySave);
     await page.getByLabel('Full name').fill('Integration Test');
     await page.getByLabel('Phone').fill('00000000');
     await page.getByLabel('Delivery address').fill('Test database only');
-    await page.getByRole('button', { name: /Place order/ }).click();
+
+    // Another tab changes the cart after the customer has reviewed the total.
+    const change = await page.request.put(`${root}/api/cart.php`, {
+      data: { product_id: product.id, quantity: 1500, option_ids: line.option_ids }
+    });
+    assert.equal(change.status(), 200);
+    const place = page.getByRole('button', { name: /Place order/ });
+    const conflict = page.waitForResponse('**/api/orders.php');
+    await place.click();
+    assert.equal((await conflict).status(), 409);
+    await summary.getByText(/× 1500/).waitFor();
+    assert.equal(await page.getByLabel('Full name').inputValue(), 'Integration Test');
+    await place.click();
     await page.getByText('Order received.', { exact: true }).waitFor();
     assert((await page.locator('#checkout-summary').innerText()).includes(line.line_total));
     assert.equal((await (await page.request.get(`${root}/api/cart.php`)).json()).data.item_count, 0);
+    await page.goto(`${root}/site/cart.html`);
+    await page.getByText('Your cart is empty', { exact: true }).waitFor();
+    assert.equal(await checkout.isVisible(), false);
 
     await page.goto(`${root}/site/custom-branding.html`);
     const quote = page.locator('#quote-form');
     await quote.getByLabel('Name', { exact: true }).fill('Integration Test');
     await quote.getByLabel('Work email').fill(email);
     await quote.getByLabel('Company').fill('Test company');
-    await quote.getByLabel(/Logo/).setInputFiles({
+    const logo = quote.getByLabel(/Logo/);
+    const png = {
       name: 'sample.png', mimeType: 'image/png',
       buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jM1sAAAAASUVORK5CYII=', 'base64')
-    });
+    };
+    await logo.setInputFiles(png);
+    assert.equal(await page.locator('.mockup.has-logo').count(), 4);
+    await logo.setInputFiles({ name: 'bad.txt', mimeType: 'text/plain', buffer: Buffer.from('bad') });
+    assert.equal(await page.locator('.mockup.has-logo, .preview-logo[src]').count(), 0);
+    await logo.setInputFiles(png);
     await quote.getByRole('button', { name: /Send quote/ }).click();
     await page.locator('#status').getByText(/Quote request \d+ received/).waitFor();
+    assert.equal(await page.locator('.mockup.has-logo, .preview-logo[src]').count(), 0);
     const signup = page.locator('[data-newsletter]');
     await signup.locator('input').fill(email);
     await signup.getByRole('button', { name: 'Subscribe' }).click();

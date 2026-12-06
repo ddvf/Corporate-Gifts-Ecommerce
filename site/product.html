@@ -18,7 +18,7 @@
   <div id="site-header"></div>
   <main id="main">
     <div class="container">
-      <p id="product-status">Loading...</p>
+      <p id="product-status" role="status">Loading…</p>
       <div id="product-page" hidden>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="all-products.html">Catalogue</a> /
@@ -87,9 +87,7 @@
     </div>
 
     <div class="container">
-      <section id="product-tabs" aria-busy="true">
-        <p>Loading…</p>
-      </section>
+      <section id="product-tabs" hidden></section>
       <section id="related-products" class="related" hidden>
         <h2>Related products</h2>
         <div class="product-grid" id="related-grid"></div>

@@ -92,15 +92,16 @@ function start_commerce_session(): string
     return hash('sha256', session_id());
 }
 
-/** @return array{items:list<array<string,mixed>>,subtotal:string,item_count:int} */
-function load_cart(PDO $pdo, string $sessionKey): array
+/** @return array{items:list<array<string,mixed>>,subtotal:string,item_count:int,version:string} */
+function load_cart(PDO $pdo, string $sessionKey, bool $forUpdate = false): array
 {
     $rows = execute_statement($pdo,
         'SELECT ci.product_id, ci.quantity, ci.option_label, ci.option_key, p.name, p.slug, p.sku, p.price,
                 (SELECT pi.image_path FROM product_images pi WHERE pi.product_id=p.id
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image
          FROM cart_items ci INNER JOIN products p ON p.id=ci.product_id
-         WHERE ci.session_key=? AND p.is_active=1 ORDER BY ci.created_at ASC, ci.id ASC', [$sessionKey])->fetchAll();
+         WHERE ci.session_key=? AND p.is_active=1 ORDER BY ci.created_at ASC, ci.id ASC'
+        . ($forUpdate ? ' FOR UPDATE' : ''), [$sessionKey])->fetchAll();
 
     $subtotal = 0;
     $itemCount = 0;
@@ -117,10 +118,13 @@ function load_cart(PDO $pdo, string $sessionKey): array
             'option_ids' => $row['option_key'] === '' ? [] : array_map('intval', explode(',', $row['option_key'])),
             'option_label' => $row['option_label'],
             'quantity' => $quantity, 'line_total' => amount_from_fils($lineTotal),
-            'image' => $row['image'] !== null ? (string) $row['image'] : null,
+            'image' => catalogue_image_path($row['image']),
         ];
     }
-    return ['items' => $items, 'subtotal' => amount_from_fils($subtotal), 'item_count' => $itemCount];
+    return [
+        'items' => $items, 'subtotal' => amount_from_fils($subtotal), 'item_count' => $itemCount,
+        'version' => hash('sha256', json_encode($items, JSON_THROW_ON_ERROR)),
+    ];
 }
 
 function cart_response(PDO $pdo, string $sessionKey): void

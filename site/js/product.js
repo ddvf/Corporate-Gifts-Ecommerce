@@ -1,4 +1,4 @@
-import { $, el, imageManifest } from "./common.js";
+import { $, api, el, imageManifest } from "./common.js";
 import { renderReviews } from "./reviews.js";
 import { ProductCard } from "./product-card.js";
 
@@ -344,42 +344,54 @@ function buildTabs(product) {
   return [list, ...TABS.map((tab) => panels[tab.id])];
 }
 
-async function renderRelated(products) {
-  if (!products || !products.length) return;
+async function renderRelated({ related = [], complementary = [] }) {
+  const products = [...related, ...complementary].slice(0, 4);
+  if (!products.length) return;
   const images = await imageManifest();
   $("#related-grid").replaceChildren(
-    ...products.slice(0, 4).map((product) => ProductCard(product, { images })),
+    ...products.map((product) => ProductCard(product, { images })),
   );
+  if (complementary.length) $("#related-products h2").textContent = "You may also like";
   $("#related-products").hidden = false;
+}
+
+function showProductError(message, retry = false) {
+  status.replaceChildren(
+    el("span", { text: message }),
+    " ",
+    el("a", { href: "all-products.html", text: "Browse all products" }),
+  );
+  if (retry) {
+    const button = el("button", { type: "button", text: "Try again" });
+    button.addEventListener("click", loadProduct);
+    status.append(" ", button);
+  }
 }
 
 async function loadProduct() {
   if (!slug) {
-    status.textContent = "No product selected.";
+    showProductError("No product selected.");
     return;
   }
 
+  status.textContent = "Loading…";
+  let product;
   try {
-    const response = await fetch(
-      "../api/product.php?slug=" + encodeURIComponent(slug),
-    );
-    const result = await response.json();
-
-    if (!result.success) {
-      status.textContent = "Product not found.";
-      return;
-    }
-
-    const product = result.data;
-    status.hidden = true;
-    renderProduct(product);
-    tabsRoot.replaceChildren(...buildTabs(product));
-    tabsRoot.removeAttribute("aria-busy");
-    await renderRelated(product.related);
+    product = (await api("product.php", { slug })).data;
   } catch (error) {
-    console.error(error);
-    status.textContent = "Something went wrong. Please try again.";
+    if (error.status === 400 || error.status === 404) {
+      showProductError("Product not found.");
+    } else {
+      showProductError("Product temporarily unavailable.", true);
+    }
+    return;
   }
+
+  renderProduct(product);
+  tabsRoot.replaceChildren(...buildTabs(product));
+  tabsRoot.hidden = false;
+  status.hidden = true;
+  await renderRelated(product);
 }
 
 loadProduct();

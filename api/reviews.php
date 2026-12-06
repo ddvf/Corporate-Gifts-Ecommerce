@@ -1,28 +1,24 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/commerce.php';
 
-/**
- * @return array{id:int,name:string}|null
- */
-function current_user(): ?array
+function reviewer_name(PDO $pdo): ?string
 {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start(['read_and_close' => true]);
-    }
-
-    $id = $_SESSION['user_id'] ?? null;
-    $name = $_SESSION['user_name'] ?? null;
-
-    if (!(is_int($id) || (is_string($id) && ctype_digit($id)))) {
+    start_commerce_session();
+    $id = (int) ($_SESSION['user_id'] ?? 0);
+    session_write_close();
+    if ($id < 1) {
         return null;
     }
+
+    $name = execute_statement($pdo, 'SELECT name FROM users WHERE id = ?', [$id])->fetchColumn();
     if (!is_string($name) || trim($name) === '') {
         return null;
     }
 
-    return ['id' => (int) $id, 'name' => mb_substr(trim($name), 0, 80)];
+    // The review stores a snapshot of the author's name in VARCHAR(80).
+    return mb_substr(trim($name), 0, 80);
 }
 
 $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -40,7 +36,7 @@ if ($method !== 'GET' && $method !== 'POST') {
 
 try {
     $pdo = db();
-    $user = current_user();
+    $name = reviewer_name($pdo);
 
     if ($method === 'GET') {
         $productId = query_int('product_id', 0, 1, 999999999);
@@ -82,12 +78,12 @@ try {
                 'reviews' => $reviews,
                 'count' => (int) $summary['total'],
                 'average' => $summary['average'] !== null ? round((float) $summary['average'], 1) : null,
-                'user' => $user !== null ? $user['name'] : null,
+                'user' => $name,
             ],
         ]);
     }
 
-    if ($user === null) {
+    if ($name === null) {
         json_response(['success' => false, 'message' => 'Please sign in to write a review.'], 401);
     }
 
@@ -128,7 +124,7 @@ try {
     execute_statement(
         $pdo,
         'INSERT INTO reviews (product_id, name, rating, comment) VALUES (?, ?, ?, ?)',
-        [$productId, $user['name'], $rating, $comment]
+        [$productId, $name, $rating, $comment]
     );
 
     json_response([
@@ -136,7 +132,7 @@ try {
         'message' => 'Thank you for your review.',
         'data' => [
             'id' => (int) $pdo->lastInsertId(),
-            'name' => $user['name'],
+            'name' => $name,
             'rating' => $rating,
             'comment' => $comment,
         ],

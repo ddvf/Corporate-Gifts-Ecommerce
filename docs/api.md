@@ -1,4 +1,4 @@
-# Catalogue API
+# Catalogue and reviews API
 
 ## Conventions
 
@@ -6,11 +6,12 @@
 
   `http://localhost/Corporate-Gifts-Ecommerce/api/`
 
-- All endpoints are designed for GET requests. Other HTTP methods return HTTP 405 with JSON.
-- Successful responses use `success: true`, `message: "OK"`, and `data`. List endpoints also include `meta`.
+- Fetch catalogue data with GET. Reviews also accept POST for signed-in customers and OPTIONS for method discovery.
+- Successful JSON responses include `success: true`, a `message` and `data`. Paginated catalogue lists also include `meta`.
 - Error responses use `success: false` and a message.
 - Common HTTP status codes:
    - `400` – Invalid input.
+   - `401` – Sign in to submit a review.
    - `404` – Resource not found, including an out-of-range page.
    - `405` – Method not allowed.
    - `500` – Server or database configuration error.
@@ -191,7 +192,8 @@ Returns detailed information about a product, including:
 - Product specifications and parsed specification items.
 - Image gallery.
 - Grouped product options.
-- Up to four related products from the same category.
+- `related` contains up to four other active products in the same category.
+- `complementary` fills any remaining slots from nearby categories. The storefront shows these after the same-category matches. Both lists exclude the current product and keep the original category of each suggestion.
 
 Example URL:
 
@@ -362,11 +364,17 @@ Example response (abridged):
 }
 ```
 
+### 7. Product reviews
+
+Use `GET /api/reviews.php?product_id=8` to read public reviews. The response includes `data.reviews`, `data.count`, `data.average` (null when unrated) and `data.user` (null for a guest).
+
+To submit a review, sign in and send `POST /api/reviews.php` with the same session cookie and a JSON body such as `{"product_id":8,"rating":5,"comment":"The bottle keeps water cold."}`. Use an integer rating from 1 to 5 and a nonempty comment of up to 1,000 characters. The server takes the author from the session and returns HTTP 401 for guests.
+
 ## Verification Status
 
 The database schema and sample data have been successfully imported into MySQL using XAMPP.
 
-All six PHP API endpoints have been tested using the browser and Postman and are working as expected:
+The six read-only catalogue endpoints were checked in a browser and Postman.
 
 - Categories
 - Brands
@@ -375,4 +383,4 @@ All six PHP API endpoints have been tested using the browser and Postman and are
 - Blog posts
 - Individual blog post details
 
-Error handling and input validation have also been tested. The API successfully connects to the database and returns the expected JSON responses.
+The browser integration tests also cover public review loading and signed-in submission (HTTP 201). Run the commerce tests against a disposable database with the account API installed.
