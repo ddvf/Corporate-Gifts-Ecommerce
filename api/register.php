@@ -7,8 +7,14 @@ account_request('POST', function (array $data): void {
     $name = required_text($data, 'name', 120, 'Name');
     $email = required_email($data);
     $password = $data['password'] ?? null;
-    if (!is_string($password) || mb_strlen($password) < 8 || strlen($password) > 72 || str_contains($password, "\0")) {
-        json_response(['success' => false, 'message' => 'Use at least 8 characters and at most 72 bytes for your password.'], 422);
+    if (!is_string($password) || mb_strlen($password) < 8) {
+        json_response(['success' => false, 'message' => 'Your password must be at least 8 characters long.'], 422);
+    }
+    if (strlen($password) > 72) {
+        json_response(['success' => false, 'message' => 'Your password is too long. Try a shorter one.'], 422);
+    }
+    if (str_contains($password, "\0")) {
+        json_response(['success' => false, 'message' => 'Your password contains an unsupported character.'], 422);
     }
     try {
         execute_statement(db(), 'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
