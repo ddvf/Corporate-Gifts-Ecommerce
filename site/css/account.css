@@ -1,0 +1,51 @@
+.account-pages [hidden] { display: none !important; }
+.account-pages { overflow-wrap: anywhere; }
+.account-pages .card { min-width: 0; }
+.account-pages form { display: grid; gap: 1rem; }
+.account-pages form button { justify-self: start; }
+.account-pages details { margin-top: 1rem; }
+.account-pages details form { margin-top: 1rem; }
+.account-pages summary { cursor: pointer; font-weight: 650; }
+.account-pages dd { margin: 0 0 1rem; }
+.account-pages dt { font-weight: 650; }
+.account-pages [data-error="true"] { color: #8d2e27; }
+.account-pages [role="status"]:empty { display: none; }
+.account-pages address { font-style: normal; }
+.account-login { max-width: 510px; }
+.account-login .card { margin-top: 24px; }
+.account-login details { border-top: 1px solid var(--c-line); padding-top: 1rem; }
+.account-login summary { color: var(--c-primary); }
+.account-login #sign-in button, .account-login #register button { width: 100%; justify-content: center; }
+.account-pages .card h2 { margin: 0 0 1rem; font-size: clamp(1.25rem, 3vw, 1.6rem); }
+.account-pages address { line-height: 1.9; }
+.account-pages address a, #catalogue-links a { color: var(--c-primary); text-underline-offset: 3px; }
+#catalogue-links, #orders { list-style: none; padding: 0; margin: 0; }
+#catalogue-links a { display: block; padding-block: .8rem; }
+#dealer-faq details, #catalogue-links li + li, #orders li + li { border-top: 1px solid var(--c-line); }
+#dealer-faq details { margin: 0; }
+#dealer-faq summary, #orders li { padding-block: .85rem; }
+#dealer-faq p { color: var(--c-muted); margin: 0 0 1rem; }
+.dealer-apply { margin-top: 1.5rem; }
+.contact-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 6rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--c-alt);
+  color: var(--c-primary);
+  font-weight: 700;
+  text-underline-offset: 3px;
+  border-radius: var(--r-sm);
+  text-align: center;
+}
+.contact-map svg { flex: none; }
+@media (max-width: 600px) {
+  .account-pages .button, .account-pages form button[type="submit"] { width: 100%; justify-content: center; }
+  .account-pages .field input, .account-pages .field textarea { font-size: 1rem; }
+  .account-pages summary { min-height: 44px; }
+  .account-login summary { display: list-item; padding-block: .65rem; }
+  .account-login details { padding-top: .35rem; }
+}

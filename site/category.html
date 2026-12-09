@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Category | Alqoud Gifts</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/storefront.css">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<script src="js/pages-catalogue.js"></script>
+</head>
+<body data-page="category">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="container">
+      <section id="catalogue" class="catalogue">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="all-products.html">Catalogue</a><span>/</span><span id="breadcrumb-current">All products</span></nav>
+        <div class="shop-layout">
+          <aside id="filter-sidebar" aria-label="Product filters">
+            <div class="filter-head"><h2>Filters</h2><button id="close-filters" class="close-filter" type="button">Done</button></div>
+            <details open><summary>Categories</summary><input class="filter-search" id="category-search" type="search" placeholder="Find a category" aria-label="Find a category"><div id="category-options"></div><p id="category-no-match" hidden>No matching categories.</p></details>
+            <details open><summary>Brands</summary><div id="brand-options"></div></details>
+          </aside>
+          <button type="button" id="filter-overlay" aria-label="Close filters" hidden></button>
+          <div class="results">
+            <div class="section-top"><h1 id="catalogue-heading">Products</h1><p id="result-count" role="status"></p></div>
+            <div class="toolbar">
+              <form id="search-form" role="search"><input id="product-search" type="search" maxlength="100" aria-label="Search products" placeholder="Search gifts or SKU"><button type="submit">Search</button></form>
+              <button type="button" id="mobile-filters" aria-controls="filter-sidebar" aria-expanded="false">Filters<span id="mobile-filter-count"></span></button>
+              <label class="sort-label">Sort by <select id="sort"><option value="newest">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></label>
+            </div>
+            <div class="chip-row"><div id="active-filters"></div><button type="button" id="clear-filters" class="text-link" hidden>Clear filters</button></div>
+            <div class="product-grid" id="product-grid" aria-busy="true"></div>
+            <div id="pagination"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <noscript>Enable JavaScript to browse Alqoud’s catalogue and blog.</noscript>
+  <script src="js/header.js" defer></script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="js/catalogue.js"></script>
+</body>
+</html>
