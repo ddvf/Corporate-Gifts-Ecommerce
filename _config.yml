@@ -1,11 +1,8 @@
-# Keep backend sources out of legacy GitHub Pages builds while changing the publishing branch.
+# Only the pinned static export is a Pages collection. Keep ordinary source files
+# out of the build, including future backend directories and database scripts.
+collections:
+  preview:
+    output: true
+    permalink: /:path
 exclude:
-  - api
-  - migrations
-  - docs
-  - sources
-  - tests
-  - tools
-  - schema.sql
-  - seed.sql
-  - site/product-link.php
+  - "[!_]*"

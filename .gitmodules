@@ -1,0 +1,5 @@
+[submodule "_preview"]
+	path = _preview
+	url = https://github.com/ddvf/Corporate-Gifts-Ecommerce.git
+	branch = gh-pages
+	shallow = true

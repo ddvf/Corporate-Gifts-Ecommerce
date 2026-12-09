@@ -145,9 +145,11 @@ Start the local PHP site with the current shop database. From the repository roo
 python tools/export_pages.py --publish
 ```
 
-The exporter reads the public API at `http://127.0.0.1:8080/api/`. Supply `--api-base URL` if it is running elsewhere. The export follows every listing page, checks totals and image paths, and writes the static site to a sibling directory named `Corporate-Gifts-Ecommerce-pages-preview`. Publishing requires Git push access and updates the generated `gh-pages` branch. Configure GitHub **Settings → Pages → Deploy from a branch → gh-pages → /(root)** once.
+The exporter reads the public API at `http://127.0.0.1:8080/api/`. Supply `--api-base URL` if it is running elsewhere. It follows every listing page, checks totals and images, and writes the static site to a sibling directory named `Corporate-Gifts-Ecommerce-pages-preview`.
 
-For GitHub Desktop, run `python tools/export_pages.py --prepare-branch` from `main`, then select `gh-pages` in Desktop, publish or push it, and switch back to `main`. Omit both flags to build locally. With the browser-test dependencies installed, `node tests/pages-preview.cjs` checks the local artifact against PHP. Add `--hosted` to check the published site against the same source database.
+Pages builds from `feature/sara-backend` at the repository root. The `_preview` Git submodule pins the public snapshot from `gh-pages`. Jekyll serves its files at their original paths. A normal clone can run PHP without initializing the submodule. The publish command requires Git push access and updates the snapshot and Sara's pin in one transaction. Concurrent edits to Sara's branch cause the push to stop safely. Run the command again to build on the latest commit.
+
+For GitHub Desktop, run `python tools/export_pages.py --prepare-branch` from `main`, then push `gh-pages` first and `feature/sara-backend` second. Switch back to `main` afterwards. Omit both flags to build locally. With the browser-test dependencies installed, `node tests/pages-preview.cjs` checks the local artifact against PHP. Add `--hosted` to check the published site against the same source database.
 
 Only visitor-facing product, category, brand and article fields and their display assets are exported. The homepage loads a small summary. Opening a listing, product or article loads the corresponding data on demand. Account access, reviews and submissions use the live store.
 

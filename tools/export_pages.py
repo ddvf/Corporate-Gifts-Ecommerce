@@ -202,7 +202,7 @@ def copy_storefront(stage):
 
 
 def publish(artifact, prepare_only):
-    """Update only the generated gh-pages branch, with a normal fast-forward push."""
+    """Publish the static export and advance the Pages source branch's pin together."""
     def git(*args, cwd=ROOT):
         return subprocess.check_output(["git", *args], cwd=cwd, text=True).strip()
     remote = git("remote", "get-url", "--push", "origin")
@@ -219,19 +219,36 @@ def publish(artifact, prepare_only):
         git("add", "-A", cwd=work)
         if git("diff", "--cached", "--name-only", cwd=work):
             git("commit", "-qm", "Refresh public Alqoud Gifts catalogue", cwd=work)
+        snapshot = git("rev-parse", "HEAD", cwd=work)
+        source = "refs/heads/feature/sara-backend"
+        git("fetch", "-q", "--no-recurse-submodules", "origin", source, cwd=work)
+        parent = git("rev-parse", "FETCH_HEAD", cwd=work)
+        entry = git("ls-tree", parent, "--", "_preview", cwd=work).split()
+        if len(entry) != 4 or entry[:2] != ["160000", "commit"]:
+            raise ValueError("The Pages source branch must have the _preview submodule configured")
+        source_tip = parent
+        if entry[2] != snapshot:
+            # Read Sara's current tree into this temporary index and change only the pin.
+            git("read-tree", parent, cwd=work)
+            git("update-index", "--cacheinfo", f"160000,{snapshot},_preview", cwd=work)
+            tree = git("write-tree", cwd=work)
+            source_tip = git("commit-tree", tree, "-p", parent, "-m", "Refresh the public Pages catalogue", cwd=work)
+
+        git("update-ref", source, source_tip, cwd=work)
+        refs = ["refs/heads/gh-pages:refs/heads/gh-pages", f"{source}:{source}"]
         if prepare_only:
-            # Leave a local branch that GitHub Desktop can publish with its own sign-in.
-            git("fetch", str(work), "HEAD:refs/heads/gh-pages")
+            git("fetch", "--atomic", "--no-recurse-submodules", str(work), *refs)
+            print("In GitHub Desktop push gh-pages first, then feature/sara-backend.")
         else:
-            git("push", "origin", "HEAD:refs/heads/gh-pages", cwd=work)
+            git("push", "--atomic", "origin", *refs, cwd=work)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api-base", default="http://127.0.0.1:8080/api/")
     target = parser.add_mutually_exclusive_group()
-    target.add_argument("--publish", action="store_true", help="push the verified snapshot to gh-pages")
-    target.add_argument("--prepare-branch", action="store_true", help="prepare gh-pages locally for GitHub Desktop")
+    target.add_argument("--publish", action="store_true", help="push the snapshot and update Sara's Pages build")
+    target.add_argument("--prepare-branch", action="store_true", help="prepare both local branches for GitHub Desktop")
     args = parser.parse_args()
     if urlsplit(args.api_base).scheme not in {"http", "https"}:
         parser.error("Supply the running public HTTP(S) catalogue API")
