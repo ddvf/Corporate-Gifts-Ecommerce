@@ -14,6 +14,9 @@ export function el(tag, attrs = {}, ...children) {
 export const route = (page, params = {}) => `${page}?${new URLSearchParams(params)}`;
 // Only the static Pages build loads this adapter, before any page scripts.
 export const preview = window.AlqoudPages;
+export function storeFetch(url, options) {
+  return preview ? preview.request(url, options) : fetch(url, options);
+}
 export const productPage = preview ? 'product.html' : 'product-link.php';
 export const categoryURL = slug => route('category.html', { slug });
 export function safeImage(path) {

@@ -1,7 +1,8 @@
 const API_BASE = '../api';
 
 async function apiRequest(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE}/${endpoint}`, {
+  const { storeFetch } = await import('./js/common.js');
+  const response = await storeFetch(`${API_BASE}/${endpoint}`, {
     credentials: 'same-origin',
     ...options,
     headers: options.body instanceof FormData ? options.headers : {
@@ -169,7 +170,7 @@ function initCheckoutPage() {
       summary.innerHTML = cart.items.length
         ? `${cart.items.map(item => `<div class="summary-row"><span>${escapeHtml(item.name)} ${escapeHtml(item.option_label)} × ${item.quantity}</span><span>${formatBHD(item.line_total)}</span></div>`).join('')}
            <div class="summary-row summary-total"><span>Total</span><span>${formatBHD(cart.subtotal)}</span></div>
-           <p class="muted">Payment on delivery. Delivery cost will be confirmed by our team.</p>`
+           ${window.AlqoudPages ? '' : '<p class="muted">Payment on delivery. Delivery cost will be confirmed by our team.</p>'}`
         : '<p class="muted">Your cart is empty.</p>';
       button.disabled = !cart.items.length;
     } catch (error) {
@@ -189,9 +190,9 @@ function initCheckoutPage() {
       const data = Object.fromEntries(new FormData(form));
       data.cart_version = version;
       const order = await apiRequest('orders.php', {method:'POST', body:JSON.stringify(data)});
-      summary.innerHTML = `<div class="notice"><strong>Order received.</strong><br>Order ${escapeHtml(order.order_number)} · ${formatBHD(order.subtotal)} · Pay on delivery</div>`;
+      summary.innerHTML = `<div class="notice"><strong>Order received.</strong><br>Order ${escapeHtml(order.order_number)} · ${formatBHD(order.subtotal)}${window.AlqoudPages ? '' : ' · Pay on delivery'}</div>`;
       document.dispatchEvent(new Event('cart:updated'));
-      form.reset(); showStatus(status, 'We will contact you to confirm delivery.');
+      form.reset(); showStatus(status, window.AlqoudPages ? 'Checkout complete.' : 'We will contact you to confirm delivery.');
     } catch (error) {
       showStatus(status, error.message, true);
       if (error.status === 409) {
@@ -239,13 +240,12 @@ function initBrandingPage() {
     button.disabled = true;
     try {
       const result = await apiRequest('quotes.php', {method:'POST', body:new FormData(form)});
-      showStatus(status, `Quote request ${result.request_id} received. We will be in touch.`);
+      showStatus(status, window.AlqoudPages ? 'Quote reference: ' + result.request_id : `Quote request ${result.request_id} received. We will be in touch.`);
       form.reset();
     } catch (error) { showStatus(status, error.message, true); }
     finally { button.disabled = false; }
   });
-  if (window.AlqoudPages) window.AlqoudPages.disableForm(form, 'Quote requests', fileInput);
-  else button.disabled = false;
+  button.disabled = false;
 }
 
 document.addEventListener('DOMContentLoaded', () => {

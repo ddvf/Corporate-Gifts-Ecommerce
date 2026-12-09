@@ -11,13 +11,28 @@
   <link rel="stylesheet" href="css/account.css">
   <script src="js/header.js" defer></script>
   <script type="module" src="js/shell.js"></script>
-  
+  <script src="js/account-pages.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script src="js/pages-catalogue.js"></script>
 </head>
 <body>
   <div id="site-header"></div>
-  <main class="page shell commerce"><h1 class="page-title">Dealer portal</h1><p>This feature is available on the live store.</p><a href="all-products.html">Browse gifts</a></main>
+  <main class="page shell commerce account-pages">
+    <h1 class="page-title">Dealer portal</h1>
+<p id="dealer-status" role="status">Checking dealer access…</p>
+<a id="dealer-sign-in" class="button" href="login.html?next=dealer-portal.html" hidden>Dealer sign in</a>
+<div class="layout" id="dealer-content" hidden>
+  <section class="card" id="catalogues">
+    <h2>Catalogues</h2>
+    <ul id="catalogue-links"></ul>
+  </section>
+  <section class="card" id="support">
+    <h2>Support</h2>
+    <div id="dealer-faq"></div>
+  </section>
+</div>
+<p class="dealer-apply"><a class="button" href="contactus.html?topic=reseller">Become a reseller</a></p>
+  </main>
   <div id="site-footer"></div>
 </body>
 </html>

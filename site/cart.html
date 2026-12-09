@@ -11,13 +11,38 @@
     <link rel="stylesheet" href="css/commerce.css">
     <script defer src="js/header.js"></script>
     <script type="module" src="js/shell.js"></script>
-    
+    <script src="site.js" defer></script>
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script src="js/pages-catalogue.js"></script>
 </head>
   <body data-page="cart">
     <div id="site-header"></div>
-    <main class="page shell commerce"><h1 class="page-title">Shopping cart</h1><p>This feature is available on the live store.</p><a href="all-products.html">Browse gifts</a></main>
+    <main class="page shell commerce">
+      <span class="eyebrow">Your selection</span>
+      <h1 class="page-title">Shopping cart</h1>
+      <p class="lede">Review quantities before you continue. Our team confirms delivery details after checkout.</p>
+      <div id="status" class="notice status" role="status" hidden></div>
+      <div class="layout">
+        <section class="card">
+          <div class="summary-row">
+            <h2 class="section-heading">Items</h2>
+            <span id="item-count" class="muted"></span>
+          </div>
+          <div id="cart-items" aria-live="polite">
+            <p class="muted">Loading your cart…</p>
+          </div>
+        </section>
+        <aside class="card">
+          <h2 class="section-heading">Order summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">—</strong>
+          </div>
+          <p class="muted">Delivery and final branding costs are confirmed by our team.</p>
+          <a class="button" href="checkout.html" hidden>Continue to checkout</a>
+        </aside>
+      </div>
+    </main>
     <div id="site-footer"></div>
   </body>
 </html>

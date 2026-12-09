@@ -1,4 +1,4 @@
-import { $, api, categoryURL, el, imageManifest, money, route, productPage, preview } from './js/common.js';
+import { $, api, categoryURL, el, imageManifest, money, route, productPage, preview, storeFetch } from './js/common.js';
 
 const slides = [
   ['choose-gifts', 'A selection of corporate gifts'],
@@ -61,8 +61,7 @@ populate('brand', 'Top brands', 'Brands we work with.', api('brands.php'), (grid
   }
 });
 
-if (preview) preview.disableForm($('#sub-form'), 'Newsletter signup');
-else $('#sub-form').addEventListener('submit', async event => {
+$('#sub-form').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget;
   const submit = form.querySelector('button');
@@ -70,12 +69,12 @@ else $('#sub-form').addEventListener('submit', async event => {
   submit.disabled = true;
   const status = $('#sub-msg');
   try {
-    const reply = await fetch('../api/newsletter.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    const reply = await storeFetch('../api/newsletter.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: $('#sub-email').value.trim() }) });
     if ([404, 410].includes(reply.status)) { status.textContent = 'Newsletter signup is coming soon.'; return; }
     const result = await reply.json();
     if (!reply.ok || !result.success) throw new Error();
-    status.textContent = 'Thanks, you are subscribed.';
+    status.textContent = preview ? result.message : 'Thanks, you are subscribed.';
     form.reset();
   } catch {
     status.textContent = 'Signup is temporarily unavailable. Please try again later.';
