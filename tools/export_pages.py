@@ -217,7 +217,9 @@ def publish(artifact, prepare_only):
             git("reset", "--mixed", "FETCH_HEAD", cwd=work)
         shutil.copytree(artifact, work, dirs_exist_ok=True)
         git("add", "-A", cwd=work)
-        if git("diff", "--cached", "--name-only", cwd=work):
+        # GitHub Desktop on Windows may check out text as CRLF. Rebuilding the
+        # same catalogue should keep the published commit and its existing pin.
+        if git("diff", "--cached", "--ignore-cr-at-eol", "--stat", cwd=work):
             git("commit", "-qm", "Refresh public Alqoud Gifts catalogue", cwd=work)
         snapshot = git("rev-parse", "HEAD", cwd=work)
         source = "refs/heads/feature/sara-backend"
