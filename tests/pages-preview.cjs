@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const checkShopping = require('./pages-shopping.cjs');
 
 const origin = 'https://ddvf.github.io';
 const prefix = '/Corporate-Gifts-Ecommerce/';
@@ -55,9 +56,9 @@ async function run() {
     await page.goto(new URL(productURL, site).href);
     await page.getByRole('tab', { name: 'Specifications' }).click();
     await page.getByRole('tab', { name: 'Reviews' }).click();
-    assert.match(await page.locator('#panel-reviews').innerText(), /live store/i);
+    await page.locator('#panel-reviews .review-signin').waitFor();
     await page.locator('#related-grid a').first().waitFor();
-    assert(await page.locator('#cart-form [type=submit]').isDisabled());
+    assert(await page.locator('#cart-form [type=submit]').isEnabled());
 
     await page.goto(site + 'all-products.html');
     await page.locator('.directory-card').first().waitFor();
@@ -86,20 +87,12 @@ async function run() {
     await page.goto(site + 'blog.html');
     await page.locator('.story-card h3 a').first().click();
     await page.locator('.article-body p').first().waitFor();
-    for (const slug of ['cart', 'checkout', 'account', 'dealer-portal']) {
-      await page.goto(site + slug + '.html');
-      assert.match(await page.locator('main').innerText(), /available on the live store/i);
-    }
-    for (const [slug, selector] of [['login', '#sign-in'], ['contactus', '#contact'], ['custom-branding', 'main form']]) {
-      await page.goto(site + slug + '.html');
-      await page.waitForFunction(s => document.querySelector(s)?.textContent.includes('Live store only'), selector);
-      assert(await page.locator(selector + ' [type=submit]').isDisabled());
-    }
+    await checkShopping(page, site, productURL);
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(site + 'all-products.html');
     await page.locator('.directory-card').first().waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.deepEqual(requests.filter(req => /\.php\b/.test(req.url()) || req.method() !== 'GET').map(r => r.url()), []);
+    assert.deepEqual(requests.filter(req => /\.php\b/.test(req.url()) || !['GET', 'HEAD'].includes(req.method())).map(r => r.url()), []);
     assert.deepEqual(errors, []);
     requests.length = 0;
     const localSite = new URL('../site/', api).href;

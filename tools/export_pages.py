@@ -1,4 +1,4 @@
-"""Build a read-only GitHub Pages site from the public PHP catalogue API."""
+"""Build the interactive GitHub Pages preview from the public PHP catalogue API."""
 import argparse
 import json
 import re
@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
+from pages.catalogue_pdf import write_sheet
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -17,8 +18,6 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 PHOTO = re.compile(r"(?:assets|images)/[\w./-]+\.(?:webp|png|jpe?g|svg)", re.I)
 PAGES = ("index all-products category product blog blog-post custom-branding cart "
          "checkout login account dealer-portal contactus").split()
-LIVE_PAGES = {"account": "Your account", "dealer-portal": "Dealer portal",
-              "cart": "Shopping cart", "checkout": "Checkout"}
 HOME_PHOTOS = {"hero", "choose-gifts", "sustainable-gifting", "logo-placement",
                "conference-merchandise"}
 
@@ -163,6 +162,13 @@ def build(stage, source):
                                         if v["image"] in home_images and "preview" in v}})
     put(data / "products.json", products)
     put(data / "articles.json", articles)
+    write_sheet(data / "dealer/corporate-gifts.pdf", "Corporate Gifts Catalogue",
+                [f"{p['sku']}  |  {p['name']}  |  {p['currency']} {p['price']}" for p in products])
+    write_sheet(data / "dealer/branding.pdf", "Custom Branding Catalogue", [
+        "Select a gift and use Request a Quote to specify your quantity and branding needs.",
+        "Use the Custom Branding page to preview a PNG or JPG logo.", "",
+        *[f"{p['name']}  |  {p['short_description']}" for p in products if p['category']['slug'] == 'combination-gift-sets'],
+    ])
     copy_storefront(stage)
     print(f"{len(products)} products, {len(categories)} categories, {len(brands)} brands, "
           f"{len(articles)} articles. Public source counts verified.")
@@ -181,18 +187,20 @@ def copy_storefront(stage):
     for name in ("mark.svg", "branding.svg", "image-pending.svg"):
         copy_image(site, "assets/" + name)
     shutil.copyfile(ROOT / "tools/pages/catalogue.js", site / "js/pages-catalogue.js")
+    shutil.copyfile(ROOT / "tools/pages/demo.js", site / "js/pages-demo.js")
     for name in PAGES:
         html = (SITE / (name + ".html")).read_text(encoding="utf-8")
         html = html.replace("</head>", '<meta http-equiv="Content-Security-Policy" content="form-action \'none\'">\n'
                             '<script src="js/pages-catalogue.js"></script>\n</head>')
-        if name in LIVE_PAGES:
-            body = (f'<main class="page shell commerce"><h1 class="page-title">{LIVE_PAGES[name]}</h1>'
-                    '<p>This feature is available on the live store.</p>'
-                    '<a href="all-products.html">Browse gifts</a></main>')
-            html, count = re.subn(r"<main\b[^>]*>.*?</main>", body, html, flags=re.S)
-            if count != 1:
-                raise ValueError(f"Cannot build {name} preview")
-            html = re.sub(r'<script\b[^>]*src="(?:site\.js|js/account-pages\.js)"[^>]*></script>', '', html)
+        if name == "login":
+            html = html.replace('<p id="login-status"', '<p class="hero__actions">'
+                                '<button type="button" class="btn" data-sample-role="customer">Try a customer account</button> '
+                                '<button type="button" class="btn" data-sample-role="dealer">Try a dealer account</button></p>'
+                                '<p id="login-status"')
+        if name == "checkout":
+            html = html.replace("Place your order with payment on delivery. Our team will contact you to confirm delivery and any final details.",
+                                "Review your items and enter delivery details to place your order.")
+            html = html.replace("Place order · pay on delivery", "Place order")
         (site / (name + ".html")).write_text(html, encoding="utf-8")
     (stage / ".nojekyll").touch()
     (stage / "index.html").write_text(

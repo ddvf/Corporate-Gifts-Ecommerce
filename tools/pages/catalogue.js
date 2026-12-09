@@ -3,6 +3,11 @@
   if (location.hostname !== 'ddvf.github.io') return;
 
   const base = new URL('../data/', document.currentScript.src);
+  const demoModule = new URL('pages-demo.js', document.currentScript.src);
+  async function request(url, options) {
+    const { respond } = await import(demoModule.href);
+    return respond(url, options, file);
+  }
   const cache = new Map();
   function file(path) {
     if (!cache.has(path)) {
@@ -80,24 +85,20 @@
       case 'brands.php': result = { data: (await file('home.json')).brands }; break;
       case 'blog.php': result = paginate(await file('articles.json'), params, 6); break;
       case 'blog-post.php': result = await detail('articles', params); break;
-      default: throw new Error('This feature is available on the live store.');
+      case 'cart.php': {
+        const response = await request('../api/cart.php');
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.message);
+        return payload;
+      }
+      default: throw new Error('Unknown catalogue request.');
     }
     signal?.throwIfAborted();
     return { success: true, message: 'OK', ...result };
   }
 
-  function disableForm(form, feature, keepEnabled) {
-    form.addEventListener('submit', event => event.preventDefault());
-    for (const control of form.elements) {
-      if (control !== keepEnabled) control.disabled = true;
-    }
-    const note = document.createElement('small');
-    note.textContent = feature + ' · Live store only';
-    form.append(note);
-  }
-
   window.AlqoudPages = Object.freeze({
-    read, disableForm,
+    read, request,
     homeImages: async () => (await file('home.json')).images
   });
 })();

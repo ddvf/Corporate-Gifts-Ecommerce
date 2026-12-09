@@ -20,7 +20,8 @@ async function request(path, values) {
 
   let response;
   try {
-    response = await fetch(api + path, options);
+    const { storeFetch } = await import('./common.js');
+    response = await storeFetch(api + path, options);
   } catch {
     throw new ApiError(0, 'Could not connect. Check your connection and try again.');
   }
@@ -43,7 +44,6 @@ function showStatus(id, message, error = false) {
 
 function bindForm(id, statusId, submit) {
   const form = byId(id);
-  if (window.AlqoudPages) return window.AlqoudPages.disableForm(form, 'This form');
   const button = form.querySelector('button[type="submit"]');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -64,6 +64,15 @@ function bindForm(id, statusId, submit) {
 
 function configureLogin() {
   const next = new URLSearchParams(location.search).get('next');
+  for (const button of document.querySelectorAll('[data-sample-role]')) {
+    button.addEventListener('click', async () => {
+      try {
+        const role = button.dataset.sampleRole;
+        await request('sample-login', { role });
+        location.assign(role === 'dealer' ? 'dealer-portal.html' : 'account.html');
+      } catch (error) { showStatus('login-status', error.message, true); }
+    });
+  }
   bindForm('sign-in', 'login-status', async (values) => {
     await request('login.php', values);
     location.assign(next === 'dealer-portal.html' ? 'dealer-portal.html' : 'account.html');
@@ -132,7 +141,8 @@ async function loadDealerPortal() {
     for (const [slug, title] of Object.entries(catalogues)) {
       const item = document.createElement('li');
       const link = document.createElement('a');
-      link.href = api + 'dealer.php?download=' + encodeURIComponent(slug);
+      link.href = window.AlqoudPages ? 'data/dealer/' + encodeURIComponent(slug) + '.pdf' : api + 'dealer.php?download=' + encodeURIComponent(slug);
+      if (window.AlqoudPages) link.download = slug + '.pdf';
       link.textContent = title + ' (PDF)';
       item.append(link);
       byId('catalogue-links').append(item);

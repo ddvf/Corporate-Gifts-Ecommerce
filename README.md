@@ -137,7 +137,7 @@ All mutation endpoints accept JSON except quote requests, which use `multipart/f
 
 ## GitHub Pages catalogue preview
 
-The [public preview](https://ddvf.github.io/Corporate-Gifts-Ecommerce/) serves a read-only copy of the published catalogue and blog. The PHP storefront on localhost and the live domain continues to call the PHP API. Its HTML does not include the Pages adapter.
+The [public preview](https://ddvf.github.io/Corporate-Gifts-Ecommerce/) uses a static copy of the published catalogue and blog and simulates shopping in the visitor's tab. The PHP storefront on localhost and the live domain continues to call the PHP API. Its HTML does not include the Pages adapter.
 
 Start the local PHP site with the current shop database. From the repository root, run:
 
@@ -151,7 +151,7 @@ Pages builds from `feature/sara-backend` at the repository root. The `_preview` 
 
 For GitHub Desktop, run `python tools/export_pages.py --prepare-branch` from `main`, then push `gh-pages` first and `feature/sara-backend` second. Switch back to `main` afterwards. Omit both flags to build locally. With the browser-test dependencies installed, `node tests/pages-preview.cjs` checks the local artifact against PHP. Add `--hosted` to check the published site against the same source database.
 
-Only visitor-facing product, category, brand and article fields and their display assets are exported. The homepage loads a small summary. Opening a listing, product or article loads the corresponding data on demand. Account access, reviews and submissions use the live store.
+Only visitor-facing catalogue and blog data are exported. The homepage loads a small summary. The preview keeps carts, accounts, orders, reviews and form confirmations in browser session storage. Checkout accepts guest and signed-in orders. The sign-in page also offers sample customer and dealer accounts. Dealer downloads use the public catalogue. Closing the tab ends the demo session. Orders, contact details, uploaded logos and credentials are never sent to the shop by the preview.
 
 ## Run the checks
 

@@ -1,4 +1,4 @@
-import { el, preview } from './common.js';
+import { el, storeFetch } from './common.js';
 
 export const cartPage = 'cart.html';
 const minimumQuantity = 50;
@@ -71,10 +71,6 @@ export function addToCartForm(product, cardQuantity, selectedOptions) {
     el('div', { class: 'quantity-stepper' }, decrease, quantity, increase));
   const control = el('button', { type: 'submit', class: 'btn buy-button', text: 'Add to cart' });
   const form = el('form', { class: 'add-to-cart' }, picker, control);
-  if (preview) {
-    preview.disableForm(form, 'Ordering');
-    return form;
-  }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (control.disabled || !quantity.reportValidity()) return;
@@ -85,7 +81,7 @@ export function addToCartForm(product, cardQuantity, selectedOptions) {
       if (!await pageReady(control)) return;
       const payload = { product_id: product.id, quantity: count };
       if (selectedOptions) payload.option_ids = selectedOptions();
-      const response = await fetch('../api/cart.php', {
+      const response = await storeFetch('../api/cart.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)

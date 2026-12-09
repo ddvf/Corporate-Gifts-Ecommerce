@@ -6,6 +6,7 @@ api/config.php
 
 # Local browser-test dependencies
 /tests/node_modules/
+/tools/pages/__pycache__/
 
 # Logos submitted with local quote requests
 /api/uploads/logos/

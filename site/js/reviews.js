@@ -1,4 +1,4 @@
-import { el, preview } from './common.js';
+import { el, storeFetch } from './common.js';
 
 const ENDPOINT = '../api/reviews.php';
 
@@ -14,7 +14,7 @@ function formatDate(value) {
 async function request(url, options) {
     let payload, status;
     try {
-        const response = await fetch(url, { credentials: 'same-origin', ...options });
+        const response = await storeFetch(url, { credentials: 'same-origin', ...options });
         status = response.status;
         payload = await response.json();
     } catch {
@@ -64,10 +64,6 @@ function starRating() {
 }
 
 export async function renderReviews(root, productId) {
-    if (preview) {
-        root.textContent = 'Customer reviews are available on the live store.';
-        return;
-    }
     const summary = el('p', { class: 'review-summary', text: 'Loading reviews…' });
     const list = el('ul', { class: 'review-list' });
     const formArea = el('div');

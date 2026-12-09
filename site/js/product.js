@@ -1,4 +1,4 @@
-import { $, api, el, imageManifest, preview } from "./common.js";
+import { $, api, el, imageManifest, preview, storeFetch } from "./common.js";
 import { renderReviews } from "./reviews.js";
 import { ProductCard } from "./product-card.js";
 
@@ -107,7 +107,7 @@ function setupQuote(product) {
     body.set("product", product.name);
 
     try {
-      const response = await fetch("../api/quotes.php", {
+      const response = await storeFetch("../api/quotes.php", {
         method: "POST",
         body: body,
       });
@@ -121,7 +121,7 @@ function setupQuote(product) {
 
       form.reset();
       dialog.close();
-      message.textContent = "Thank you. Your quote request has been sent.";
+      message.textContent = preview ? "Quote reference: " + result.data.request_id : "Thank you. Your quote request has been sent.";
     } catch (error) {
       errorLine.textContent = error.message;
     } finally {
@@ -173,7 +173,7 @@ function setupCart(product, options) {
     };
 
     try {
-      const response = await fetch("../api/cart.php", {
+      const response = await storeFetch("../api/cart.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -211,13 +211,8 @@ function renderProduct(product) {
 
   const options = renderOptions(product);
   renderGallery(product);
-  if (preview) {
-    preview.disableForm($("#cart-form"), "Ordering and quotes");
-    $("#quote-open").hidden = true;
-  } else {
-    setupCart(product, options);
-    setupQuote(product);
-  }
+  setupCart(product, options);
+  setupQuote(product);
 
   document.getElementById("product-page").hidden = false;
   document.title = product.name + " | Alqoud Gifts";

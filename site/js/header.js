@@ -319,7 +319,6 @@
   }
 
   async function refreshCartCount() {
-    if (window.AlqoudPages) return;
     const data = await getWithFallback('cart.php', 'cart');
     const count = Math.max(0, Math.floor(countFromCart(data)));
     const shown = count > 99 ? '99+' : String(count);
@@ -619,7 +618,6 @@
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setupNewsletter(form) {
-    if (form && window.AlqoudPages) return window.AlqoudPages.disableForm(form, 'Newsletter signup');
     const input = form.querySelector('input[type="email"]');
     const button = form.querySelector('button');
     const msg = form.querySelector('.sh-news__msg');
@@ -638,7 +636,8 @@
       button.disabled = true;
       show('Subscribing…', 'info');
       try {
-        const response = await fetch(API_BASE + 'newsletter.php', {
+        const { storeFetch } = await import('./common.js');
+        const response = await storeFetch(API_BASE + 'newsletter.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           credentials: 'same-origin',
@@ -647,7 +646,7 @@
         let result = null;
         try { result = await response.json(); } catch (e) { /* not JSON: endpoint missing */ }
         if (response.ok && result && result.success) {
-          show('Thanks, you are subscribed.', 'success');
+          show(window.AlqoudPages ? result.message : 'Thanks, you are subscribed.', 'success');
           form.reset();
         } else if (result && result.message) {
           show(result.message, 'error');
