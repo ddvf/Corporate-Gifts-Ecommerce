@@ -231,7 +231,7 @@ function initBrandingPage() {
     document.querySelectorAll('.mockup').forEach(card => {
       card.classList.add('has-logo'); card.querySelector('.preview-logo').src = previewUrl;
     });
-    showStatus(status, 'Logo preview updated. The server checks the file again when you submit.');
+    showStatus(status, window.AlqoudPages ? 'Logo preview updated on this device.' : 'Logo preview updated. The server checks the file again when you submit.');
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -244,7 +244,8 @@ function initBrandingPage() {
     } catch (error) { showStatus(status, error.message, true); }
     finally { button.disabled = false; }
   });
-  button.disabled = false;
+  if (window.AlqoudPages) window.AlqoudPages.disableForm(form, 'Quote requests', fileInput);
+  else button.disabled = false;
 }
 
 document.addEventListener('DOMContentLoaded', () => {

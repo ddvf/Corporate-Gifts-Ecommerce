@@ -135,6 +135,22 @@ The quote endpoint accepts an optional `logo` upload. It validates the actual PN
 
 All mutation endpoints accept JSON except quote requests, which use `multipart/form-data` for the optional file. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
 
+## GitHub Pages catalogue preview
+
+The [public preview](https://ddvf.github.io/Corporate-Gifts-Ecommerce/) serves a read-only copy of the published catalogue and blog. The PHP storefront on localhost and the live domain continues to call the PHP API. Its HTML does not include the Pages adapter.
+
+Start the local PHP site with the current shop database. From the repository root, run:
+
+```sh
+python tools/export_pages.py --publish
+```
+
+The exporter reads the public API at `http://127.0.0.1:8080/api/`. Supply `--api-base URL` if it is running elsewhere. The export follows every listing page, checks totals and image paths, and writes the static site to a sibling directory named `Corporate-Gifts-Ecommerce-pages-preview`. Publishing requires Git push access and updates the generated `gh-pages` branch. Configure GitHub **Settings → Pages → Deploy from a branch → gh-pages → /(root)** once.
+
+For GitHub Desktop, run `python tools/export_pages.py --prepare-branch` from `main`, then select `gh-pages` in Desktop, publish or push it, and switch back to `main`. Omit both flags to build locally. With the browser-test dependencies installed, `node tests/pages-preview.cjs` checks the local artifact against PHP. Add `--hosted` to check the published site against the same source database.
+
+Only visitor-facing product, category, brand and article fields and their display assets are exported. The homepage loads a small summary. Opening a listing, product or article loads the corresponding data on demand. Account access, reviews and submissions use the live store.
+
 ## Run the checks
 
 Start the seeded PHP site first. From the repository root, `python tests/api_smoke.py` checks the API. It defaults to `http://127.0.0.1:8080`. For a different server, set `SHOP_BASE_URL` to the repository URL, including any subdirectory.

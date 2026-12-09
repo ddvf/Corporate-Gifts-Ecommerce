@@ -1,4 +1,4 @@
-import { $, api, categoryURL, el, imageManifest, money, route } from './js/common.js';
+import { $, api, categoryURL, el, imageManifest, money, route, productPage, preview } from './js/common.js';
 
 const slides = [
   ['choose-gifts', 'A selection of corporate gifts'],
@@ -45,7 +45,7 @@ populate('cat', 'Top categories', 'Explore gifts by category.', api('categories.
 
 populate('new', 'New arrivals', 'Just added to the shop.', api('products.php', { new: 1, per_page: 4 }), (grid, products) =>
   renderCards(grid, products.map(p => ({ title: p.name, image: p.image, subtitle: money(p.price, p.currency),
-    href: route('product-link.php', { slug: p.slug }) }))));
+    href: route(productPage, { slug: p.slug }) }))));
 
 populate('brand', 'Top brands', 'Brands we work with.', api('brands.php'), (grid, brands) => {
   for (const brand of brands) {
@@ -61,7 +61,8 @@ populate('brand', 'Top brands', 'Brands we work with.', api('brands.php'), (grid
   }
 });
 
-$('#sub-form').addEventListener('submit', async event => {
+if (preview) preview.disableForm($('#sub-form'), 'Newsletter signup');
+else $('#sub-form').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget;
   const submit = form.querySelector('button');

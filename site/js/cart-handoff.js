@@ -1,4 +1,4 @@
-import { el } from './common.js';
+import { el, preview } from './common.js';
 
 export const cartPage = 'cart.html';
 const minimumQuantity = 50;
@@ -71,6 +71,10 @@ export function addToCartForm(product, cardQuantity, selectedOptions) {
     el('div', { class: 'quantity-stepper' }, decrease, quantity, increase));
   const control = el('button', { type: 'submit', class: 'btn buy-button', text: 'Add to cart' });
   const form = el('form', { class: 'add-to-cart' }, picker, control);
+  if (preview) {
+    preview.disableForm(form, 'Ordering');
+    return form;
+  }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (control.disabled || !quantity.reportValidity()) return;

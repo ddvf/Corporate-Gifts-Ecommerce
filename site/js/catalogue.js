@@ -1,4 +1,4 @@
-import { $, $$, el, api, imageManifest, imageNode, categoryURL, statusBox, button, pagination, skeletons } from './common.js';
+import { $, $$, el, api, imageManifest, imageNode, categoryURL, productPage, route, statusBox, button, pagination, skeletons } from './common.js';
 import { ProductCard, showProductPreview } from './product-card.js';
 
 const isCategoryPage = document.body.dataset.page === 'category';
@@ -163,7 +163,7 @@ function renderDirectory() {
     const cover = matches.find(p => images[p.slug]?.categoryCover === category.slug) || matches[0];
     const categoryHref = categoryURL(category.slug);
     const list = el('ul', { class: 'directory-products' }, ...matches.slice(0, 4).map(p =>
-      el('li', {}, el('a', { href: 'product-link.php?slug=' + encodeURIComponent(p.slug) }, p.name, el('span', { 'aria-hidden': 'true', text: '›' })))));
+      el('li', {}, el('a', { href: route(productPage, { slug: p.slug }) }, p.name, el('span', { 'aria-hidden': 'true', text: '›' })))));
     const card = el('article', { class: 'directory-card card' });
     if (cover) card.append(el('a', { class: 'directory-photo', href: categoryHref, 'aria-label': title }, imageNode(images[cover.slug]?.image || cover.image, '', '', cards.length < 3, {
       preview: images[cover.slug]?.preview, sizes: '(max-width: 480px) 116px, (max-width: 800px) 140px, 224px'
@@ -195,7 +195,7 @@ async function renderResults() {
     const { data, meta } = await api('products.php', params, controller.signal);
     if (controller.signal.aborted) return;
     if (data.length) {
-      grid.replaceChildren(...data.map((p, i) => ProductCard(p, { images, eager: i < 2, detailPage: 'product-link.php' })));
+      grid.replaceChildren(...data.map((p, i) => ProductCard(p, { images, eager: i < 2, detailPage: productPage })));
       const first = (meta.page - 1) * meta.per_page + 1;
       $('#result-count').textContent = `Showing ${first}–${first + data.length - 1} of ${meta.total} gifts`;
     } else {

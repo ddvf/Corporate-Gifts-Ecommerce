@@ -1,0 +1,11 @@
+# Keep backend sources out of legacy GitHub Pages builds while changing the publishing branch.
+exclude:
+  - api
+  - migrations
+  - docs
+  - sources
+  - tests
+  - tools
+  - schema.sql
+  - seed.sql
+  - site/product-link.php

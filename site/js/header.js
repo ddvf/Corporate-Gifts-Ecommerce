@@ -69,11 +69,9 @@
 
   /* GET an endpoint and return its "data" field; throws on any failure. */
   async function getData(endpoint, signal) {
-    const response = await fetch(API_BASE + endpoint, { signal, headers: { Accept: 'application/json' }, credentials: 'same-origin' });
-    if (!response.ok) throw new Error(endpoint + ' returned HTTP ' + response.status);
-    const payload = await response.json();
-    if (!payload || payload.success !== true || payload.data == null) throw new Error(endpoint + ' returned an unexpected response');
-    return payload.data;
+    const [name, query] = endpoint.split('?');
+    const { api } = await import('./common.js');
+    return (await api(name, new URLSearchParams(query), signal)).data;
   }
 
   /* Try the API, fall back to mock data. */
@@ -81,7 +79,7 @@
     try {
       return await getData(endpoint, signal);
     } catch (error) {
-      if (error.name === 'AbortError') throw error;
+      if (error.name === 'AbortError' || window.AlqoudPages) throw error;
       console.warn('[SiteHeader] ' + endpoint + ' unavailable (' + error.message + '). Using mock data.');
       const mock = await loadMock();
       return mock[mockKey];
@@ -321,6 +319,7 @@
   }
 
   async function refreshCartCount() {
+    if (window.AlqoudPages) return;
     const data = await getWithFallback('cart.php', 'cart');
     const count = Math.max(0, Math.floor(countFromCart(data)));
     const shown = count > 99 ? '99+' : String(count);
@@ -363,7 +362,7 @@
       const data = await getData('products.php?search=' + encodeURIComponent(term) + '&per_page=' + MAX_SUGGESTIONS, signal);
       return Array.isArray(data) ? data : [];
     } catch (error) {
-      if (error.name === 'AbortError') throw error;
+      if (error.name === 'AbortError' || window.AlqoudPages) throw error;
       console.warn('[SiteHeader] products.php search unavailable (' + error.message + '). Using mock data.');
       const mock = await loadMock();
       const needle = term.toLowerCase();
@@ -620,6 +619,7 @@
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setupNewsletter(form) {
+    if (form && window.AlqoudPages) return window.AlqoudPages.disableForm(form, 'Newsletter signup');
     const input = form.querySelector('input[type="email"]');
     const button = form.querySelector('button');
     const msg = form.querySelector('.sh-news__msg');

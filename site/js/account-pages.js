@@ -43,6 +43,7 @@ function showStatus(id, message, error = false) {
 
 function bindForm(id, statusId, submit) {
   const form = byId(id);
+  if (window.AlqoudPages) return window.AlqoudPages.disableForm(form, 'This form');
   const button = form.querySelector('button[type="submit"]');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

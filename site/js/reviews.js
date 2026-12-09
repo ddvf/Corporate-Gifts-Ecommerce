@@ -1,4 +1,4 @@
-import { el } from './common.js';
+import { el, preview } from './common.js';
 
 const ENDPOINT = '../api/reviews.php';
 
@@ -64,6 +64,10 @@ function starRating() {
 }
 
 export async function renderReviews(root, productId) {
+    if (preview) {
+        root.textContent = 'Customer reviews are available on the live store.';
+        return;
+    }
     const summary = el('p', { class: 'review-summary', text: 'Loading reviews…' });
     const list = el('ul', { class: 'review-list' });
     const formArea = el('div');

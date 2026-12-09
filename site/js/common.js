@@ -12,6 +12,9 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 export const route = (page, params = {}) => `${page}?${new URLSearchParams(params)}`;
+// Only the static Pages build loads this adapter, before any page scripts.
+export const preview = window.AlqoudPages;
+export const productPage = preview ? 'product.html' : 'product-link.php';
 export const categoryURL = slug => route('category.html', { slug });
 export function safeImage(path) {
   if (!path) return 'assets/image-pending.svg';
@@ -22,6 +25,7 @@ export function safeImage(path) {
 }
 let manifestPromise;
 export function imageManifest() {
+  if (preview && document.body.dataset.page === 'home') return preview.homeImages();
   return manifestPromise ??= fetch('assets/catalogue-manifest.json').then(r => {
     if (!r.ok) throw new Error('Image manifest unavailable');
     return r.json();
@@ -45,6 +49,7 @@ export function imageNode(src, alt, className = '', eager = false, responsive) {
   return image;
 }
 export async function api(endpoint, params = {}, signal) {
+  if (preview) return preview.read(endpoint, new URLSearchParams(params), signal);
   const response = await fetch(`../api/${endpoint}?${new URLSearchParams(params)}`, { signal, headers: { Accept: 'application/json' } });
   let payload;
   try { payload = await response.json(); } catch { throw new Error('The catalogue is temporarily unavailable. Please try again.'); }

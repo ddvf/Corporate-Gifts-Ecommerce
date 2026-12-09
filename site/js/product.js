@@ -1,4 +1,4 @@
-import { $, api, el, imageManifest } from "./common.js";
+import { $, api, el, imageManifest, preview } from "./common.js";
 import { renderReviews } from "./reviews.js";
 import { ProductCard } from "./product-card.js";
 
@@ -211,8 +211,13 @@ function renderProduct(product) {
 
   const options = renderOptions(product);
   renderGallery(product);
-  setupCart(product, options);
-  setupQuote(product);
+  if (preview) {
+    preview.disableForm($("#cart-form"), "Ordering and quotes");
+    $("#quote-open").hidden = true;
+  } else {
+    setupCart(product, options);
+    setupQuote(product);
+  }
 
   document.getElementById("product-page").hidden = false;
   document.title = product.name + " | Alqoud Gifts";
