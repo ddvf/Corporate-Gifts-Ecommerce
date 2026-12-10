@@ -23,7 +23,7 @@
       <p class="lede">Review your items and enter delivery details to place your order.</p>
       <div id="status" class="notice status" role="status" hidden></div>
       <div class="layout">
-        <form id="checkout-form" method="post" action="../api/orders.php" class="card form-grid">
+        <form id="checkout-form" method="post" action="../api/orders.php" enctype="multipart/form-data" class="card form-grid">
           <div class="field full">
             <label for="name">Full name</label>
             <input id="name" name="name" autocomplete="name" maxlength="120" required>
@@ -36,6 +36,13 @@
             <label for="address">Delivery address</label>
             <textarea id="address" name="address" autocomplete="street-address" maxlength="2000" required></textarea>
           </div>
+          <div class="field full artwork-field">
+          <label for="logo">Order logo <span class="muted">(optional)</span></label>
+          <input id="logo" name="logo" type="file" accept="image/png,image/jpeg" aria-describedby="logo-help">
+          <small class="muted" id="logo-help">PNG or JPG, up to 2 MB. One logo for this order.</small>
+          <div id="artwork-selection" hidden><img id="artwork-thumb" alt="Selected order logo"><button type="button" id="remove-logo" class="text-button">Remove logo</button></div>
+          <span id="logo-status" role="status"></span>
+        </div>
           <div class="field full">
             <label for="notes">Order notes <span class="muted">(optional)</span></label>
             <textarea id="notes" name="notes" maxlength="2000"></textarea>

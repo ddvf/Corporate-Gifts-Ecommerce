@@ -1,14 +1,17 @@
 import { $, api, cataloguePreview, categoryURL, el, imageManifest, money, route, productPage, preview, storeFetch } from './js/common.js';
 
 const slides = [
-  ['choose-gifts', 'A selection of corporate gifts'],
+  ['choose-gifts', 'Tan notebook, cork pen and matching card holder in a black presentation box'],
   ['sustainable-gifting', 'A reusable canvas gift bag'],
   ['logo-placement', 'Two pens with space for branding'],
   ['conference-merchandise', 'Business gifts at a team meeting']
 ];
 const track = $('#track');
 for (const [photo, alt] of slides) {
-  track.append(el('img', { src: `assets/catalogue/${photo}.webp`, alt, loading: 'lazy', decoding: 'async', width: 800, height: 600 }));
+  track.append(el('img', { src: `assets/catalogue/${photo}.webp`, alt, loading: 'lazy', decoding: 'async',
+    srcset: photo === 'choose-gifts' ? 'assets/catalogue/choose-gifts-768.webp 768w, assets/catalogue/choose-gifts.webp 1536w' : undefined,
+    sizes: photo === 'choose-gifts' ? '(max-width: 768px) 95vw, (max-width: 1200px) 48vw, 600px' : undefined,
+    width: photo === 'choose-gifts' ? 1536 : 800, height: photo === 'choose-gifts' ? 1024 : 600 }));
 }
 function moveSlide(direction) {
   const current = Math.round(track.scrollLeft / track.clientWidth);

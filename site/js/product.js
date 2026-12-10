@@ -76,60 +76,6 @@ function renderOptions(product) {
   return box;
 }
 
-function setupQuote(product) {
-  const dialog = document.getElementById("quote-dialog");
-  const form = document.getElementById("quote-form");
-  const message = document.getElementById("quote-message");
-
-  document.getElementById("quote-product").textContent = product.name;
-
-  document.getElementById("quote-open").addEventListener("click", function () {
-    dialog.showModal();
-  });
-
-  document
-    .getElementById("quote-cancel")
-    .addEventListener("click", function () {
-      dialog.close();
-    });
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const submitButton = form.querySelector('button[type="submit"]');
-    const errorLine = document.getElementById("quote-error");
-    if (submitButton.disabled) return;
-
-    submitButton.disabled = true;
-    errorLine.textContent = "";
-
-    const body = new FormData(form);
-    body.set("product", product.name);
-
-    try {
-      const response = await storeFetch("../api/quotes.php", {
-        method: "POST",
-        body: body,
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Your quote request could not be sent.",
-        );
-      }
-
-      form.reset();
-      dialog.close();
-      message.textContent = preview ? "Quote reference: " + result.data.request_id : "Thank you. Your quote request has been sent.";
-    } catch (error) {
-      errorLine.textContent = error.message;
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
-}
-
 function setupCart(product, options) {
   const form = document.getElementById("cart-form");
   const quantity = document.getElementById("quantity");
@@ -205,7 +151,7 @@ function renderProduct(product) {
   document.getElementById("product-breadcrumb-name").textContent = product.name;
   document.getElementById("product-title").textContent = product.name;
   document.getElementById("product-price").textContent =
-    product.price === null ? "Price on request" : Number(product.price).toFixed(3) + " " + product.currency;
+    product.price === null ? "Currently unavailable" : Number(product.price).toFixed(3) + " " + product.currency;
   document.getElementById("product-summary").textContent =
     product.short_description;
 
@@ -216,8 +162,6 @@ function renderProduct(product) {
   } else {
     setupCart(product, options);
   }
-  setupQuote(product);
-  if (location.hash === "#request-quote") document.getElementById("quote-open").click();
   const sourcePage = product.specification_items.find(item => item.label === "Catalogue page");
   if (sourcePage && /^[1-9][0-9]*$/.test(sourcePage.value)) {
     document.getElementById("product-summary").after(el("a", {

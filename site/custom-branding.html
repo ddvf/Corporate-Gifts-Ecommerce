@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Preview your logo on custom corporate gifts and request a quote.">
+    <meta name="description" content="Preview your logo on custom corporate gifts and shop by unit price.">
     <title>Custom branding | Alqoud Gifts</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="components.css">
@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/commerce.css">
     <script defer src="js/header.js"></script>
     <script type="module" src="js/shell.js"></script>
-    <script src="site.js" defer></script>
+    <script type="module" src="js/branding.js"></script>
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script src="js/pages-catalogue.js"></script>
 </head>
@@ -20,90 +20,64 @@
     <main class="page shell commerce">
       <span class="eyebrow">Made yours</span>
       <h1 class="page-title">Put your mark on it.</h1>
-      <p class="lede">See how your logo looks on four everyday gifts.</p>
-      <div id="status" class="notice status" role="status" hidden></div>
-      <section class="branding-grid" aria-label="Logo mockup previews">
-        <div class="mockup-area">
+      <p class="lede">Preview your logo on six gifts. Select a product to choose your options and order from 50 units.</p>
+      <div class="field artwork-field">
+          <label for="logo">Order logo <span class="muted">(optional)</span></label>
+          <input id="logo" type="file" accept="image/png,image/jpeg" aria-describedby="logo-help">
+          <small class="muted" id="logo-help">PNG or JPG, up to 2 MB. Your logo carries through to checkout in this tab.</small>
+          <div id="artwork-selection" hidden><img id="artwork-thumb" alt="Selected order logo"><button type="button" id="remove-logo" class="text-button">Remove logo</button></div>
+          <span id="logo-status" role="status"></span>
+        </div>
+      <section class="branding-grid" aria-label="Shop gifts with your logo">
+        <a class="mockup-area" href="product.html?slug=stainless-sports-bottle">
           <div class="mockup mockup-bottle">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Bottle mockup">
-              <use href="assets/branding.svg#bottle"></use>
-            </svg>
-            <span>Your logo</span>
-            <img class="preview-logo" alt="Logo preview on bottle">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="assets/branding.svg#bottle"></use></svg>
+            <span>Your logo</span><img class="preview-logo" alt="">
           </div>
-          <span class="mockup-label">Bottle</span>
-        </div>
-        <div class="mockup-area">
+          <div class="mockup-caption"><h2>Bottle</h2><span aria-hidden="true">↗</span></div>
+          <div class="mockup-price">View product</div>
+        </a>
+        <a class="mockup-area" href="product.html?slug=cotton-cap">
           <div class="mockup mockup-cap">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Cap mockup">
-              <use href="assets/branding.svg#cap"></use>
-            </svg>
-            <span>Your logo</span>
-            <img class="preview-logo" alt="Logo preview on cap">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="assets/branding.svg#cap"></use></svg>
+            <span>Your logo</span><img class="preview-logo" alt="">
           </div>
-          <span class="mockup-label">Cap</span>
-        </div>
-        <div class="mockup-area">
+          <div class="mockup-caption"><h2>Cap</h2><span aria-hidden="true">↗</span></div>
+          <div class="mockup-price">View product</div>
+        </a>
+        <a class="mockup-area" href="product.html?slug=hardcover-journal">
           <div class="mockup mockup-notebook">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Notebook mockup">
-              <use href="assets/branding.svg#notebook"></use>
-            </svg>
-            <span>Your logo</span>
-            <img class="preview-logo" alt="Logo preview on notebook">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="assets/branding.svg#notebook"></use></svg>
+            <span>Your logo</span><img class="preview-logo" alt="">
           </div>
-          <span class="mockup-label">Notebook</span>
-        </div>
-        <div class="mockup-area">
+          <div class="mockup-caption"><h2>Notebook</h2><span aria-hidden="true">↗</span></div>
+          <div class="mockup-price">View product</div>
+        </a>
+        <a class="mockup-area" href="product.html?slug=classic-polo-shirt">
           <div class="mockup mockup-shirt">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Shirt mockup">
-              <use href="assets/branding.svg#shirt"></use>
-            </svg>
-            <span>Your logo</span>
-            <img class="preview-logo" alt="Logo preview on shirt">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="assets/branding.svg#shirt"></use></svg>
+            <span>Your logo</span><img class="preview-logo" alt="">
           </div>
-          <span class="mockup-label">Shirt</span>
-        </div>
+          <div class="mockup-caption"><h2>Shirt</h2><span aria-hidden="true">↗</span></div>
+          <div class="mockup-price">View product</div>
+        </a>
+        <a class="mockup-area" href="product.html?slug=brass-ballpoint-pen">
+          <div class="mockup mockup-pen">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="assets/branding.svg#pen"></use></svg>
+            <span>Your logo</span><img class="preview-logo" alt="">
+          </div>
+          <div class="mockup-caption"><h2>Pen</h2><span aria-hidden="true">↗</span></div>
+          <div class="mockup-price">View product</div>
+        </a>
+        <a class="mockup-area" href="product.html?slug=glass-tower-trophy">
+          <div class="mockup mockup-trophy">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="assets/branding.svg#trophy"></use></svg>
+            <span>Your logo</span><img class="preview-logo" alt="">
+          </div>
+          <div class="mockup-caption"><h2>Trophy</h2><span aria-hidden="true">↗</span></div>
+          <div class="mockup-price">View product</div>
+        </a>
       </section>
-      <noscript>Enable JavaScript to preview your logo and request a quote.</noscript>
-      <div class="layout">
-        <section>
-          <h2 class="section-heading">Request a quote</h2>
-          <p class="muted">Upload a PNG or JPG to preview your logo on all four gifts. We’ll confirm the final artwork and pricing with you.</p>
-        </section>
-        <form id="quote-form" method="post" action="../api/quotes.php" class="card form-grid" enctype="multipart/form-data">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" maxlength="120" required>
-          </div>
-          <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-          </div>
-          <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" maxlength="160" required>
-          </div>
-          <div class="field">
-            <label for="quantity">Quantity</label>
-            <input id="quantity" name="quantity" type="number" min="1" max="1000000" value="100" required>
-          </div>
-          <div class="field">
-            <label for="product">Product</label>
-            <input id="product" name="product" value="Custom branded gift set" maxlength="200" required>
-          </div>
-          <div class="field">
-            <label for="logo">Logo <span class="muted">(PNG or JPG, up to 2 MB)</span></label>
-            <input id="logo" name="logo" type="file" accept="image/png,image/jpeg">
-          </div>
-          <div class="field full">
-            <label for="message">Message <span class="muted">(optional)</span></label>
-            <textarea id="message" name="message" maxlength="3000" placeholder="Tell us about your event, preferred colours or timeline."></textarea>
-          </div>
-          <div class="field full">
-            <button type="submit" disabled>Send quote request</button>
-          </div>
-        </form>
-      </div>
     </main>
     <div id="site-footer"></div>
   </body>

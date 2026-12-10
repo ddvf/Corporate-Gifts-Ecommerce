@@ -41,7 +41,7 @@ export async function openTeamPage(link) {
 
 export function addToCartForm(product, cardQuantity, selectedOptions) {
   if (product.price === null) {
-    return el('a', { class: 'btn buy-button', href: 'product.html?slug=' + encodeURIComponent(product.slug) + '#request-quote', text: 'Request a quote' });
+    return el('span', { class: 'muted', text: 'Currently unavailable' });
   }
   const quantity = el('input', {
     type: 'number', name: 'quantity', min: minimumQuantity, max: 65535, step: 1, required: true,
