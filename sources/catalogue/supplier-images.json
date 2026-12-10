@@ -355,8 +355,9 @@
       "page": 32,
       "model": "WM3-BLK",
       "xref": 2193,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p032-2193.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p032-2193.webp",
+      "reference": "WM3-BLK detail views and profile on page 32, with lighting off"
     },
     "qf-mps-08": {
       "page": 33,
@@ -2699,8 +2700,9 @@
       "page": 133,
       "model": "151",
       "xref": 11860,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p133-11860.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p133-11860.webp",
+      "reference": "upright black travel mug with lid on page 133"
     },
     "qf-tm-016": {
       "page": 133,
@@ -2770,8 +2772,9 @@
       "page": 137,
       "model": "167-BK-M",
       "xref": 12043,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p137-12043.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p137-12043.webp",
+      "reference": "cold-state black mug with white interior on page 137"
     },
     "qf-147-d": {
       "page": 137,
@@ -2833,8 +2836,9 @@
       "page": 139,
       "model": "168",
       "xref": 12232,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p139-12232.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p139-12232.webp",
+      "reference": "white mug with green handle and interior on page 139"
     },
     "qf-146n": {
       "page": 139,
@@ -2862,8 +2866,9 @@
       "page": 140,
       "model": "MU-CE187-WHT",
       "xref": 12278,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p140-12278.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p140-12278.webp",
+      "reference": "upper cup and saucer on page 140"
     },
     "qf-mu-ce188-wht": {
       "page": 140,
