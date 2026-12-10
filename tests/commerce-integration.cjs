@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const { chromium } = require('playwright');
 
-// This suite creates a customer, an order, a review, order artwork and a newsletter signup in the test database.
+// This suite creates a customer, a quote with a logo, an order, a review, order artwork and a newsletter signup in the test database.
 const root = process.env.SHOP_BASE_URL?.replace(/\/$/, '');
 if (!root) throw new Error('Set SHOP_BASE_URL to a storefront using a disposable seeded database.');
 
@@ -14,14 +14,34 @@ async function run() {
     page.on('pageerror', e => errors.push(e.message));
     const email = `integration-${Date.now()}@example.invalid`;
     await page.goto(`${root}/site/custom-branding.html`);
-    const logo = page.locator('#logo');
+    const logo = page.locator('#quote-form #logo');
+    const removeLogo = page.getByRole('button', {name:'Remove logo', includeHidden:true});
+    assert(await page.locator('#remove-logo').isHidden());
+    assert(await page.locator('.branding-grid').evaluate(grid => grid.getBoundingClientRect().bottom <= document.querySelector('#quote-form').getBoundingClientRect().top));
     const png = { name: 'sample.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAIAAABsw6g0AAAAG0lEQVR4nGMUCXBjoAZgooopDKMGEQMGX2ADAJbhALrNLP3mAAAAAElFTkSuQmCC', 'base64') };
     await logo.setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('invalid') });
     await page.getByText(/Choose a valid PNG/).waitFor();
+    assert(await page.locator('#remove-logo').isHidden());
+    await page.getByRole('button', {name:'Discard invalid file'}).click();
+    assert(await logo.evaluate(input => input.validity.valid));
     await logo.setInputFiles(png);
     await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
     await page.reload();
     await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
+    await removeLogo.click();
+    assert(await page.locator('#remove-logo').isHidden());
+    assert.equal(await page.locator('.mockup.has-logo').count(), 0);
+    await logo.setInputFiles(png);
+    await removeLogo.waitFor();
+    const quote = page.locator('#quote-form');
+    await quote.getByLabel('Name', {exact:true}).fill('Test Shopper');
+    await quote.getByLabel('Work email').fill(email);
+    await quote.getByLabel('Company').fill('Test Company');
+    await quote.getByRole('button', {name:'Send quote request'}).click();
+    await page.locator('#status').getByText(/Quote request \d+ received/).waitFor();
+    assert(await page.locator('#remove-logo').isHidden());
+    await logo.setInputFiles(png);
+    await removeLogo.waitFor();
     await page.goto(`${root}/site/index.html`);
     const search = page.getByRole('combobox', { name: 'Search products', exact: true });
     await search.fill('Matte Steel Bottle');
@@ -142,7 +162,7 @@ async function run() {
     await signup.getByRole('button', { name: 'Subscribe' }).click();
     await signup.getByText('Thanks, you are subscribed.').waitFor();
     assert.deepEqual(errors, []);
-    console.log('Passed search, product zoom and reviews, bulk cart options, checkout with artwork and newsletter.');
+    console.log('Passed branding quotes with artwork, search, product zoom and reviews, bulk cart options, checkout with artwork and newsletter.');
   } finally {
     await browser.close();
   }

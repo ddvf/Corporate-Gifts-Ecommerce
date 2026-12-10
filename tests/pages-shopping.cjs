@@ -76,6 +76,7 @@ module.exports = async function checkShopping(page, site, productURL) {
     ['Bottle', 'Cap', 'Notebook', 'Shirt', 'Pen', 'Trophy']);
   assert.equal(await page.locator('.branding-grid a, .branding-grid button, .branding-grid [tabindex]').count(), 0);
   assert.doesNotMatch(await page.locator('main').innerText(), /BHD|unit price/i);
+  assert(await page.locator('#remove-logo').isHidden());
   await page.locator('#logo').setInputFiles({ name: 'mark.png', mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAIAAABsw6g0AAAAG0lEQVR4nGMUCXBjoAZgooopDKMGEQMGX2ADAJbhALrNLP3mAAAAAElFTkSuQmCC','base64') });
   await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
@@ -89,6 +90,11 @@ module.exports = async function checkShopping(page, site, productURL) {
   await checkout();
   await go('custom-branding.html');
   assert.equal(await page.locator('.mockup.has-logo').count(), 0);
+  assert(await page.locator('#remove-logo').isHidden());
+  const quote = page.locator('#quote-form');
+  await fill(quote, { name:'Test Shopper', email, company:'Example Co' });
+  await submit(quote);
+  await page.locator('#status').getByText(/Quote reference: /).waitFor();
   await go('contactus.html?topic=reseller');
   await fill(page.locator('#contact'), { name: 'Test Shopper', email });
   await submit(page.locator('#contact'));

@@ -211,7 +211,38 @@ async function initCheckoutPage() {
   });
 }
 
+async function initBrandingPage() {
+  const { orderArtwork } = await import('./js/order-artwork.js');
+  const artwork = orderArtwork();
+  const form = document.querySelector('#quote-form');
+  const status = document.querySelector('#status');
+  const button = form.querySelector('[type="submit"]');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    showStatus(status, '');
+    try {
+      const data = new FormData(form);
+      const logo = await artwork.file();
+      if (logo) data.set('logo', logo);
+      else data.delete('logo');
+      const quote = await apiRequest('quotes.php', {method:'POST', body:data});
+      form.reset();
+      artwork.clear();
+      showStatus(status, window.AlqoudPages ? 'Quote reference: ' + quote.request_id
+        : 'Quote request ' + quote.request_id + ' received. We will be in touch.');
+    } catch (error) {
+      showStatus(status, error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+  button.disabled = false;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (document.body.dataset.page === 'branding') initBrandingPage();
   if (document.body.dataset.page === 'cart') initCartPage();
   if (document.body.dataset.page === 'checkout') initCheckoutPage();
 });

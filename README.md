@@ -140,7 +140,7 @@ The quote endpoint accepts an optional `logo` upload. It validates the actual PN
 | `POST` | `api/contact.php` | Save `{ "name", "email", "phone", "message" }` |
 | `POST` | `api/newsletter.php` | Subscribe `{ "email" }`; repeated email submissions are idempotent |
 
-Checkout accepts JSON or multipart form data with an optional PNG or JPEG logo (up to 2 MB). PHP stores the logo privately in `order_artwork` with its order. Pages keeps the artwork local to the tab and the public export contains only catalogue data. The legacy quote endpoint accepts multipart form data. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
+Checkout accepts JSON or multipart form data with an optional PNG or JPEG logo (up to 2 MB). PHP stores the logo privately in `order_artwork` with its order. Pages keeps the artwork local to the tab and the public export contains only catalogue data. The Custom Branding form submits its quote request and optional logo as multipart form data. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
 
 ## GitHub Pages catalogue preview
 
@@ -174,7 +174,7 @@ pnpm test
 
 Use `pnpm run test:storefront` from `tests/` with `SHOP_BASE_URL` pointing to the seeded site with account pages. This checks the four forms while JavaScript loads, suggested gifts on every product, mobile product tabs and footer links.
 
-With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, order, review, order artwork and newsletter signup. It also checks that checkout waits for pending edits and rejects an outdated order summary.
+With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, quote with a logo, order, review, order artwork and newsletter signup. It also checks that checkout waits for pending edits and rejects an outdated order summary.
 
 The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
 

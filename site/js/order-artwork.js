@@ -17,6 +17,7 @@ export function orderArtwork() {
   const thumb = document.querySelector('#artwork-thumb');
   const selection = document.querySelector('#artwork-selection');
   const status = document.querySelector('#logo-status');
+  const discard = document.querySelector('#discard-file');
   let dataUrl = '';
   let pending = Promise.resolve();
   let sequence = 0;
@@ -28,6 +29,7 @@ export function orderArtwork() {
 
   function paint() {
     selection.hidden = !dataUrl;
+    discard.hidden = !invalid;
     const images = [thumb, ...document.querySelectorAll('.preview-logo')];
     for (const image of images) {
       if (dataUrl) image.src = dataUrl;
@@ -45,7 +47,7 @@ export function orderArtwork() {
     try { sessionStorage.removeItem(storageKey); } catch { /* Storage unavailable. */ }
     paint();
   }
-  input.addEventListener('change', () => {
+  function readSelection() {
     const file = input.files[0];
     clear();
     if (!file) return;
@@ -71,13 +73,16 @@ export function orderArtwork() {
       } catch {
         if (current !== sequence) return;
         invalid = true;
-        status.textContent = 'Choose a valid PNG or JPG file no larger than 2 MB, or remove the logo.';
+        status.textContent = 'Choose a valid PNG or JPG file no larger than 2 MB, or discard this file to continue.';
         input.setCustomValidity(status.textContent);
-        selection.hidden = false;
+        paint();
       }
     })();
-  });
+  }
+  input.addEventListener('change', readSelection);
+  if (input.files.length) readSelection();
   document.querySelector('#remove-logo').addEventListener('click', clear);
+  discard.addEventListener('click', clear);
   paint();
   return { clear, async file() {
     let selection;
