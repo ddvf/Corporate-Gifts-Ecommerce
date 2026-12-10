@@ -58,20 +58,32 @@ async function testProducts(page) {
   }
   assert.equal(products.length, meta.total);
   assert.ok(products.length >= 5);
+  const rendered = new Set();
   for (const product of products) {
     const { slug, category } = product;
-    await page.goto(root + '/site/product.html?slug=' + encodeURIComponent(slug));
-    const cards = page.locator('#related-grid [data-product-slug]');
-    await cards.first().waitFor();
-    const suggestions = await cards.evaluateAll(nodes => nodes.map(node => node.dataset.productSlug));
+    const detail = await page.request.get(root + '/api/product.php?slug=' + encodeURIComponent(slug));
+    assert.ok(detail.ok(), slug);
+    const { data } = await detail.json();
+    await detail.dispose();
+    assert.equal(data.slug, slug);
+    const suggestions = [...data.related, ...data.complementary].map(item => item.slug);
     assert.equal(suggestions.length, 4, slug);
     assert.equal(new Set([slug, ...suggestions]).size, 5, slug + ' repeated a product');
     assert.ok(suggestions.every(s => products.some(item => item.slug === s)), slug + ' unknown suggestion');
     const matches = products.filter(item => item.slug !== slug && item.category.slug === category.slug);
     assert.ok(suggestions.slice(0, matches.length).every(s => matches.some(item => item.slug === s)),
       slug + ' should prioritize the current category');
+    const layout = category.slug + (data.price === null ? '/quote' : '/cart');
+    if (!rendered.has(layout)) {
+      await page.goto(root + '/site/product.html?slug=' + encodeURIComponent(slug));
+      const cards = page.locator('#related-grid [data-product-slug]');
+      await cards.first().waitFor();
+      assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.productSlug)), suggestions, slug);
+      assert.equal(await page.locator('#cart-form').count(), data.price === null ? 0 : 1);
+      rendered.add(layout);
+    }
   }
-  return products.length;
+  return { products: products.length, layouts: rendered.size };
 }
 
 async function testLayout(page) {
@@ -107,10 +119,11 @@ async function run() {
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const count = await testProducts(page);
+    const { products, layouts } = await testProducts(page);
     await testLayout(page);
     assert.deepEqual(errors, []);
-    console.log('Passed four delayed forms, ' + count + ' product pages, six viewport widths and footer contacts.');
+    console.log('Passed four delayed forms, ' + products + ' product responses, ' + layouts
+      + ' category and pricing layouts, six viewport widths and footer contacts.');
   } finally {
     await browser.close();
   }
