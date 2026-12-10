@@ -117,6 +117,7 @@ dialog::backdrop { background:#0c2429a3; }.dialog-close { float:right; backgroun
 
 /* Category directory */
 .directory { background:var(--paper); padding-bottom:clamp(36px,5vw,76px); }
+.directory.showing-products { padding-bottom:0; }
 .directory-banner,.journal-hero { background:var(--deep); color:white; padding-block:clamp(36px,5vw,72px); }
 .directory-intro { text-align:left; }
 .directory-intro h1,.journal-hero h1 { font-size:var(--fs-hero); margin-bottom:var(--s2); }

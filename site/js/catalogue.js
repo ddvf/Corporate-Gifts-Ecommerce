@@ -11,20 +11,30 @@ const categoryLabels = {
   'travel-gear-and-bags': 'Travel & bags', 'thematic-and-seasonal-gifts': 'Seasonal gifts',
   'safety-gear-and-utility-tools': 'Safety & tools', 'active-lifestyle-and-sports-gear': 'Active lifestyle'
 };
-let directoryMembers, directoryLoading = false, picked = '', expandedChips = false;
+let directoryMembers, directoryLoading = false, expandedChips = false;
 const compactDirectory = matchMedia('(max-width: 700px)');
-compactDirectory.addEventListener('change', () => { if (directoryMembers && !resultsMode()) renderDirectory(); });
+compactDirectory.addEventListener('change', () => { if (!isCategoryPage && categories.length) renderCategoryChips(); });
 function resultsMode() {
   return isCategoryPage || location.hash === '#catalogue' || new URLSearchParams(location.search).size > 0;
 }
 let displayedURL;
-function updateView() {
+function updateView(scroll = false) {
   displayedURL = location.href;
   const listing = resultsMode();
-  if ($('#directory')) $('#directory').hidden = listing;
-  $('#catalogue').hidden = !listing;
+  const catalogue = $('#catalogue');
+  const openingResults = listing && catalogue.hidden;
+  if (!isCategoryPage) {
+    const directory = $('#directory');
+    directory.hidden = false;
+    directory.classList.toggle('showing-products', listing);
+    $('.directory-body', directory).hidden = listing;
+    $('.directory-search', directory).hidden = listing;
+    renderCategoryChips();
+  }
+  catalogue.hidden = !listing;
   if (listing) {
     renderResults();
+    if (scroll || (openingResults && location.hash === '#catalogue')) catalogue.scrollIntoView();
   } else {
     if (sidebar.classList.contains('is-open')) {
       closeFilters();
@@ -58,8 +68,7 @@ function setState(changes, { replace = false, scroll = false } = {}) {
     return;
   }
   history[replace ? 'replaceState' : 'pushState']({}, '', `${location.pathname}${query}${scroll || !isCategoryPage ? '#catalogue' : location.hash}`);
-  updateView();
-  if (scroll) $('#catalogue').scrollIntoView();
+  updateView(scroll);
 }
 function clearFilters() {
   const category = isCategoryPage ? selectedCategory(readState())?.slug : '';
@@ -115,34 +124,36 @@ async function loadDirectory() {
   } finally { directoryLoading = false; grid.setAttribute('aria-busy', 'false'); }
 }
 
-function renderDirectory() {
-  if (!directoryMembers) return;
-  const term = $('#collection-search').value.trim().toLocaleLowerCase();
+function renderCategoryChips() {
   const pills = $('#category-jumps');
+  const active = selectedCategory(readState());
   function pill(label, slug) {
     const item = button(label, () => {
-      picked = slug;
-      renderDirectory();
-      Array.from(pills.children).find(child => child.getAttribute('aria-pressed') === 'true')?.focus();
+      setState({ category: slug, search: '', new: false, page: 1 }, { scroll: true });
+      $('#catalogue-heading').focus({ preventScroll: true });
     }, 'category-pill');
-    item.setAttribute('aria-pressed', String(picked === slug));
+    item.setAttribute('aria-pressed', String((active?.slug || '') === slug));
     return item;
   }
   const limit = compactDirectory.matches ? 3 : 6;
   const visible = expandedChips ? categories : categories.slice(0, limit);
+  if (active && !visible.includes(active)) visible.push(active);
   pills.replaceChildren(pill('All', ''), ...visible.map(c => pill(categoryLabels[c.slug] || c.name, c.slug)));
   if (categories.length > limit) {
     const more = button(expandedChips ? 'Fewer categories' : 'More categories', () => {
       expandedChips = !expandedChips;
-      if (!expandedChips && !categories.slice(0, limit).some(c => c.slug === picked)) picked = '';
-      renderDirectory();
+      renderCategoryChips();
       pills.lastElementChild.focus();
     }, 'category-more');
     more.setAttribute('aria-expanded', String(expandedChips)); pills.append(more);
   }
+}
+
+function renderDirectory() {
+  if (!directoryMembers) return;
+  const term = $('#collection-search').value.trim().toLocaleLowerCase();
   const cards = [];
   for (const category of categories) {
-    if (picked && category.slug !== picked) continue;
     const members = directoryMembers.get(category.slug) || [];
     const title = categoryLabels[category.slug] || category.name;
     const categoryMatch = (title + ' ' + category.name).toLowerCase().includes(term);
@@ -211,8 +222,8 @@ $('#category-search').addEventListener('input', e => {
   $$('.filter-option', $('#category-options')).forEach(label => { label.hidden = !label.textContent.toLowerCase().includes(value); });
   $('#category-no-match').hidden = $$('.filter-option', $('#category-options')).some(label => !label.hidden);
 });
-$('#collection-search')?.addEventListener('input', () => { picked = ''; renderDirectory(); });
-$('#reset-directory')?.addEventListener('click', () => { $('#collection-search').value = ''; picked = ''; renderDirectory(); $('#collection-search').focus(); });
+$('#collection-search')?.addEventListener('input', renderDirectory);
+$('#reset-directory')?.addEventListener('click', () => { $('#collection-search').value = ''; renderDirectory(); $('#collection-search').focus(); });
 const sidebar = $('#filter-sidebar');
 function closeFilters() { sidebar.classList.remove('is-open'); $('#filter-overlay').hidden = true; document.body.classList.remove('filters-open'); $('#mobile-filters').setAttribute('aria-expanded', 'false'); filterReturnFocus?.focus(); }
 $('#mobile-filters').addEventListener('click', e => { filterReturnFocus = e.currentTarget; sidebar.classList.add('is-open'); $('#filter-overlay').hidden = false; document.body.classList.add('filters-open'); e.currentTarget.setAttribute('aria-expanded', 'true'); $('#close-filters').focus(); });
