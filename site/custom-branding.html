@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/commerce.css">
     <script defer src="js/header.js"></script>
     <script type="module" src="js/shell.js"></script>
-    <script type="module" src="js/branding.js"></script>
+    <script src="site.js" defer></script>
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script src="js/pages-catalogue.js"></script>
 </head>
@@ -21,13 +21,6 @@
       <span class="eyebrow">Made yours</span>
       <h1 class="page-title">Put your mark on it.</h1>
       <p class="lede">See how your logo looks on six gifts.</p>
-      <div class="field artwork-field">
-          <label for="logo">Order logo <span class="muted">(optional)</span></label>
-          <input id="logo" type="file" accept="image/png,image/jpeg" aria-describedby="logo-help">
-          <small class="muted" id="logo-help">PNG or JPG, up to 2 MB. Your logo carries through to checkout in this tab.</small>
-          <div id="artwork-selection" hidden><img id="artwork-thumb" alt="Selected order logo"><button type="button" id="remove-logo" class="text-button">Remove logo</button></div>
-          <span id="logo-status" role="status"></span>
-        </div>
       <section class="branding-grid" aria-label="Logo previews">
         <figure class="mockup-area">
           <div class="mockup mockup-bottle">
@@ -72,6 +65,50 @@
           <figcaption>Trophy</figcaption>
         </figure>
       </section>
+      <noscript>Enable JavaScript to preview your logo and request a quote.</noscript>
+      <div class="layout">
+        <section>
+          <h2 class="section-heading">Request a quote</h2>
+          <p class="muted">Upload a PNG or JPG to preview your logo on all six gifts. We’ll confirm the final artwork and pricing with you.</p>
+        </section>
+        <form id="quote-form" method="post" action="../api/quotes.php" class="card form-grid" enctype="multipart/form-data">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" maxlength="160" required>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="1000000" value="100" required>
+          </div>
+          <div class="field">
+            <label for="product">Product</label>
+            <input id="product" name="product" value="Custom branded gift set" maxlength="200" required>
+          </div>
+          <div class="field artwork-field">
+            <label for="logo">Logo <span class="muted">(PNG or JPG, up to 2 MB)</span></label>
+            <input id="logo" name="logo" type="file" accept="image/png,image/jpeg" aria-describedby="logo-status">
+            <div id="artwork-selection" hidden><img id="artwork-thumb" alt="Selected logo"><button type="button" id="remove-logo" class="text-button">Remove logo</button></div>
+            <span id="logo-status" role="status"></span>
+            <button id="discard-file" class="text-button" type="button" hidden>Discard invalid file</button>
+          </div>
+          <div class="field full">
+            <label for="message">Message <span class="muted">(optional)</span></label>
+            <textarea id="message" name="message" maxlength="3000" placeholder="Tell us about your event, preferred colours or timeline."></textarea>
+          </div>
+          <div class="field full">
+            <div id="status" class="notice status" role="status" hidden></div>
+            <button type="submit" disabled>Send quote request</button>
+          </div>
+        </form>
+      </div>
     </main>
     <div id="site-footer"></div>
   </body>
