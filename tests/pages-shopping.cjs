@@ -72,12 +72,17 @@ module.exports = async function checkShopping(page, site, productURL) {
   await page.getByRole('tab', { name: 'Reviews' }).click();
   await page.locator('.review-list').getByText('Review written in a browser test.').waitFor();
   await go('custom-branding.html');
-  await page.waitForFunction(() => [...document.querySelectorAll('.mockup-price')].filter(p => /BHD/.test(p.textContent)).length === 6);
+  assert.deepEqual(await page.locator('.branding-grid figcaption').allTextContents(),
+    ['Bottle', 'Cap', 'Notebook', 'Shirt', 'Pen', 'Trophy']);
+  assert.equal(await page.locator('.branding-grid a, .branding-grid button, .branding-grid [tabindex]').count(), 0);
+  assert.doesNotMatch(await page.locator('main').innerText(), /BHD|unit price/i);
   await page.locator('#logo').setInputFiles({ name: 'mark.png', mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAIAAABsw6g0AAAAG0lEQVR4nGMUCXBjoAZgooopDKMGEQMGX2ADAJbhALrNLP3mAAAAAElFTkSuQmCC','base64') });
   await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
-  await page.locator('.mockup-area').filter({hasText: 'Trophy'}).click();
+  await go('all-products.html?search=Glass+Tower+Trophy#catalogue');
+  await page.getByRole('link', {name: 'Glass Tower Trophy', exact: true}).last().click();
   await page.locator('#product-title').getByText('Glass Tower Trophy').waitFor();
+  assert.match(await page.locator('#product-price').innerText(), /24\.000/);
   await submit(page.locator('#cart-form'));
   await page.locator('.cart-line').waitFor();
   assert.match(await page.locator('#subtotal').innerText(), /1200\.000/);
