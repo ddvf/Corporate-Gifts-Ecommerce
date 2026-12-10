@@ -34,11 +34,17 @@ export function imageManifest() {
     return r.json();
   }).catch(() => ({}));
 }
+export function cataloguePreview(src) {
+  if (!/^assets\/(?:supplier\/p\d+-\d+|retail\/alg-\d{3})\.webp$/.test(src)) return;
+  const base = src.slice(0, -5);
+  return {
+    src: base + '-320.webp', width: 320, height: 320,
+    srcset: base + '-320.webp 320w, ' + base + '-640.webp 640w, ' + src + ' 1200w'
+  };
+}
 export function imageNode(src, alt, className = '', eager = false, responsive) {
   const full = safeImage(src);
-  const supplierThumb = responsive && /^assets\/supplier\/p[0-9]+-[0-9]+\.webp$/.test(src)
-    ? src.replace(/\.webp$/, '-320.webp') : null;
-  const preview = responsive?.preview || (supplierThumb && { src: supplierThumb });
+  const preview = responsive && (responsive.preview || cataloguePreview(src));
   const image = el('img', { alt, class: className, loading: eager ? 'eager' : 'lazy', decoding: 'async',
     width: preview?.width, height: preview?.height, sizes: preview && responsive.sizes,
     srcset: preview?.srcset, src: preview ? safeImage(preview.src) : full });
