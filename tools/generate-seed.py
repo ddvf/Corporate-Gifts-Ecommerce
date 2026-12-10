@@ -405,6 +405,7 @@ text += "\n" + (seed_path.parent / "migrations/003_catalogue.sql").read_text(enc
 text += "\n" + (seed_path.parent / "migrations/004_catalogue_photos.sql").read_text(encoding="utf-8")
 text += "\n" + (seed_path.parent / "migrations/005_catalogue_prices.sql").read_text(encoding="utf-8")
 text += "\n" + (seed_path.parent / "migrations/007_house_catalogue.sql").read_text(encoding="utf-8")
+text += "\n" + (seed_path.parent / "migrations/008_clip_on_work_light.sql").read_text(encoding="utf-8")
 seed_path.write_text(text, encoding="utf-8")
 print(f"products={len(products)} categories={len(categories)} brands={len(brands)} posts={len(posts)} bytes={len(text.encode('utf-8'))}")
 from collections import Counter

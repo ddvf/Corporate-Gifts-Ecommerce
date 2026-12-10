@@ -59,6 +59,24 @@ function cart(state) {
   return { items, subtotal: (total / 1000).toFixed(3), item_count: count, version: String(state.version) };
 }
 
+// A saved cart can outlive a catalogue update. Check its own product pages
+// so that opening the home page never needs the full catalogue index.
+async function removeRetiredLines(state, file) {
+  const available = await Promise.all(state.lines.map(async line => {
+    try {
+      const product = await file('products/' + encodeURIComponent(line.slug) + '.json');
+      return product.id === line.product_id && product.sku === line.sku && product.price !== null;
+    } catch (error) {
+      if (error.status === 404) return false;
+      throw error;
+    }
+  }));
+  if (available.every(Boolean)) return;
+  state.lines = state.lines.filter((_, index) => available[index]);
+  state.version++;
+  sessionStorage.setItem(storageKey, JSON.stringify(state));
+}
+
 async function editCart(state, method, data, file) {
   if (method === 'GET') return cart(state);
   const id = Number(data.product_id);
@@ -141,6 +159,9 @@ async function processRequest(path, options, file) {
   requireValue(methods[name]?.includes(method), 'This action is unavailable.', 405);
   const data = options.body instanceof FormData ? Object.fromEntries(options.body) : JSON.parse(options.body || '{}');
   const state = readState();
+  if (state.lines.length && (name === 'cart.php' || (name === 'orders.php' && method === 'POST'))) {
+    await removeRetiredLines(state, file);
+  }
   let result, message = 'OK';
   switch (name) {
     case 'cart.php': result = await editCart(state, method, data, file); break;

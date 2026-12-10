@@ -16,6 +16,32 @@ module.exports = async function checkShopping(page, site, productURL) {
     return (await page.locator('#checkout-summary').innerText()).match(/DEMO-[A-F0-9]+/)[0];
   }
 
+  // Simulate a tab with an item from an earlier version of the catalogue.
+  const retired = await page.evaluate(async () => {
+    const { respond } = await import('./js/pages-demo.js');
+    const key = 'alqoud-gifts:pages:v1';
+    const saved = sessionStorage.getItem(key);
+    try {
+      const active = { product_id: 2, sku: 'CURRENT', slug: 'current', price: '3.200', quantity: 50 };
+      sessionStorage.setItem(key, JSON.stringify({ version: 1, lines: [
+        { ...active, product_id: 1, sku: 'RETIRED', slug: 'retired' }, active
+      ], orders: [] }));
+      const file = async path => {
+        if (path === 'products/current.json') return { id: 2, sku: active.sku, price: active.price };
+        throw Object.assign(new Error('Unavailable'), { status: 404 });
+      };
+      const order = await respond('orders.php', { method: 'POST', body: JSON.stringify({
+        name: 'Test Visitor', phone: '5550100', address: 'Example Street', cart_version: '1'
+      }) }, file);
+      const { data } = await (await respond('cart.php', {}, file)).json();
+      return [order.status, data.version, data.subtotal, data.items.map(item => item.sku)];
+    } finally {
+      if (saved === null) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, saved);
+    }
+  });
+  assert.deepEqual(retired, [409, '2', '160.000', ['CURRENT']]);
+
   await go('all-products.html#catalogue');
   const card = page.locator('.product-card').first();
   await card.locator('.quick-view').click();
