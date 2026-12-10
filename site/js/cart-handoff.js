@@ -40,6 +40,9 @@ export async function openTeamPage(link) {
 }
 
 export function addToCartForm(product, cardQuantity, selectedOptions) {
+  if (product.price === null) {
+    return el('a', { class: 'btn buy-button', href: 'product.html?slug=' + encodeURIComponent(product.slug) + '#request-quote', text: 'Request a quote' });
+  }
   const quantity = el('input', {
     type: 'number', name: 'quantity', min: minimumQuantity, max: 65535, step: 1, required: true,
     inputmode: 'numeric', value: cardQuantity?.validity.valid ? cardQuantity.value : minimumQuantity,

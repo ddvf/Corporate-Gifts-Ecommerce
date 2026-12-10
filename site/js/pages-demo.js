@@ -78,6 +78,7 @@ async function editCart(state, method, data, file) {
     } else {
       const item = (await file('products.json')).find(product => product.id === id);
       requireValue(item, 'Product not found.', 404);
+      requireValue(item.price !== null, 'Request a quote for this product.', 422);
       const labels = [];
       if (ids.length) {
         const detail = await file('products/' + item.slug + '.json');

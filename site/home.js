@@ -47,20 +47,6 @@ populate('new', 'New arrivals', 'Just added to the shop.', api('products.php', {
   renderCards(grid, products.map(p => ({ title: p.name, image: p.image, subtitle: money(p.price, p.currency),
     href: route(productPage, { slug: p.slug }) }))));
 
-populate('brand', 'Top brands', 'Brands we work with.', api('brands.php'), (grid, brands) => {
-  for (const brand of brands) {
-    const link = el('a', { class: 'brand', href: route('all-products.html', { brand: brand.slug }) });
-    if (brand.logo) {
-      const image = el('img', { src: brand.logo, alt: brand.name, loading: 'lazy' });
-      image.addEventListener('error', () => { link.textContent = brand.name; }, { once: true });
-      link.append(image);
-    } else {
-      link.textContent = brand.name;
-    }
-    grid.append(link);
-  }
-});
-
 $('#sub-form').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget;

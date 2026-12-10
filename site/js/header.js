@@ -112,7 +112,6 @@
   const NAV = [
     { href: 'index.html', text: 'Home', pages: ['index.html', ''] },
     { href: 'all-products.html', text: 'All Products', pages: ['all-products.html', 'category.html', 'product.html'] },
-    { href: 'index.html#brands', text: 'Top Brands', pages: [] },
     { mega: true, text: 'Reseller Portal', pages: ['dealer-portal.html'] },
     { href: 'blog.html', text: 'Blog', pages: ['blog.html', 'blog-post.html'] },
     { href: 'custom-branding.html', text: 'Custom Branding', pages: ['custom-branding.html'] }
@@ -142,10 +141,6 @@
 
   function megaPanelMarkup(idPrefix) {
     return `
-      <div class="sh-mega__col">
-        <h3 class="sh-mega__title" id="${idPrefix}-brands-title">Our brands</h3>
-        <ul class="sh-mega__brands" data-brand-list aria-labelledby="${idPrefix}-brands-title"><li class="sh-muted">Loading brands…</li></ul>
-      </div>
       <div class="sh-mega__col">
         <h3 class="sh-mega__title">Resources</h3>
         <ul class="sh-mega__list">
@@ -177,8 +172,6 @@
         return `<li>
           <button class="sh-drawer__link sh-drawer__group-toggle" type="button" aria-expanded="false" aria-controls="sh-drawer-group">${esc(item.text)}${ICONS.chevron}</button>
           <div class="sh-drawer__group" id="sh-drawer-group" hidden>
-            <p class="sh-drawer__subtitle">Our brands</p>
-            <ul data-brand-list><li class="sh-muted">Loading brands…</li></ul>
             <p class="sh-drawer__subtitle">Resources</p>
             <ul>${RESELLER_LINKS.map(l => `<li>${link(l.href, l.text)}</li>`).join('')}</ul>
             <p class="sh-drawer__subtitle">For dealers</p>
@@ -270,7 +263,6 @@
           <h2 class="sh-footer__title">Quick links</h2>
           <ul class="sh-footer__links">
             <li>${link('all-products.html', 'All Products')}</li>
-            <li>${link('index.html#brands', 'Top Brands')}</li>
             <li>${link('custom-branding.html', 'Custom Branding')}</li>
             <li>${link('blog.html', 'Blog')}</li>
             <li>${link('dealer-portal.html', 'Reseller Portal')}</li>
@@ -333,17 +325,6 @@
     const cart = document.querySelector('.sh-cart');
     if (cart) cart.setAttribute('aria-label', 'Cart, ' + count + (count === 1 ? ' item' : ' items'));
     return count;
-  }
-
-  /* ===== Brands and categories ===== */
-  async function loadBrands() {
-    const brands = await getWithFallback('brands.php', 'brands');
-    document.querySelectorAll('[data-brand-list]').forEach(list => {
-      const items = (Array.isArray(brands) ? brands : []).map(brand =>
-        el('li', {}, el('a', { href: 'all-products.html?brand=' + encodeURIComponent(brand.slug), text: brand.name })));
-      list.replaceChildren(...(items.length ? items : [el('li', { class: 'sh-muted', text: 'Brands coming soon.' })]));
-      list.append(el('li', {}, el('a', { class: 'sh-mega__all', href: 'index.html#brands', text: 'See all brands' })));
-    });
   }
 
   async function loadCategories() {
@@ -589,7 +570,7 @@
       setOpen(true, drawer.querySelector('input[type="search"]'));
     });
     root.querySelectorAll('[data-drawer-close]').forEach(n => n.addEventListener('click', () => setOpen(false)));
-    /* Following a link closes the drawer (needed for same-page links such as Top Brands on the home page). */
+    /* Following a link closes the drawer (needed for same-page links within the home page). */
     drawer.addEventListener('click', event => {
       const a = event.target.closest('a[href]');
       if (a && !a.matches('.sh-drawer__head .sh-logo')) setOpen(false);
@@ -726,7 +707,6 @@
     const safely = (name, task) => task().catch(error => console.warn('[SiteHeader] ' + name + ' failed:', error));
     if (headerRoot) {
       safely('cart count', refreshCartCount);
-      safely('brands', loadBrands);
     }
     if (footerRoot) safely('categories', loadCategories);
   }

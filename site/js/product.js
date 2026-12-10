@@ -205,14 +205,26 @@ function renderProduct(product) {
   document.getElementById("product-breadcrumb-name").textContent = product.name;
   document.getElementById("product-title").textContent = product.name;
   document.getElementById("product-price").textContent =
-    Number(product.price).toFixed(3) + " " + product.currency;
+    product.price === null ? "Price on request" : Number(product.price).toFixed(3) + " " + product.currency;
   document.getElementById("product-summary").textContent =
     product.short_description;
 
   const options = renderOptions(product);
   renderGallery(product);
-  setupCart(product, options);
+  if (product.price === null) {
+    document.getElementById("cart-form").remove();
+  } else {
+    setupCart(product, options);
+  }
   setupQuote(product);
+  if (location.hash === "#request-quote") document.getElementById("quote-open").click();
+  const sourcePage = product.specification_items.find(item => item.label === "Catalogue page");
+  if (sourcePage && /^[1-9][0-9]*$/.test(sourcePage.value)) {
+    document.getElementById("product-summary").after(el("a", {
+      href: "assets/alqoud-gifts-catalogue.pdf#page=" + sourcePage.value,
+      target: "_blank", rel: "noopener noreferrer", text: "View in the catalogue"
+    }));
+  }
 
   document.getElementById("product-page").hidden = false;
   document.title = product.name + " | Alqoud Gifts";

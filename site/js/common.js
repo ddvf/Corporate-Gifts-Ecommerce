@@ -36,7 +36,9 @@ export function imageManifest() {
 }
 export function imageNode(src, alt, className = '', eager = false, responsive) {
   const full = safeImage(src);
-  const preview = responsive?.preview;
+  const supplierThumb = responsive && /^assets\/supplier\/p[0-9]+-[0-9]+\.webp$/.test(src)
+    ? src.replace(/\.webp$/, '-320.webp') : null;
+  const preview = responsive?.preview || (supplierThumb && { src: supplierThumb });
   const image = el('img', { alt, class: className, loading: eager ? 'eager' : 'lazy', decoding: 'async',
     width: preview?.width, height: preview?.height, sizes: preview && responsive.sizes,
     srcset: preview?.srcset, src: preview ? safeImage(preview.src) : full });
@@ -94,6 +96,7 @@ export function dateLabel(value) {
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 export function money(value, currency = 'BHD') {
+  if (value == null) return 'Price on request';
   return `${currency} ${Number(value).toLocaleString('en-BH', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}`;
 }
 export function openModal(dialog, opener) {

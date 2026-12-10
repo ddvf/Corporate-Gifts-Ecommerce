@@ -3,7 +3,7 @@ import { ProductCard, showProductPreview } from './product-card.js';
 
 const isCategoryPage = document.body.dataset.page === 'category';
 const grid = $('#product-grid');
-let categories = [], brands = [], images = {}, request, filterReturnFocus;
+let categories = [], images = {}, request, filterReturnFocus;
 const categoryLabels = {
   'eco-friendly-and-sustainable-gifts': 'Eco-friendly gifts', 'drinkware-and-tableware': 'Drinkware & tableware',
   'office-essentials-and-writing-instruments': 'Office & writing', 'apparel-and-headwear': 'Apparel & headwear',
@@ -39,7 +39,6 @@ function readState() {
   const params = new URLSearchParams(location.search);
   const page = Number(params.get('page') || 1);
   return { category: (isCategoryPage ? params.get('slug') : params.get('category')) || '',
-    brand: [...new Set([...(params.get('brand') || '').split(','), ...params.getAll('brand[]')].filter(Boolean))],
     search: (params.get('search') || '').slice(0, 100), sort: ['price_asc', 'price_desc', 'newest'].includes(params.get('sort')) ? params.get('sort') : 'newest',
     page: Number.isInteger(page) && page > 0 && page <= 10000 ? page : 1, new: params.get('new') === '1' };
 }
@@ -47,7 +46,6 @@ function setState(changes, { replace = false, scroll = false } = {}) {
   const state = { ...readState(), ...changes };
   const params = new URLSearchParams();
   if (state.category) params.set(isCategoryPage ? 'slug' : 'category', state.category);
-  if (state.brand.length) params.set('brand', state.brand.join(','));
   if (state.search) params.set('search', state.search);
   if (state.sort !== 'newest') params.set('sort', state.sort);
   if (state.new) params.set('new', '1');
@@ -65,14 +63,13 @@ function setState(changes, { replace = false, scroll = false } = {}) {
 }
 function clearFilters() {
   const category = isCategoryPage ? selectedCategory(readState())?.slug : '';
-  setState({ category: category || '', brand: [], search: '', sort: 'newest', page: 1, new: false });
+  setState({ category: category || '', search: '', sort: 'newest', page: 1, new: false });
 }
 function selectedCategory(state) { return categories.find(c => c.slug === state.category || String(c.id) === state.category); }
 function updateControls(state) {
   $('#product-search').value = state.search;
   $('#sort').value = state.sort;
   $$('[name="category"]').forEach(input => { input.checked = input.value === state.category || (selectedCategory(state)?.slug === input.value); });
-  $$('[name="brand"]').forEach(input => { input.checked = state.brand.includes(input.value); });
   const category = selectedCategory(state);
   const title = state.category ? category?.name || 'Collection not found' : 'All products';
   $('#catalogue-heading').textContent = title;
@@ -81,7 +78,6 @@ function updateControls(state) {
   const chips = [];
   const chip = (text, remove) => { const b = button(`${text} ×`, remove, 'filter-chip'); b.setAttribute('aria-label', `Remove ${text} filter`); chips.push(b); };
   if (state.category) chip(category?.name || state.category, () => setState({ category: '', page: 1 }));
-  state.brand.forEach(slug => chip(brands.find(b => b.slug === slug)?.name || slug, () => setState({ brand: state.brand.filter(b => b !== slug), page: 1 })));
   if (state.search) chip(`“${state.search}”`, () => setState({ search: '', page: 1 }));
   if (state.new) chip('New arrivals', () => setState({ new: false, page: 1 }));
   $('#active-filters').replaceChildren(...chips);
@@ -94,13 +90,11 @@ function buildFilters() {
   function option(name, value, text, count, type) {
     const input = el('input', { type, name, value });
     input.addEventListener('change', () => {
-      const state = readState();
-      setState({ [name]: name === 'category' ? input.value : input.checked ? [...new Set([...state.brand, input.value])] : state.brand.filter(v => v !== input.value), page: 1 });
+      setState({ category: input.value, page: 1 });
     });
     return el('label', { class: 'filter-option' }, input, el('span', { text }), el('small', { text: String(count) }));
   }
   categoryList.replaceChildren(option('category', '', 'All products', categories.reduce((n, c) => n + c.product_count, 0), 'radio'), ...categories.map(c => option('category', c.slug, c.name, c.product_count, 'radio')));
-  $('#brand-options').replaceChildren(...brands.map(b => option('brand', b.slug, b.name, b.product_count, 'checkbox')));
 }
 
 async function loadDirectory() {
@@ -108,16 +102,10 @@ async function loadDirectory() {
   const grid = $('#collection-grid');
   grid.setAttribute('aria-busy', 'true');
   try {
-    const products = [];
-    let page = 1, lastPage = 1;
-    do {
-      const batch = await api('products.php', { page, per_page: 48 });
-      products.push(...batch.data);
-      lastPage = batch.meta.total_pages;
-    } while (++page <= lastPage);
+    const { data: products } = await api('catalogue-directory.php');
     directoryMembers = new Map();
     for (const product of products) {
-      const key = product.category?.slug;
+      const key = product.category;
       if (!directoryMembers.has(key)) directoryMembers.set(key, []);
       directoryMembers.get(key).push(product);
     }
@@ -188,7 +176,6 @@ async function renderResults() {
   $('#pagination').replaceChildren(); $('#result-count').textContent = 'Finding your next great gift…';
   const params = { sort: state.sort, page: state.page, per_page: 12 };
   if (state.category) params.category = state.category;
-  if (state.brand.length) params.brand = state.brand.join(',');
   if (state.search) params.search = state.search;
   if (state.new) params.new = '1';
   try {
@@ -248,8 +235,8 @@ window.addEventListener('popstate', syncLocation);
 window.addEventListener('hashchange', syncLocation);
 async function initialise() {
   try {
-    const [cats, brandData, assets] = await Promise.all([api('categories.php'), api('brands.php'), imageManifest()]);
-    categories = cats.data; brands = brandData.data; images = assets;
+    const [cats, assets] = await Promise.all([api('categories.php'), imageManifest()]);
+    categories = cats.data; images = assets;
     buildFilters();
     updateView();
     const previewSlug = new URLSearchParams(location.search).get('preview');
