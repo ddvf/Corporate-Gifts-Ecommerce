@@ -102,10 +102,8 @@ async function checkProductRecovery(page) {
   await page.getByRole('tab', { name: 'Description' }).waitFor();
   assert.equal(await page.locator('#product-status').isVisible(), false);
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.locator('#quote-open').click();
-  const dialog = page.locator('#quote-dialog');
-  assert(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth), 'Quote form must fit the dialog');
-  await page.keyboard.press('Escape');
+  assert(await page.locator('#cart-form').isVisible());
+  assert.equal(await page.getByRole('button', {name: /request a quote/i}).count(), 0);
 }
 
 async function run() {

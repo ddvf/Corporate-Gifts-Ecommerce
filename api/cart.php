@@ -40,7 +40,7 @@ try {
         json_response(['success' => false, 'message' => 'Product not found.'], 404);
     }
     if ($product['price'] === null) {
-        json_response(['success' => false, 'message' => 'Request a quote for this product.'], 422);
+        json_response(['success' => false, 'message' => 'This product is currently unavailable.'], 422);
     }
     if ($method === 'PUT') {
         execute_statement($pdo, 'UPDATE cart_items SET quantity=? WHERE session_key=? AND product_id=? AND option_key=?', [$quantity, $sessionKey, $productId, $key]);

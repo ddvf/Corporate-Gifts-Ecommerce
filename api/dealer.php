@@ -16,8 +16,8 @@ account_request('GET', function (): void {
         json_response(['success' => true, 'data' => [
             'catalogues' => $catalogues,
             'faq' => [
-                ['question' => 'How do I request bulk pricing?', 'answer' => 'Use the contact form with the product names and quantities you need.'],
-                ['question' => 'Can I add my company logo?', 'answer' => 'Include your branding requirements and target delivery date in your request.'],
+                ['question' => 'Where can I see bulk prices?', 'answer' => 'Each product page shows the BHD unit price. Choose at least 50 units per item to order.'],
+                ['question' => 'Can I add my company logo?', 'answer' => 'Preview your logo on the Custom Branding page and attach a PNG or JPG to your order at checkout.'],
                 ['question' => 'How do I become a reseller?', 'answer' => 'Contact us with your company name and the products you plan to resell.'],
             ],
         ]]);

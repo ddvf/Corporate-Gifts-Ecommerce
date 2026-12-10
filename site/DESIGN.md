@@ -44,7 +44,7 @@ One page that sets the look of the whole site. The values live as CSS variables 
 - **Footer**: dark background, four columns
 
 ## Home page structure
-Hero, intro with image carousel, offer banner, top categories, new arrivals, behind the scenes, request a quote, footer.
+Hero, intro with image carousel, offer banner, top categories, new arrivals, behind the scenes, custom branding, footer.
 
 ## Breakpoints
 - 1024px: grids go to 3 columns

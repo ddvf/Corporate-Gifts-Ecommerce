@@ -60,10 +60,10 @@ async function run() {
     await page.locator('#related-grid a').first().waitFor();
     assert(await page.locator('#cart-form [type=submit]').isEnabled());
 
-    await page.goto(site + 'product.html?slug=qf-ju-wcp-br#request-quote');
-    await page.locator('#quote-dialog[open]').waitFor();
-    assert.equal(await page.locator('#cart-form').count(), 0);
-    await page.keyboard.press('Escape');
+    await page.goto(site + 'product.html?slug=qf-ju-wcp-br');
+    await page.locator('#product-title').getByText(/JU-WCP-BR/).waitFor();
+    assert(await page.locator('#cart-form').isVisible());
+    assert.match(await page.locator('#product-price').innerText(), /5\.500/);
 
     await page.goto(site + 'all-products.html');
     await page.locator('.directory-card').first().waitFor();

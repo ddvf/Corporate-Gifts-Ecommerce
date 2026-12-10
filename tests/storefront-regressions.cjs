@@ -73,13 +73,14 @@ async function testProducts(page) {
     const matches = products.filter(item => item.slug !== slug && item.category.slug === category.slug);
     assert.ok(suggestions.slice(0, matches.length).every(s => matches.some(item => item.slug === s)),
       slug + ' should prioritize the current category');
-    const layout = category.slug + (data.price === null ? '/quote' : '/cart');
+    assert(Number(data.price) > 0, slug + ' must have a positive unit price');
+    const layout = category.slug;
     if (!rendered.has(layout)) {
       await page.goto(root + '/site/product.html?slug=' + encodeURIComponent(slug));
       const cards = page.locator('#related-grid [data-product-slug]');
       await cards.first().waitFor();
       assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.productSlug)), suggestions, slug);
-      assert.equal(await page.locator('#cart-form').count(), data.price === null ? 0 : 1);
+      assert.equal(await page.locator('#cart-form').count(), 1);
       rendered.add(layout);
     }
   }
@@ -113,7 +114,6 @@ async function run() {
       ['login.html', 'register', 'register', 'js/account-pages.js'],
       ['login.html', 'sign-in', 'login', 'js/account-pages.js'],
       ['contactus.html', 'contact', 'contact', 'js/account-pages.js'],
-      ['custom-branding.html', 'quote-form', 'quotes', 'site.js'],
     ]) await testForm(browser, ...form);
     const page = await browser.newPage({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
     page.setDefaultTimeout(8000);
@@ -122,7 +122,7 @@ async function run() {
     const { products, layouts } = await testProducts(page);
     await testLayout(page);
     assert.deepEqual(errors, []);
-    console.log('Passed four delayed forms, ' + products + ' product responses, ' + layouts
+    console.log('Passed three delayed forms, ' + products + ' product responses, ' + layouts
       + ' category and pricing layouts, six viewport widths and footer contacts.');
   } finally {
     await browser.close();

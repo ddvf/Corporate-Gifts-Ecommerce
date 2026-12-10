@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const { chromium } = require('playwright');
 
-// This suite creates a customer, an order, a review, a quote and a newsletter signup in the test database.
+// This suite creates a customer, an order, a review, order artwork and a newsletter signup in the test database.
 const root = process.env.SHOP_BASE_URL?.replace(/\/$/, '');
 if (!root) throw new Error('Set SHOP_BASE_URL to a storefront using a disposable seeded database.');
 
@@ -13,6 +13,15 @@ async function run() {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const email = `integration-${Date.now()}@example.invalid`;
+    await page.goto(`${root}/site/custom-branding.html`);
+    const logo = page.locator('#logo');
+    const png = { name: 'sample.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAIAAABsw6g0AAAAG0lEQVR4nGMUCXBjoAZgooopDKMGEQMGX2ADAJbhALrNLP3mAAAAAElFTkSuQmCC', 'base64') };
+    await logo.setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('invalid') });
+    await page.getByText(/Choose a valid PNG/).waitFor();
+    await logo.setInputFiles(png);
+    await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
+    await page.reload();
+    await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
     await page.goto(`${root}/site/index.html`);
     const search = page.getByRole('combobox', { name: 'Search products', exact: true });
     await search.fill('Matte Steel Bottle');
@@ -113,6 +122,7 @@ async function run() {
       data: { product_id: product.id, quantity: 1500, option_ids: line.option_ids }
     });
     assert.equal(change.status(), 200);
+    assert(await page.locator('#artwork-thumb').isVisible());
     const place = page.getByRole('button', { name: /Place order/ });
     const conflict = page.waitForResponse('**/api/orders.php');
     await place.click();
@@ -127,30 +137,12 @@ async function run() {
     await page.getByText('Your cart is empty', { exact: true }).waitFor();
     assert.equal(await checkout.isVisible(), false);
 
-    await page.goto(`${root}/site/custom-branding.html`);
-    const quote = page.locator('#quote-form');
-    await quote.getByLabel('Name', { exact: true }).fill('Integration Test');
-    await quote.getByLabel('Work email').fill(email);
-    await quote.getByLabel('Company').fill('Test company');
-    const logo = quote.getByLabel(/Logo/);
-    const png = {
-      name: 'sample.png', mimeType: 'image/png',
-      buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jM1sAAAAASUVORK5CYII=', 'base64')
-    };
-    await logo.setInputFiles(png);
-    assert.equal(await page.locator('.mockup.has-logo').count(), 4);
-    await logo.setInputFiles({ name: 'bad.txt', mimeType: 'text/plain', buffer: Buffer.from('bad') });
-    assert.equal(await page.locator('.mockup.has-logo, .preview-logo[src]').count(), 0);
-    await logo.setInputFiles(png);
-    await quote.getByRole('button', { name: /Send quote/ }).click();
-    await page.locator('#status').getByText(/Quote request \d+ received/).waitFor();
-    assert.equal(await page.locator('.mockup.has-logo, .preview-logo[src]').count(), 0);
     const signup = page.locator('[data-newsletter]');
     await signup.locator('input').fill(email);
     await signup.getByRole('button', { name: 'Subscribe' }).click();
     await signup.getByText('Thanks, you are subscribed.').waitFor();
     assert.deepEqual(errors, []);
-    console.log('Passed search, product zoom and reviews, bulk cart options, checkout, logo quote and newsletter.');
+    console.log('Passed search, product zoom and reviews, bulk cart options, checkout with artwork and newsletter.');
   } finally {
     await browser.close();
   }

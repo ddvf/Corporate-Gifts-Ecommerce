@@ -18,7 +18,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 PHOTO = re.compile(r"(?:assets|images)/[\w./-]+\.(?:webp|png|jpe?g|svg)", re.I)
 PAGES = ("index all-products category product blog blog-post custom-branding cart "
          "checkout login account dealer-portal contactus").split()
-HOME_PHOTOS = {"hero", "choose-gifts", "sustainable-gifting", "logo-placement",
+HOME_PHOTOS = {"hero", "choose-gifts", "choose-gifts-768", "sustainable-gifting", "logo-placement",
                "conference-merchandise"}
 
 
@@ -168,9 +168,9 @@ def build(stage, source):
     put(data / "products.json", products)
     put(data / "articles.json", articles)
     write_sheet(data / "dealer/corporate-gifts.pdf", "Corporate Gifts Catalogue",
-                [f"{p['sku']}  |  {p['name']}  |  " + (f"{p['currency']} {p['price']}" if p['price'] is not None else "Price on request") for p in products])
+                [f"{p['sku']}  |  {p['name']}  |  " + (f"{p['currency']} {p['price']}" if p['price'] is not None else "Currently unavailable") for p in products])
     write_sheet(data / "dealer/branding.pdf", "Custom Branding Catalogue", [
-        "Select a gift and use Request a Quote to specify your quantity and branding needs.",
+        "Choose your gift and quantity, then add the artwork to your order at checkout.",
         "Use the Custom Branding page to preview a PNG or JPG logo.", "",
         *[f"{p['name']}  |  {p['short_description']}" for p in products if p['category']['slug'] == 'combination-gift-sets'],
     ])

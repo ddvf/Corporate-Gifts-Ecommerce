@@ -1,0 +1,7 @@
+USE shop;
+CREATE TABLE IF NOT EXISTS order_artwork (
+  order_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  mime_type VARCHAR(20) NOT NULL,
+  image_data MEDIUMBLOB NOT NULL,
+  CONSTRAINT fk_order_artwork_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -71,19 +71,19 @@ module.exports = async function checkShopping(page, site, productURL) {
   await page.reload();
   await page.getByRole('tab', { name: 'Reviews' }).click();
   await page.locator('.review-list').getByText('Review written in a browser test.').waitFor();
-  await page.locator('#quote-open').click();
-  const quote = { name: 'Test Shopper', email, company: 'Example', quantity: '75' };
-  await fill(page.locator('#quote-form'), quote);
-  await submit(page.locator('#quote-form'));
-  await page.locator('#quote-message').getByText('Quote reference:', { exact: false }).waitFor();
-
   await go('custom-branding.html');
-  await fill(page.locator('#quote-form'), quote);
+  await page.waitForFunction(() => [...document.querySelectorAll('.mockup-price')].filter(p => /BHD/.test(p.textContent)).length === 6);
   await page.locator('#logo').setInputFiles({ name: 'mark.png', mimeType: 'image/png',
-    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j6f0AAAAASUVORK5CYII=', 'base64') });
-  await page.locator('.mockup.has-logo').first().waitFor();
-  await submit(page.locator('#quote-form'));
-  await page.locator('#status').getByText('Quote reference:', { exact: false }).waitFor();
+    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAIAAABsw6g0AAAAG0lEQVR4nGMUCXBjoAZgooopDKMGEQMGX2ADAJbhALrNLP3mAAAAAElFTkSuQmCC','base64') });
+  await page.waitForFunction(() => document.querySelectorAll('.mockup.has-logo').length === 6);
+  await page.locator('.mockup-area').filter({hasText: 'Trophy'}).click();
+  await page.locator('#product-title').getByText('Glass Tower Trophy').waitFor();
+  await submit(page.locator('#cart-form'));
+  await page.locator('.cart-line').waitFor();
+  assert.match(await page.locator('#subtotal').innerText(), /1200\.000/);
+  await checkout();
+  await go('custom-branding.html');
+  assert.equal(await page.locator('.mockup.has-logo').count(), 0);
   await go('contactus.html?topic=reseller');
   await fill(page.locator('#contact'), { name: 'Test Shopper', email });
   await submit(page.locator('#contact'));

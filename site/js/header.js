@@ -24,7 +24,7 @@
   const CONTACT_ADDRESS = 'Manama, Kingdom of Bahrain';
   const OPENING_HOURS = 'Sun to Thu, 8 am to 5 pm';
   const WHATSAPP_NUMBER = '97317600090'; // international format, digits only
-  const WHATSAPP_MESSAGE = 'Hello, I would like a quote for corporate gifts.';
+  const WHATSAPP_MESSAGE = 'Hello, I have a question about a corporate gift order.';
   const COMPANY_SITE = 'https://alqoud.com/';
   const API_BASE = '../api/'; // pages live in site/, the API in api/
   const SEARCH_DELAY_MS = 300;

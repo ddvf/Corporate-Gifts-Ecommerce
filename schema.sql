@@ -15,6 +15,7 @@ USE shop;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
+DROP TABLE IF EXISTS order_artwork;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS cart_items;
 DROP TABLE IF EXISTS quote_requests;
@@ -191,6 +192,14 @@ CREATE TABLE orders (
   KEY idx_orders_customer_date (customer_user_id, created_at),
   CONSTRAINT chk_orders_subtotal CHECK (subtotal >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_artwork (
+  order_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  mime_type VARCHAR(20) NOT NULL,
+  image_data MEDIUMBLOB NOT NULL,
+  CONSTRAINT fk_order_artwork_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 CREATE TABLE order_items (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

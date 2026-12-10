@@ -39,7 +39,9 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 
 ## Upgrading an existing shop
 
-For an existing shop, import [the catalogue update](migrations/003_catalogue.sql) followed by [the catalogue photo update](migrations/004_catalogue_photos.sql). Shops already on migration 003 only need 004. The photo update updates the bundled retail illustrations and gives supplier variants their own photos. It preserves custom image paths. Fresh installations get both updates through `seed.sql`.
+Apply outstanding migrations in order: [003 catalogue](migrations/003_catalogue.sql), [004 product photos](migrations/004_catalogue_photos.sql), [005 BHD unit prices](migrations/005_catalogue_prices.sql), and [006 private order artwork](migrations/006_order_artwork.sql). A shop already on 004 needs only 005 and 006. Fresh installs get the same tables and prices from `schema.sql` and `seed.sql`.
+
+Migration 005 fills 994 previously unpriced supplier models and preserves existing prices. These are proposed BHD selling prices per catalogue unit for a minimum order of 50. They use comparable priced gifts, product materials, sizes and gift-set contents. Bahrain market references include [Emjay Advertising](https://emjayads.com/corporate-gifting-solutions-bahrain/) and [Gifts Gulf](https://www.giftsgulf.com/locations/bahrain/cities/manama/promotional-products).
 
 The homepage opens [the original catalogue PDF](site/assets/alqoud-gifts-catalogue.pdf). Supplier images are in `site/assets/supplier/`. The [image index](sources/catalogue/supplier-images.json) identifies each model’s source page and how its image was prepared. The 280 retail images in `site/assets/retail/` are generated product views based on the [supplied product descriptions](sources/catalogue/cleaned_product_image_prompts.json). Each product has a 1200 px detail image and 320 px and 640 px card versions.
 
@@ -64,7 +66,7 @@ The database is named `shop`.
    - `blog_posts`
 3. Import `seed.sql` **after** `schema.sql`. It inserts:
    - The original storefront and the 280 additional products supplied with prices
-   - Supplier models and custom print items from QF CG V1, available by quote
+   - Supplier models and custom print items from QF CG V1 with BHD unit prices
    - The full category directory, including packaging, badges, ID supplies and printed stationery
    - 5 published blog posts
 
@@ -138,7 +140,7 @@ The quote endpoint accepts an optional `logo` upload. It validates the actual PN
 | `POST` | `api/contact.php` | Save `{ "name", "email", "phone", "message" }` |
 | `POST` | `api/newsletter.php` | Subscribe `{ "email" }`; repeated email submissions are idempotent |
 
-All mutation endpoints accept JSON except quote requests, which use `multipart/form-data` for the optional file. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
+Checkout accepts JSON or multipart form data with an optional PNG or JPEG logo (up to 2 MB). PHP stores the logo privately in `order_artwork` with its order. Pages keeps the artwork local to the tab and the public export contains only catalogue data. The legacy quote endpoint accepts multipart form data. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
 
 ## GitHub Pages catalogue preview
 
@@ -172,7 +174,7 @@ pnpm test
 
 Use `pnpm run test:storefront` from `tests/` with `SHOP_BASE_URL` pointing to the seeded site with account pages. This checks the four forms while JavaScript loads, suggested gifts on every product, mobile product tabs and footer links.
 
-With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, order, review, branding quote and newsletter signup. It also checks that checkout waits for pending edits and rejects an outdated order summary.
+With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, order, review, order artwork and newsletter signup. It also checks that checkout waits for pending edits and rejects an outdated order summary.
 
 The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
 

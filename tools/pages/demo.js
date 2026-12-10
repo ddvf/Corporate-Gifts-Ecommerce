@@ -78,7 +78,7 @@ async function editCart(state, method, data, file) {
     } else {
       const item = (await file('products.json')).find(product => product.id === id);
       requireValue(item, 'Product not found.', 404);
-      requireValue(item.price !== null, 'Request a quote for this product.', 422);
+      requireValue(item.price !== null, 'This product is currently unavailable.', 422);
       const labels = [];
       if (ids.length) {
         const detail = await file('products/' + item.slug + '.json');
@@ -107,7 +107,7 @@ function orders(state, method, data, params) {
   requireValue(String(state.version) === data.cart_version, 'Your cart changed. Review the updated order.', 409);
   requireValue(state.lines.length, 'Your cart is empty.', 409);
   const order = { order_number: reference('DEMO'), owner: state.signedIn, subtotal: cart(state).subtotal,
-    created_at: new Date().toISOString().slice(0, 10), status: 'Placed' };
+    created_at: new Date().toISOString().slice(0, 10), status: 'Placed', has_artwork: Boolean(data.logo) };
   // Order history needs a reference and a total. Leave delivery and payment details out of storage.
   state.orders.unshift(order);
   state.lines = [];
@@ -144,7 +144,14 @@ async function processRequest(path, options, file) {
   let result, message = 'OK';
   switch (name) {
     case 'cart.php': result = await editCart(state, method, data, file); break;
-    case 'orders.php': result = orders(state, method, data, url.searchParams); break;
+    case 'orders.php': {
+      if (data.logo) {
+        requireValue(data.logo instanceof File && ['image/png', 'image/jpeg'].includes(data.logo.type)
+          && data.logo.size > 0 && data.logo.size <= 2 * 1024 * 1024, 'Choose a valid PNG or JPG logo no larger than 2 MB.');
+      }
+      result = orders(state, method, data, url.searchParams);
+      break;
+    }
     case 'reviews.php': result = reviews(state, method, data, url.searchParams); break;
     case 'register.php': {
       const email = emailOf(data);
@@ -176,7 +183,7 @@ async function processRequest(path, options, file) {
     case 'dealer.php':
       requireValue(signedIn(state).role === 'dealer', 'Sign in with a dealer account.', 403);
       result = { catalogues: { 'corporate-gifts': 'Corporate Gifts Catalogue', branding: 'Custom Branding Catalogue' },
-        faq: [{ question: 'How do I request bulk pricing?', answer: 'Choose a gift and select Request a Quote with your quantity.' },
+        faq: [{ question: 'Where can I see bulk prices?', answer: 'Open a gift to see its unit price. Add 50 or more to your cart to see the total.' },
           { question: 'Where can I try my logo?', answer: 'Open Custom Branding and select a PNG or JPG file.' }] };
       break;
     case 'quotes.php':

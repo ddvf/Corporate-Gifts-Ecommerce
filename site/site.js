@@ -155,7 +155,9 @@ function initCartPage() {
   refresh();
 }
 
-function initCheckoutPage() {
+async function initCheckoutPage() {
+  const { orderArtwork } = await import('./js/order-artwork.js');
+  const artwork = orderArtwork();
   const form = document.querySelector('#checkout-form');
   const status = document.querySelector('#status');
   const summary = document.querySelector('#checkout-summary');
@@ -187,9 +189,13 @@ function initCheckoutPage() {
     if (button.disabled) return;
     button.disabled = true;
     try {
-      const data = Object.fromEntries(new FormData(form));
-      data.cart_version = version;
-      const order = await apiRequest('orders.php', {method:'POST', body:JSON.stringify(data)});
+      const logo = await artwork.file();
+      const data = new FormData(form);
+      data.delete('logo');
+      data.set('cart_version', version);
+      if (logo) data.set('logo', logo);
+      const order = await apiRequest('orders.php', {method:'POST', body:data});
+      artwork.clear();
       summary.innerHTML = `<div class="notice"><strong>Order received.</strong><br>Order ${escapeHtml(order.order_number)} · ${formatBHD(order.subtotal)}${window.AlqoudPages ? '' : ' · Pay on delivery'}</div>`;
       document.dispatchEvent(new Event('cart:updated'));
       form.reset(); showStatus(status, window.AlqoudPages ? 'Checkout complete.' : 'We will contact you to confirm delivery.');
@@ -205,51 +211,7 @@ function initCheckoutPage() {
   });
 }
 
-function initBrandingPage() {
-  const form = document.querySelector('#quote-form');
-  const button = form.querySelector('button[type="submit"]');
-  const fileInput = document.querySelector('#logo');
-  const status = document.querySelector('#status');
-  let previewUrl;
-  function clearPreview() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = null;
-    document.querySelectorAll('.mockup').forEach(card => {
-      card.classList.remove('has-logo');
-      card.querySelector('.preview-logo').removeAttribute('src');
-    });
-  }
-  form.addEventListener('reset', clearPreview);
-  fileInput.addEventListener('change', () => {
-    clearPreview();
-    showStatus(status, '');
-    const file = fileInput.files[0];
-    if (!file) return;
-    if (!['image/png', 'image/jpeg'].includes(file.type) || file.size > 2 * 1024 * 1024) {
-      fileInput.value = ''; showStatus(status, 'Choose a PNG or JPG file no larger than 2 MB.', true); return;
-    }
-    previewUrl = URL.createObjectURL(file);
-    document.querySelectorAll('.mockup').forEach(card => {
-      card.classList.add('has-logo'); card.querySelector('.preview-logo').src = previewUrl;
-    });
-    showStatus(status, window.AlqoudPages ? 'Logo preview updated on this device.' : 'Logo preview updated. The server checks the file again when you submit.');
-  });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (button.disabled) return;
-    button.disabled = true;
-    try {
-      const result = await apiRequest('quotes.php', {method:'POST', body:new FormData(form)});
-      showStatus(status, window.AlqoudPages ? 'Quote reference: ' + result.request_id : `Quote request ${result.request_id} received. We will be in touch.`);
-      form.reset();
-    } catch (error) { showStatus(status, error.message, true); }
-    finally { button.disabled = false; }
-  });
-  button.disabled = false;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   if (document.body.dataset.page === 'cart') initCartPage();
   if (document.body.dataset.page === 'checkout') initCheckoutPage();
-  if (document.body.dataset.page === 'branding') initBrandingPage();
 });

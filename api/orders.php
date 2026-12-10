@@ -25,7 +25,24 @@ try {
         json_response(['success' => true, 'message' => 'OK', 'data' => $orders]);
     }
 
-    $data = request_data();
+    $isMultipart = str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'multipart/form-data');
+    $data = $isMultipart ? $_POST : request_data();
+    $artwork = null;
+    $file = $_FILES['logo'] ?? null;
+    if ($file !== null && ($file['error'] ?? null) !== UPLOAD_ERR_NO_FILE) {
+        if (($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])
+            || $file['size'] < 1 || $file['size'] > 2 * 1024 * 1024) {
+            json_response(['success' => false, 'message' => 'Choose a PNG or JPG logo no larger than 2 MB.'], 400);
+        }
+        $info = @getimagesize($file['tmp_name']);
+        if (!$info || !in_array($info['mime'], ['image/png', 'image/jpeg'], true)) {
+            json_response(['success' => false, 'message' => 'Choose a valid PNG or JPG logo.'], 400);
+        }
+        $artwork = file_get_contents($file['tmp_name']);
+        if ($artwork === false) {
+            throw new RuntimeException('Could not read uploaded artwork.');
+        }
+    }
     $name = required_text($data, 'name', 120, 'Name');
     $phone = required_text($data, 'phone', 40, 'Phone');
     $address = required_text($data, 'address', 2000, 'Address');
@@ -55,6 +72,10 @@ try {
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         [$orderNumber, !empty($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null, $name, $phone, $address, $notes, $cart['subtotal'], 'pay_on_delivery']);
     $orderId = (int) $pdo->lastInsertId();
+    if ($artwork !== null) {
+        execute_statement($pdo, 'INSERT INTO order_artwork (order_id, mime_type, image_data) VALUES (?, ?, ?)',
+            [$orderId, $info['mime'], $artwork]);
+    }
     foreach ($rows as $row) {
         execute_statement($pdo,
             'INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity, line_total, option_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
