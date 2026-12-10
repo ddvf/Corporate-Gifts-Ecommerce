@@ -1,7 +1,7 @@
 {
   "source": "site/assets/alqoud-gifts-catalogue.pdf",
   "sha256": "57d27a82e88afd2f820f047a5c25859192c389b145004cc9a095512b09be413a",
-  "upscale": "FSRCNN 3x for supplier photography; 1200px detail and 320px card views. Source xrefs refer to the original PDF. Outlines use the source transparency mask.",
+  "upscale": "Photographs enhanced from catalogue sources with Real-ESRGAN x4plus. Small originals receive an additional upscaling pass. Reference reconstructions are AI-generated product views guided by the cited catalogue page. WebP sizes are 320, 640 and 1200 pixels.",
   "products": {
     "qf-ju-wcp-br": {
       "page": 11,
@@ -49,22 +49,25 @@
       "page": 14,
       "model": "JU-WDS2-BM",
       "xref": 897,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p014-897.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p014-897.webp",
+      "reference_xref": 900
     },
     "qf-wds4": {
       "page": 14,
       "model": "WDS4",
       "xref": 883,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p014-883.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p014-883.webp",
+      "reference_xref": 865
     },
     "qf-wds3-bk": {
       "page": 14,
       "model": "WDS3-BK",
       "xref": 880,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p014-880.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p014-880.webp",
+      "reference_xref": 868
     },
     "qf-ju-wds-b": {
       "page": 15,
@@ -140,7 +143,7 @@
       "page": 19,
       "model": "SPK-BM4-WHT",
       "xref": 1236,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p019-1236.webp"
     },
     "qf-ms-10": {
@@ -175,7 +178,7 @@
       "page": 21,
       "model": "EAR-01",
       "xref": 1334,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p021-13340.webp"
     },
     "qf-ear-04": {
@@ -245,8 +248,9 @@
       "page": 27,
       "model": "WPB-L10K-SADU",
       "xref": 1792,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p027-1792.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p027-1792901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-ju-wpb-4000": {
       "page": 28,
@@ -315,29 +319,30 @@
       "page": 32,
       "model": "266-A",
       "xref": 2141,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p032-2141.webp"
     },
     "qf-266-b": {
       "page": 32,
       "model": "266-B",
       "xref": 2127,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p032-2127.webp"
     },
     "qf-266-d": {
       "page": 32,
       "model": "266-D",
       "xref": 2149,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p032-2149.webp"
     },
     "qf-266": {
       "page": 32,
       "model": "266",
       "xref": 2127,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p032-2127.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p032-2127901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-262": {
       "page": 32,
@@ -420,7 +425,7 @@
       "page": 35,
       "model": "MPP-01",
       "xref": 2451,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p035-24510.webp"
     },
     "qf-wc-bk": {
@@ -455,15 +460,17 @@
       "page": 37,
       "model": "JU-TA-001-W",
       "xref": 2695,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p037-2695.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p037-2695.webp",
+      "reference": "model on catalogue page"
     },
     "qf-ju-ta-004": {
       "page": 37,
       "model": "JU-TA-004",
       "xref": 2666,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p037-2666.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p037-2666.webp",
+      "reference": "model on catalogue page"
     },
     "qf-ju-oc-l": {
       "page": 37,
@@ -476,8 +483,9 @@
       "page": 37,
       "model": "JU-OC-L2",
       "xref": 2681,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p037-2681.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p037-2681901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-oc-bl3": {
       "page": 38,
@@ -497,14 +505,14 @@
       "page": 40,
       "model": "USB-69",
       "xref": 2748,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p040-27480.webp"
     },
     "qf-usb-72": {
       "page": 40,
       "model": "USB-72",
       "xref": 2760,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p040-27600.webp"
     },
     "qf-usb-71": {
@@ -525,14 +533,14 @@
       "page": 40,
       "model": "USB-68",
       "xref": 2776,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p040-27760.webp"
     },
     "qf-usb-70": {
       "page": 40,
       "model": "USB-70",
       "xref": 2782,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p040-27820.webp"
     },
     "qf-usb-76-bk": {
@@ -553,7 +561,7 @@
       "page": 41,
       "model": "USB-2",
       "xref": 2842,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-28420.webp"
     },
     "qf-usb-66": {
@@ -567,49 +575,49 @@
       "page": 41,
       "model": "USB-65",
       "xref": 2814,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-28140.webp"
     },
     "qf-usb-3": {
       "page": 41,
       "model": "USB-3",
       "xref": 2845,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-2845.webp"
     },
     "qf-usb-22": {
       "page": 41,
       "model": "USB-22",
       "xref": 2859,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-285901.webp"
     },
     "qf-usb-23": {
       "page": 41,
       "model": "USB-23",
       "xref": 2825,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-28250.webp"
     },
     "qf-usb-54": {
       "page": 41,
       "model": "USB-54",
       "xref": 2836,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-28360.webp"
     },
     "qf-usb-29": {
       "page": 41,
       "model": "USB-29",
       "xref": 2851,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-28510.webp"
     },
     "qf-usb-67": {
       "page": 41,
       "model": "USB-67",
       "xref": 2868,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p041-28680.webp"
     },
     "qf-usb-ln-003-w-h": {
@@ -630,7 +638,7 @@
       "page": 42,
       "model": "USB-18",
       "xref": 2886,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p042-288601.webp"
     },
     "qf-usb-64": {
@@ -651,7 +659,7 @@
       "page": 43,
       "model": "USB-35-WS",
       "xref": 2981,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p043-29810.webp"
     },
     "qf-usb-38": {
@@ -686,7 +694,7 @@
       "page": 44,
       "model": "USB-09",
       "xref": 3007,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p044-30070.webp"
     },
     "qf-usb-14": {
@@ -707,14 +715,14 @@
       "page": 44,
       "model": "USB-28",
       "xref": 3058,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p044-30580.webp"
     },
     "qf-usb-47": {
       "page": 44,
       "model": "USB-47",
       "xref": 3067,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p044-30670.webp"
     },
     "qf-usb-20": {
@@ -742,8 +750,9 @@
       "page": 45,
       "model": "USB-17",
       "xref": 3119,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p045-3119.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p045-3119901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-usb-44": {
       "page": 45,
@@ -756,8 +765,9 @@
       "page": 45,
       "model": "USB-34",
       "xref": 3137,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p045-3137.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p045-3137901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-usb-11": {
       "page": 46,
@@ -798,63 +808,63 @@
       "page": 46,
       "model": "USB-56",
       "xref": 3236,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p046-32360.webp"
     },
     "qf-usb-35-ss": {
       "page": 47,
       "model": "USB-35-SS",
       "xref": 3612,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-361201.webp"
     },
     "qf-usb-35-sg": {
       "page": 47,
       "model": "USB-35-SG",
       "xref": 3664,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-366401.webp"
     },
     "qf-usb-35-bl-m": {
       "page": 47,
       "model": "USB-35-BL-M",
       "xref": 3432,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-34320.webp"
     },
     "qf-usb-35-bk-m": {
       "page": 47,
       "model": "USB-35-BK-M",
       "xref": 3328,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-33280.webp"
     },
     "qf-usb-35-w": {
       "page": 47,
       "model": "USB-35-W",
       "xref": 3874,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-387401.webp"
     },
     "qf-usb-35-s": {
       "page": 47,
       "model": "USB-35-S",
       "xref": 3542,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-354201.webp"
     },
     "qf-usb-35-s-1l": {
       "page": 47,
       "model": "USB-35-S-1L",
       "xref": 3976,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-397601.webp"
     },
     "qf-usb-35-s-2l": {
       "page": 47,
       "model": "USB-35-S-2L",
       "xref": 3452,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p047-345201.webp"
     },
     "qf-usb-15": {
@@ -868,7 +878,7 @@
       "page": 48,
       "model": "USB-42",
       "xref": 4010,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p048-401001.webp"
     },
     "qf-usb-74-bm": {
@@ -889,7 +899,7 @@
       "page": 49,
       "model": "USB-61",
       "xref": 4101,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p049-41010.webp"
     },
     "qf-usb-32-w": {
@@ -1134,8 +1144,9 @@
       "page": 67,
       "model": "PN50-W",
       "xref": 5670,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p067-5670.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p067-5670901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-pn52": {
       "page": 67,
@@ -1155,8 +1166,9 @@
       "page": 67,
       "model": "PN51-W",
       "xref": 5676,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p067-5676.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p067-5676901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-pn22-bk": {
       "page": 68,
@@ -1169,22 +1181,24 @@
       "page": 68,
       "model": "PN22-W",
       "xref": 5710,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p068-5710.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p068-5710901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-pn23-bk": {
       "page": 68,
       "model": "PN23-BK",
       "xref": 5704,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p068-5704.webp"
     },
     "qf-pn23-w": {
       "page": 68,
       "model": "PN23-W",
       "xref": 5704,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p068-5704.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p068-5704901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-pn33": {
       "page": 68,
@@ -1400,36 +1414,41 @@
       "page": 79,
       "model": "PN61-BM",
       "xref": 6760,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p079-6760.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p079-6760.webp",
+      "reference": "model on catalogue page"
     },
     "qf-efp-b2-blk": {
       "page": 79,
       "model": "EFP-B2-BLK",
       "xref": 6724,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p079-6724.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p079-6724.webp",
+      "reference": "model on catalogue page"
     },
     "qf-069-s": {
       "page": 79,
       "model": "069-S",
       "xref": 6797,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p079-6797.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p079-6797.webp",
+      "reference": "model on catalogue page"
     },
     "qf-pn60-bm": {
       "page": 79,
       "model": "PN60-BM",
       "xref": 6724,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p079-6724.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p079-6724901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-efp-100": {
       "page": 79,
       "model": "EFP-100",
       "xref": 6727,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p079-6727.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p079-6727.webp",
+      "reference": "model on catalogue page"
     },
     "qf-070": {
       "page": 80,
@@ -1477,28 +1496,28 @@
       "page": 82,
       "model": "SPS-03",
       "xref": 6957,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p082-69570.webp"
     },
     "qf-sps-02": {
       "page": 83,
       "model": "SPS-02",
       "xref": 7010,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p083-70100.webp"
     },
     "qf-sps-04": {
       "page": 83,
       "model": "SPS-04",
       "xref": 7047,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p083-704701.webp"
     },
     "qf-sps-01": {
       "page": 83,
       "model": "SPS-01",
       "xref": 7041,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p083-70410.webp"
     },
     "qf-gfk-02": {
@@ -1512,8 +1531,9 @@
       "page": 84,
       "model": "GFK-03",
       "xref": 7109,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p084-7109.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p084-7109901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-mbd-sf-blk-a5": {
       "page": 86,
@@ -1631,7 +1651,7 @@
       "page": 94,
       "model": "MBA5PU",
       "xref": 7876,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p094-7876.webp"
     },
     "qf-usb-mb": {
@@ -1722,7 +1742,7 @@
       "page": 98,
       "model": "RNP-07",
       "xref": 8465,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p098-8465.webp"
     },
     "qf-rnp-11": {
@@ -1757,7 +1777,7 @@
       "page": 99,
       "model": "RNP-03",
       "xref": 8529,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p099-85290.webp"
     },
     "qf-mb-03": {
@@ -1862,7 +1882,7 @@
       "page": 107,
       "model": "JSB-07",
       "xref": 9187,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p107-91870.webp"
     },
     "qf-jsb-13": {
@@ -1904,7 +1924,7 @@
       "page": 109,
       "model": "JSB-11",
       "xref": 9405,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p109-94050.webp"
     },
     "qf-jsb-15": {
@@ -1925,22 +1945,24 @@
       "page": 110,
       "model": "CSB-20",
       "xref": 9416,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p110-9416.webp"
     },
     "qf-sb-14": {
       "page": 111,
       "model": "SB-14",
       "xref": 9478,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p111-9478.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p111-9478.webp",
+      "reference": "model on catalogue page"
     },
     "qf-sb-20": {
       "page": 111,
       "model": "SB-20",
       "xref": 9494,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p111-9494.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p111-9494.webp",
+      "reference": "model on catalogue page"
     },
     "qf-sb-04-gy": {
       "page": 112,
@@ -1995,8 +2017,9 @@
       "page": 114,
       "model": "SB-02",
       "xref": 9808,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p114-9808.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p114-9808901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-sb-09": {
       "page": 114,
@@ -2016,7 +2039,7 @@
       "page": 115,
       "model": "SB-01",
       "xref": 9941,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p115-99410.webp"
     },
     "qf-csb-09": {
@@ -2037,15 +2060,16 @@
       "page": 116,
       "model": "SB-06",
       "xref": 10053,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p116-100530.webp"
     },
     "qf-sb-07": {
       "page": 116,
       "model": "SB-07",
       "xref": 10053,
-      "kind": "supplier-outline",
-      "image": "assets/supplier/p116-100530.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p116-100530901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-cb-bk": {
       "page": 117,
@@ -2072,287 +2096,309 @@
       "page": 118,
       "model": "NW-1H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50295.webp",
       "crop": [
         307.7,
         580.0,
         352.7,
         632.0
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-3h": {
       "page": 118,
       "model": "NW-3H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50296.webp",
       "crop": [
         409.0,
         580.0,
         454.0,
         632.0
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-4h": {
       "page": 118,
       "model": "NW-4H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50297.webp",
       "crop": [
         459.8,
         580.0,
         504.8,
         632.0
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-2h": {
       "page": 118,
       "model": "NW-2H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50298.webp",
       "crop": [
         358.0,
         580.0,
         403.0,
         632.0
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-5h": {
       "page": 118,
       "model": "NW-5H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50299.webp",
       "crop": [
         510.6,
         580.0,
         555.6,
         632.0
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-11h": {
       "page": 118,
       "model": "NW-11H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50300.webp",
       "crop": [
         307.8,
         719.6,
         352.8,
         771.6
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-12h": {
       "page": 118,
       "model": "NW-12H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50301.webp",
       "crop": [
         356.7,
         719.6,
         401.7,
         771.6
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-13h": {
       "page": 118,
       "model": "NW-13H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50302.webp",
       "crop": [
         407.7,
         719.6,
         452.7,
         771.6
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-15h": {
       "page": 118,
       "model": "NW-15H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50303.webp",
       "crop": [
         458.0,
         719.6,
         503.0,
         771.6
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-7h": {
       "page": 118,
       "model": "NW-7H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50304.webp",
       "crop": [
         358.1,
         649.8,
         403.1,
         701.8
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-6h": {
       "page": 118,
       "model": "NW-6H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50305.webp",
       "crop": [
         306.4,
         649.8,
         351.4,
         701.8
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-10h": {
       "page": 118,
       "model": "NW-10H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50306.webp",
       "crop": [
         509.6,
         649.8,
         554.6,
         701.8
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-9h": {
       "page": 118,
       "model": "NW-9H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50307.webp",
       "crop": [
         461.3,
         649.8,
         506.3,
         701.8
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-8h": {
       "page": 118,
       "model": "NW-8H",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50308.webp",
       "crop": [
         408.5,
         649.8,
         453.5,
         701.8
-      ]
+      ],
+      "reference_xref": 10296
     },
     "qf-nw-1v": {
       "page": 118,
       "model": "NW-1V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50309.webp",
       "crop": [
         306.8,
         330.0,
         351.8,
         382.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-3v": {
       "page": 118,
       "model": "NW-3V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50310.webp",
       "crop": [
         407.3,
         330.0,
         452.3,
         382.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-4v": {
       "page": 118,
       "model": "NW-4V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50311.webp",
       "crop": [
         457.7,
         330.0,
         502.7,
         382.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-6v": {
       "page": 118,
       "model": "NW-6V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50312.webp",
       "crop": [
         305.8,
         402.0,
         350.8,
         454.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-2v": {
       "page": 118,
       "model": "NW-2V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50313.webp",
       "crop": [
         356.7,
         330.0,
         401.7,
         382.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-7v": {
       "page": 118,
       "model": "NW-7V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50314.webp",
       "crop": [
         356.8,
         402.0,
         401.8,
         454.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-5v": {
       "page": 118,
       "model": "NW-5V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50315.webp",
       "crop": [
         510.6,
         329.6,
         555.6,
         381.6
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-15v": {
       "page": 118,
       "model": "NW-15V",
       "xref": null,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p118-50316.webp",
       "crop": [
         405.9,
         402.0,
         450.9,
         454.0
-      ]
+      ],
+      "reference_xref": 10278
     },
     "qf-nw-sub-6v": {
       "page": 119,
@@ -2379,8 +2425,9 @@
       "page": 119,
       "model": "NW-A5-BK",
       "xref": 10310,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p119-10310.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p119-10310901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-nw-sub-a4h": {
       "page": 119,
@@ -2456,7 +2503,7 @@
       "page": 122,
       "model": "GFK-01",
       "xref": 10607,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p122-106070.webp"
     },
     "qf-tm-040": {
@@ -2624,21 +2671,21 @@
       "page": 132,
       "model": "TM-005",
       "xref": 11720,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p132-11720.webp"
     },
     "qf-tm-001": {
       "page": 132,
       "model": "TM-001",
       "xref": 11642,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p132-116420.webp"
     },
     "qf-tm-006": {
       "page": 132,
       "model": "TM-006",
       "xref": 11745,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p132-11745.webp"
     },
     "qf-tm-042": {
@@ -2680,14 +2727,14 @@
       "page": 134,
       "model": "TM-030",
       "xref": 11899,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p134-11899.webp"
     },
     "qf-tm-031": {
       "page": 134,
       "model": "TM-031",
       "xref": 11905,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p134-11905.webp"
     },
     "qf-tm-020": {
@@ -2701,8 +2748,9 @@
       "page": 135,
       "model": "TM-021",
       "xref": 12019,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p135-12019.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p135-12019901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-tm-035-frs": {
       "page": 135,
@@ -2806,8 +2854,9 @@
       "page": 140,
       "model": "154",
       "xref": 12283,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p140-12283.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p140-12283901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-mu-ce187-wht": {
       "page": 140,
@@ -2827,7 +2876,7 @@
       "page": 141,
       "model": "TM-050-BK",
       "xref": 12330,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p141-1233001.webp"
     },
     "qf-182": {
@@ -2974,7 +3023,7 @@
       "page": 149,
       "model": "KH-2",
       "xref": 12734,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p149-127340.webp"
     },
     "qf-kh-3": {
@@ -2995,21 +3044,21 @@
       "page": 149,
       "model": "22-BK",
       "xref": 12746,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p149-127460.webp"
     },
     "qf-23-bk": {
       "page": 149,
       "model": "23-BK",
       "xref": 12758,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p149-127580.webp"
     },
     "qf-25-bk": {
       "page": 149,
       "model": "25-BK",
       "xref": 12752,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p149-127520.webp"
     },
     "qf-kh-7-bm": {
@@ -3037,63 +3086,63 @@
       "page": 150,
       "model": "20",
       "xref": 12792,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-127920.webp"
     },
     "qf-24": {
       "page": 150,
       "model": "24",
       "xref": 12780,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-127800.webp"
     },
     "qf-26": {
       "page": 150,
       "model": "26",
       "xref": 12786,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-127860.webp"
     },
     "qf-22": {
       "page": 150,
       "model": "22",
       "xref": 12801,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-128010.webp"
     },
     "qf-23": {
       "page": 150,
       "model": "23",
       "xref": 12812,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-128120.webp"
     },
     "qf-25": {
       "page": 150,
       "model": "25",
       "xref": 12807,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-128070.webp"
     },
     "qf-27": {
       "page": 150,
       "model": "27",
       "xref": 12829,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-128290.webp"
     },
     "qf-28": {
       "page": 150,
       "model": "28",
       "xref": 12824,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-128240.webp"
     },
     "qf-29": {
       "page": 150,
       "model": "29",
       "xref": 12818,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p150-128180.webp"
     },
     "qf-hyg-23": {
@@ -3121,7 +3170,7 @@
       "page": 151,
       "model": "KH-4",
       "xref": 12933,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p151-129330.webp"
     },
     "qf-pill-b1": {
@@ -3135,7 +3184,7 @@
       "page": 152,
       "model": "LTR-W",
       "xref": 12973,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p152-129730.webp"
     },
     "qf-af-001": {
@@ -3219,7 +3268,7 @@
       "page": 155,
       "model": "PP-08",
       "xref": 13153,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p155-131530.webp"
     },
     "qf-gfk-11": {
@@ -3240,7 +3289,7 @@
       "page": 156,
       "model": "TB-02",
       "xref": 13216,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p156-132160.webp"
     },
     "qf-tb-03": {
@@ -3254,42 +3303,47 @@
       "page": 156,
       "model": "TB-02-C",
       "xref": 13198,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p156-13198.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p156-13198.webp",
+      "reference_xref": 13216
     },
     "qf-tb-02-b": {
       "page": 156,
       "model": "TB-02-B",
       "xref": 13204,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p156-13204.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p156-13204.webp",
+      "reference_xref": 13216
     },
     "qf-tb-02-a": {
       "page": 156,
       "model": "TB-02-A",
       "xref": 13210,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p156-13210.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p156-13210.webp",
+      "reference_xref": 13216
     },
     "qf-tb-03-brw-35": {
       "page": 156,
       "model": "TB-03-BRW-35",
       "xref": 13318,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p156-13318.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p156-13318.webp",
+      "reference_xref": 13327
     },
     "qf-tb-03-brw-25": {
       "page": 156,
       "model": "TB-03-BRW-25",
       "xref": 13312,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p156-13312.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p156-13312.webp",
+      "reference_xref": 13327
     },
     "qf-707": {
       "page": 156,
       "model": "707",
       "xref": 13235,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p156-132350.webp"
     },
     "qf-242": {
@@ -3303,7 +3357,7 @@
       "page": 157,
       "model": "244",
       "xref": 13369,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p157-13369.webp"
     },
     "qf-247": {
@@ -3331,14 +3385,14 @@
       "page": 157,
       "model": "248",
       "xref": 13357,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p157-13357.webp"
     },
     "qf-142": {
       "page": 157,
       "model": "142",
       "xref": 13377,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p157-1337701.webp"
     },
     "qf-hyg-15": {
@@ -3401,14 +3455,15 @@
       "page": 160,
       "model": "629-P",
       "xref": 13552,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p160-13552.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p160-13552901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-406": {
       "page": 160,
       "model": "406",
       "xref": 13540,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p160-135400.webp"
     },
     "qf-630": {
@@ -3450,15 +3505,16 @@
       "page": 161,
       "model": "157-F",
       "xref": 13689,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p161-13689.webp"
     },
     "qf-157-m": {
       "page": 161,
       "model": "157-M",
       "xref": 13683,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p161-13683.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p161-13683901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-bch-01": {
       "page": 162,
@@ -3506,15 +3562,16 @@
       "page": 164,
       "model": "TLS-01",
       "xref": 13860,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p164-13860.webp"
     },
     "qf-np-01-gy": {
       "page": 164,
       "model": "NP-01-GY",
       "xref": 13860,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p164-13860.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p164-13860901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-db-03": {
       "page": 165,
@@ -3527,7 +3584,7 @@
       "page": 165,
       "model": "DB-02",
       "xref": 13895,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p165-138950.webp"
     },
     "qf-018": {
@@ -3548,7 +3605,7 @@
       "page": 166,
       "model": "016",
       "xref": 13965,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p166-13965.webp"
     },
     "qf-017": {
@@ -3562,8 +3619,9 @@
       "page": 166,
       "model": "016-WN",
       "xref": 13965,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p166-13965.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p166-13965901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-016-h": {
       "page": 166,
@@ -3583,21 +3641,21 @@
       "page": 167,
       "model": "014",
       "xref": 13981,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p167-1398101.webp"
     },
     "qf-twb": {
       "page": 167,
       "model": "TWB",
       "xref": 13991,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p167-1399101.webp"
     },
     "qf-sww": {
       "page": 167,
       "model": "SWW",
       "xref": 14010,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p167-140100.webp"
     },
     "qf-wcp-c5": {
@@ -3618,15 +3676,16 @@
       "page": 169,
       "model": "CLK-15-BM",
       "xref": 14107,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p169-14107.webp"
     },
     "qf-ju-wcp-clk": {
       "page": 169,
       "model": "JU-WCP-CLK",
       "xref": 14107,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p169-14107.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p169-14107901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-clk-13-bm": {
       "page": 170,
@@ -3828,7 +3887,7 @@
       "page": 174,
       "model": "WA-10G",
       "xref": 14726,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p174-147260.webp"
     },
     "qf-wa-25gp": {
@@ -3842,8 +3901,9 @@
       "page": 174,
       "model": "WA-25LP",
       "xref": 14693,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p174-50531.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p174-50531.webp",
+      "reference": "model on catalogue page"
     },
     "qf-wa-26g": {
       "page": 174,
@@ -3926,7 +3986,7 @@
       "page": 179,
       "model": "AP-C",
       "xref": 14929,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p179-149290.webp"
     },
     "qf-fls-gl": {
@@ -3961,7 +4021,7 @@
       "page": 181,
       "model": "DSH-12",
       "xref": 15163,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p181-151630.webp"
     },
     "qf-dsh-13": {
@@ -3982,7 +4042,7 @@
       "page": 181,
       "model": "DSH-10",
       "xref": 15175,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p181-151750.webp"
     },
     "qf-dsh-01": {
@@ -4003,22 +4063,25 @@
       "page": 182,
       "model": "DSH-03",
       "xref": 15189,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p182-15189.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p182-15189901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-wsh-03": {
       "page": 182,
       "model": "WSH-03",
       "xref": 15219,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p182-15219.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p182-15219901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-wsh-01": {
       "page": 182,
       "model": "WSH-01",
       "xref": 15219,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p182-15219.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p182-15219902.webp",
+      "reference": "model on catalogue page"
     },
     "qf-wsh-04": {
       "page": 182,
@@ -4031,8 +4094,9 @@
       "page": 182,
       "model": "WSH-02",
       "xref": 15207,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p182-15207.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p182-15207901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-wsh-06-bk": {
       "page": 182,
@@ -4052,21 +4116,21 @@
       "page": 184,
       "model": "2044-G",
       "xref": 15379,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15379.webp"
     },
     "qf-2045-g": {
       "page": 184,
       "model": "2045-G",
       "xref": 15372,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15372.webp"
     },
     "qf-2046-g": {
       "page": 184,
       "model": "2046-G",
       "xref": 15365,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15365.webp"
     },
     "qf-2047-g": {
@@ -4080,77 +4144,77 @@
       "page": 184,
       "model": "2048-G",
       "xref": 15352,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15352.webp"
     },
     "qf-2044-s": {
       "page": 184,
       "model": "2044-S",
       "xref": 15398,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15398.webp"
     },
     "qf-2045-s": {
       "page": 184,
       "model": "2045-S",
       "xref": 15412,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15412.webp"
     },
     "qf-2046-s": {
       "page": 184,
       "model": "2046-S",
       "xref": 15405,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15405.webp"
     },
     "qf-2047-s": {
       "page": 184,
       "model": "2047-S",
       "xref": 15391,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15391.webp"
     },
     "qf-2048-s": {
       "page": 184,
       "model": "2048-S",
       "xref": 15385,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15385.webp"
     },
     "qf-2044-b": {
       "page": 184,
       "model": "2044-B",
       "xref": 15432,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15432.webp"
     },
     "qf-2046-b": {
       "page": 184,
       "model": "2046-B",
       "xref": 15418,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-15418.webp"
     },
     "qf-2047-b": {
       "page": 184,
       "model": "2047-B",
       "xref": 15346,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p184-1534601.webp"
     },
     "qf-2040-g": {
       "page": 185,
       "model": "2040-G",
       "xref": 15465,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15465.webp"
     },
     "qf-2041-g": {
       "page": 185,
       "model": "2041-G",
       "xref": 15458,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15458.webp"
     },
     "qf-2042-g": {
@@ -4171,21 +4235,21 @@
       "page": 185,
       "model": "2040-N",
       "xref": 15472,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15472.webp"
     },
     "qf-2041-n": {
       "page": 185,
       "model": "2041-N",
       "xref": 15491,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15491.webp"
     },
     "qf-2042-n": {
       "page": 185,
       "model": "2042-N",
       "xref": 15484,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15484.webp"
     },
     "qf-2043-n": {
@@ -4199,21 +4263,21 @@
       "page": 185,
       "model": "2040-B",
       "xref": 15509,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15509.webp"
     },
     "qf-2041-b": {
       "page": 185,
       "model": "2041-B",
       "xref": 15515,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15515.webp"
     },
     "qf-2042-b": {
       "page": 185,
       "model": "2042-B",
       "xref": 15502,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p185-15502.webp"
     },
     "qf-2043-b": {
@@ -4227,63 +4291,63 @@
       "page": 186,
       "model": "2037-G",
       "xref": 15544,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15544.webp"
     },
     "qf-2038-g": {
       "page": 186,
       "model": "2038-G",
       "xref": 15537,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15537.webp"
     },
     "qf-2039-g": {
       "page": 186,
       "model": "2039-G",
       "xref": 15532,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15532.webp"
     },
     "qf-2037-n": {
       "page": 186,
       "model": "2037-N",
       "xref": 15553,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15553.webp"
     },
     "qf-2038-n": {
       "page": 186,
       "model": "2038-N",
       "xref": 15550,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15550.webp"
     },
     "qf-2039-n": {
       "page": 186,
       "model": "2039-N",
       "xref": 15547,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15547.webp"
     },
     "qf-2037-b": {
       "page": 186,
       "model": "2037-B",
       "xref": 15572,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15572.webp"
     },
     "qf-2038-b": {
       "page": 186,
       "model": "2038-B",
       "xref": 15565,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15565.webp"
     },
     "qf-2039-b": {
       "page": 186,
       "model": "2039-B",
       "xref": 15559,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p186-15559.webp"
     },
     "qf-2029": {
@@ -4332,21 +4396,21 @@
       "page": 187,
       "model": "2025-G",
       "xref": 15727,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p187-15727.webp"
     },
     "qf-2024-g": {
       "page": 187,
       "model": "2024-G",
       "xref": 15730,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p187-15730.webp"
     },
     "qf-2034-g": {
       "page": 187,
       "model": "2034-G",
       "xref": 15733,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p187-15733.webp"
     },
     "qf-2026-ss": {
@@ -4367,63 +4431,64 @@
       "page": 187,
       "model": "2025-N",
       "xref": 15698,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p187-15698.webp"
     },
     "qf-2024-n": {
       "page": 187,
       "model": "2024-N",
       "xref": 15705,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p187-15705.webp"
     },
     "qf-2034-n": {
       "page": 187,
       "model": "2034-N",
       "xref": 15712,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p187-15712.webp"
     },
     "qf-2030-22g": {
       "page": 188,
       "model": "2030-22G",
       "xref": 15767,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p188-15767.webp"
     },
     "qf-2030-22n": {
       "page": 188,
       "model": "2030-22N",
       "xref": 15764,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p188-15764.webp"
     },
     "qf-2030-18g": {
       "page": 188,
       "model": "2030-18G",
       "xref": 15751,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p188-15751.webp"
     },
     "qf-2030-18n": {
       "page": 188,
       "model": "2030-18N",
       "xref": 15751,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p188-15751.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p188-15751901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-lp-101n30": {
       "page": 188,
       "model": "LP-101N30",
       "xref": 15806,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p188-15806.webp"
     },
     "qf-2115": {
       "page": 188,
       "model": "2115",
       "xref": 15830,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p188-15830.webp"
     },
     "qf-2106": {
@@ -4458,14 +4523,14 @@
       "page": 189,
       "model": "2049",
       "xref": 15930,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p189-15930.webp"
     },
     "qf-2053-n": {
       "page": 189,
       "model": "2053-N",
       "xref": 15901,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p189-15901.webp"
     },
     "qf-2092": {
@@ -4514,7 +4579,7 @@
       "page": 190,
       "model": "2101",
       "xref": 16047,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p190-160470.webp"
     },
     "qf-2115-gr": {
@@ -4535,35 +4600,35 @@
       "page": 190,
       "model": "LP-FWM10-KSA",
       "xref": 16087,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p190-160870.webp"
     },
     "qf-ndb-16": {
       "page": 191,
       "model": "NDB-16",
       "xref": 16228,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p191-162280.webp"
     },
     "qf-ndb-17": {
       "page": 191,
       "model": "NDB-17",
       "xref": 16239,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p191-162390.webp"
     },
     "qf-ndb-18": {
       "page": 191,
       "model": "NDB-18",
       "xref": 16257,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p191-162570.webp"
     },
     "qf-2102": {
       "page": 191,
       "model": "2102",
       "xref": 16251,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p191-16251.webp"
     },
     "qf-2014-n": {
@@ -4619,21 +4684,21 @@
       "page": 192,
       "model": "2065-G",
       "xref": 16306,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p192-16306.webp"
     },
     "qf-2065-n": {
       "page": 192,
       "model": "2065-N",
       "xref": 16318,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p192-16318.webp"
     },
     "qf-2065-b": {
       "page": 192,
       "model": "2065-B",
       "xref": 16312,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p192-16312.webp"
     },
     "qf-2064": {
@@ -4675,14 +4740,15 @@
       "page": 193,
       "model": "2065R-BH",
       "xref": 16394,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p193-16394.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p193-16394901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-2067": {
       "page": 193,
       "model": "2067",
       "xref": 16437,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p193-1643701.webp"
     },
     "qf-2080": {
@@ -4710,7 +4776,7 @@
       "page": 194,
       "model": "P194-CUSTOM-MADE-MEDALS",
       "xref": 16483,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p194-1648301.webp"
     },
     "qf-inb-12": {
@@ -4752,8 +4818,9 @@
       "page": 197,
       "model": "2063-N",
       "xref": 16791,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p197-16791.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p197-16791901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-inb-08": {
       "page": 198,
@@ -4808,7 +4875,7 @@
       "page": 199,
       "model": "2061-G",
       "xref": 16985,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p199-16985.webp"
     },
     "qf-2059-n": {
@@ -4829,21 +4896,21 @@
       "page": 199,
       "model": "2061-N",
       "xref": 17004,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p199-17004.webp"
     },
     "qf-2056-g": {
       "page": 199,
       "model": "2056-G",
       "xref": 17031,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p199-17031.webp"
     },
     "qf-2058-g": {
       "page": 199,
       "model": "2058-G",
       "xref": 17037,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p199-17037.webp"
     },
     "qf-2023": {
@@ -4906,168 +4973,168 @@
       "page": 202,
       "model": "2021BMG-BK",
       "xref": 17200,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50691.webp"
     },
     "qf-2021smg-bk": {
       "page": 202,
       "model": "2021SMG-BK",
       "xref": 17200,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50692.webp"
     },
     "qf-2021bsg-bk": {
       "page": 202,
       "model": "2021BSG-BK",
       "xref": 17200,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50693.webp"
     },
     "qf-2021ssg-bk": {
       "page": 202,
       "model": "2021SSG-BK",
       "xref": 17200,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50694.webp"
     },
     "qf-2021bms-bk": {
       "page": 202,
       "model": "2021BMS-BK",
       "xref": 17216,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50695.webp"
     },
     "qf-2021sms-bk": {
       "page": 202,
       "model": "2021SMS-BK",
       "xref": 17216,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50696.webp"
     },
     "qf-2021bss-bk": {
       "page": 202,
       "model": "2021BSS-BK",
       "xref": 17200,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50697.webp"
     },
     "qf-2021sss-bk": {
       "page": 202,
       "model": "2021SSS-BK",
       "xref": 17216,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50698.webp"
     },
     "qf-2021bbl-w": {
       "page": 202,
       "model": "2021BBL-W",
       "xref": 17247,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50699.webp"
     },
     "qf-2021sbl-w": {
       "page": 202,
       "model": "2021SBL-W",
       "xref": 17247,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50700.webp"
     },
     "qf-2021br-w": {
       "page": 202,
       "model": "2021BR-W",
       "xref": 17247,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50701.webp"
     },
     "qf-2021sr-w": {
       "page": 202,
       "model": "2021SR-W",
       "xref": 17247,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50702.webp"
     },
     "qf-2021bgr-w": {
       "page": 202,
       "model": "2021BGR-W",
       "xref": 17291,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50703.webp"
     },
     "qf-2021sgr-w": {
       "page": 202,
       "model": "2021SGR-W",
       "xref": 17291,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50704.webp"
     },
     "qf-2021bbk-w": {
       "page": 202,
       "model": "2021BBK-W",
       "xref": 17258,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50705.webp"
     },
     "qf-2021sbk-w": {
       "page": 202,
       "model": "2021SBK-W",
       "xref": 17291,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50706.webp"
     },
     "qf-2021bw-r": {
       "page": 202,
       "model": "2021BW-R",
       "xref": 17216,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50707.webp"
     },
     "qf-2021sw-r": {
       "page": 202,
       "model": "2021SW-R",
       "xref": 17212,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50708.webp"
     },
     "qf-2021bw-gr": {
       "page": 202,
       "model": "2021BW-GR",
       "xref": 17216,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50709.webp"
     },
     "qf-2021sw-gr": {
       "page": 202,
       "model": "2021SW-GR",
       "xref": 17212,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50710.webp"
     },
     "qf-2021bw-bk": {
       "page": 202,
       "model": "2021BW-BK",
       "xref": 17225,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50711.webp"
     },
     "qf-2021sw-bk": {
       "page": 202,
       "model": "2021SW-BK",
       "xref": 17247,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50712.webp"
     },
     "qf-2021by-bk": {
       "page": 202,
       "model": "2021BY-BK",
       "xref": 17225,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50713.webp"
     },
     "qf-2021sy-bk": {
       "page": 202,
       "model": "2021SY-BK",
       "xref": 17247,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p202-50714.webp"
     },
     "qf-p203-custom-made-bamboo-name-badges": {
@@ -5081,168 +5148,191 @@
       "page": 204,
       "model": "2016-A",
       "xref": 17518,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17518.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17518.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-j": {
       "page": 204,
       "model": "2016-J",
       "xref": 17504,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17504.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17504.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-c": {
       "page": 204,
       "model": "2016-C",
       "xref": 17470,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17470.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17470.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-d": {
       "page": 204,
       "model": "2016-D",
       "xref": 17498,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17498.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17498.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-m": {
       "page": 204,
       "model": "2016-M",
       "xref": 17544,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17544.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17544.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-o": {
       "page": 204,
       "model": "2016-O",
       "xref": 17547,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17547.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17547.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-n": {
       "page": 204,
       "model": "2016-N",
       "xref": 17553,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17553.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17553.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-b": {
       "page": 204,
       "model": "2016-B",
       "xref": 17637,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17637.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17637.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-b-g": {
       "page": 204,
       "model": "2016-B-G",
       "xref": 17643,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17643.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17643.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-k": {
       "page": 204,
       "model": "2016-K",
       "xref": 17616,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17616.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17616.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-a": {
       "page": 204,
       "model": "2015-A",
       "xref": 17649,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17649.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17649.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-d": {
       "page": 204,
       "model": "2015-D",
       "xref": 17604,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17604.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17604.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-g": {
       "page": 204,
       "model": "2015-G",
       "xref": 17592,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17592.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17592.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-b": {
       "page": 204,
       "model": "2015-B",
       "xref": 17652,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17652.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17652.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-p": {
       "page": 204,
       "model": "2015-P",
       "xref": 17559,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17559.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17559.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-s": {
       "page": 204,
       "model": "2015-S",
       "xref": 17598,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17598.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17598.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-m": {
       "page": 204,
       "model": "2015-M",
       "xref": 17572,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17572.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17572.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-32": {
       "page": 204,
       "model": "2015-32",
       "xref": 17671,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17671.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17671.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-38": {
       "page": 204,
       "model": "2015-38",
       "xref": 17664,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17664.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17664.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-50": {
       "page": 204,
       "model": "2015-50",
       "xref": 17658,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17658.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17658.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-k": {
       "page": 204,
       "model": "2015-K",
       "xref": 17578,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17578.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17578.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2015-q": {
       "page": 204,
       "model": "2015-Q",
       "xref": 17565,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17565.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17565.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-2016-h": {
       "page": 204,
       "model": "2016-H",
       "xref": 17550,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p204-17550.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p204-17550.webp",
+      "reference": "complete attachment on catalogue page"
     },
     "qf-p206-custom-rpet-lanyards": {
       "page": 206,
       "model": "P206-CUSTOM-RPET-LANYARDS",
       "xref": 17796,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p206-177960.webp"
     },
     "qf-p207-custom-made-lanyards": {
@@ -5270,8 +5360,9 @@
       "page": 209,
       "model": "LN-002-HW",
       "xref": 17952,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p209-17952.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p209-17952901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-ln-005-cw": {
       "page": 209,
@@ -5305,7 +5396,7 @@
       "page": 210,
       "model": "LN-010",
       "xref": 18018,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p210-180180.webp"
     },
     "qf-ln-008": {
@@ -5326,56 +5417,59 @@
       "page": 211,
       "model": "LN-013",
       "xref": 18065,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p211-180650.webp"
     },
     "qf-ln-003": {
       "page": 211,
       "model": "LN-003",
       "xref": 18071,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p211-180710.webp"
     },
     "qf-123": {
       "page": 212,
       "model": "123",
       "xref": 18131,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p212-18131.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p212-18131.webp",
+      "reference_xref": 18112
     },
     "qf-127": {
       "page": 212,
       "model": "127",
       "xref": 18091,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p212-18091.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p212-18091.webp",
+      "reference_xref": 18158
     },
     "qf-124": {
       "page": 212,
       "model": "124",
       "xref": 18152,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p212-18152.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p212-18152.webp",
+      "reference_xref": 18117
     },
     "qf-128": {
       "page": 213,
       "model": "128",
       "xref": 18182,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p213-18182.webp"
     },
     "qf-126": {
       "page": 213,
       "model": "126",
       "xref": 18257,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p213-182570.webp"
     },
     "qf-125": {
       "page": 213,
       "model": "125",
       "xref": 18299,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p213-182990.webp"
     },
     "qf-272": {
@@ -5403,8 +5497,9 @@
       "page": 214,
       "model": "268-H",
       "xref": 18419,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p214-18419.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p214-18419901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-ch-004h": {
       "page": 214,
@@ -5480,7 +5575,7 @@
       "page": 218,
       "model": "CR-01",
       "xref": 18681,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p218-18681.webp"
     },
     "qf-cr-13": {
@@ -5753,8 +5848,9 @@
       "page": 229,
       "model": "CR-25",
       "xref": 19168,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p229-19168.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p229-19168901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-cr-26": {
       "page": 229,
@@ -5795,7 +5891,7 @@
       "page": 230,
       "model": "209-F",
       "xref": 19264,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p230-192640.webp"
     },
     "qf-210-f": {
@@ -5830,8 +5926,9 @@
       "page": 230,
       "model": "221-F",
       "xref": 19235,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p230-19235.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p230-19235901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-214-f": {
       "page": 230,
@@ -5886,8 +5983,9 @@
       "page": 231,
       "model": "205",
       "xref": 19319,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p231-19319.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p231-19319901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-wpl-06-v": {
       "page": 232,
@@ -5907,71 +6005,81 @@
       "page": 233,
       "model": "WPL-01",
       "xref": 19419,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19419.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19419.webp",
+      "reference_xref": 19412
     },
     "qf-wpl-02": {
       "page": 233,
       "model": "WPL-02",
       "xref": 19425,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19425.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19425.webp",
+      "reference_xref": 19412
     },
     "qf-wpl-03-h": {
       "page": 233,
       "model": "WPL-03-H",
       "xref": 19438,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19438.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19438.webp",
+      "reference_xref": 19406
     },
     "qf-wpl-04-h": {
       "page": 233,
       "model": "WPL-04-H",
       "xref": 19445,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19445.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19445.webp",
+      "reference_xref": 19406
     },
     "qf-wpl-05-h": {
       "page": 233,
       "model": "WPL-05-H",
       "xref": 19431,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19431.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19431.webp",
+      "reference_xref": 19406
     },
     "qf-wpl-03-v": {
       "page": 233,
       "model": "WPL-03-V",
       "xref": 19458,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19458.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19458.webp",
+      "reference_xref": 19400
     },
     "qf-wpl-04-v": {
       "page": 233,
       "model": "WPL-04-V",
       "xref": 19465,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19465.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19465.webp",
+      "reference_xref": 19400
     },
     "qf-wpl-05-v": {
       "page": 233,
       "model": "WPL-05-V",
       "xref": 19451,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p233-19451.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p233-19451.webp",
+      "reference_xref": 19400
     },
     "qf-gs-ab-01": {
       "page": 235,
       "model": "GS-AB-01",
       "xref": 19598,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p235-19598.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p235-19598.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gs-ab-02": {
       "page": 235,
       "model": "GS-AB-02",
       "xref": 19637,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p235-19637.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p235-19637.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gs-cof-01": {
       "page": 235,
@@ -5984,8 +6092,9 @@
       "page": 235,
       "model": "GS-COF-02",
       "xref": 19609,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p235-19609.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p235-19609.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gs-1": {
       "page": 236,
@@ -6005,7 +6114,7 @@
       "page": 236,
       "model": "GS-3",
       "xref": 19685,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p236-1968501.webp"
     },
     "qf-gs-4": {
@@ -6026,7 +6135,7 @@
       "page": 237,
       "model": "GS-06",
       "xref": 19704,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p237-1970401.webp"
     },
     "qf-gs-07": {
@@ -6271,15 +6380,17 @@
       "page": 246,
       "model": "GS-047",
       "xref": 20176,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p246-20176.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p246-20176.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gs-046": {
       "page": 246,
       "model": "GS-046",
       "xref": 20194,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p246-20194.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p246-20194.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gs-049": {
       "page": 247,
@@ -6362,8 +6473,9 @@
       "page": 253,
       "model": "GB-166",
       "xref": 20743,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p253-20743.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p253-20743901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gb-161": {
       "page": 253,
@@ -6376,8 +6488,9 @@
       "page": 253,
       "model": "GB-162",
       "xref": 20725,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p253-20725.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p253-20725901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-gb-r": {
       "page": 253,
@@ -6453,8 +6566,9 @@
       "page": 255,
       "model": "GB-R-TM2",
       "xref": 20838,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p255-20838.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p255-20838901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-mb-gs": {
       "page": 256,
@@ -6467,14 +6581,15 @@
       "page": 256,
       "model": "HYG-25",
       "xref": 20857,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p256-20857.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p256-20857.webp",
+      "reference": "model on catalogue page"
     },
     "qf-267-ps": {
       "page": 256,
       "model": "267-PS",
       "xref": 20867,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p256-208670.webp"
     },
     "qf-267-ppb": {
@@ -6509,8 +6624,9 @@
       "page": 256,
       "model": "267-MB",
       "xref": 20891,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p256-20891.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p256-20891901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-usb-pb": {
       "page": 257,
@@ -6523,15 +6639,16 @@
       "page": 257,
       "model": "565-8",
       "xref": 20954,
-      "kind": "supplier-photo",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p257-20954.webp"
     },
     "qf-706": {
       "page": 257,
       "model": "706",
       "xref": 20954,
-      "kind": "supplier-photo",
-      "image": "assets/supplier/p257-20954.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p257-20954901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-usb-b-cl": {
       "page": 257,
@@ -6544,7 +6661,7 @@
       "page": 257,
       "model": "264",
       "xref": 20970,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p257-209700.webp"
     },
     "qf-gb-pnusb": {
@@ -6670,21 +6787,21 @@
       "page": 262,
       "model": "P262-CUSTOMIZED-SILICONE-USB-FLASH-DRIVE",
       "xref": 21227,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p262-212270.webp"
     },
     "qf-p262-customized-silicone-wristbands": {
       "page": 262,
       "model": "P262-CUSTOMIZED-SILICONE-WRISTBANDS",
       "xref": 21276,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p262-212760.webp"
     },
     "qf-p262-customized-silicone-keychains": {
       "page": 262,
       "model": "P262-CUSTOMIZED-SILICONE-KEYCHAINS",
       "xref": 21290,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p262-2129001.webp"
     },
     "qf-p263-customized-bamboo-keychains": {
@@ -6698,70 +6815,71 @@
       "page": 263,
       "model": "P263-CUSTOMIZED-PVC-KEY-RINGS-MAGNET",
       "xref": 21349,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p263-213490.webp"
     },
     "qf-p263-customized-pvc-plastic-cards": {
       "page": 263,
       "model": "P263-CUSTOMIZED-PVC-PLASTIC-CARDS",
       "xref": 21338,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p263-213380.webp"
     },
     "qf-p264-customized-pins-badges": {
       "page": 264,
       "model": "P264-CUSTOMIZED-PINS-BADGES",
       "xref": 21438,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p264-214380.webp"
     },
     "qf-p264-customized-coins": {
       "page": 264,
       "model": "P264-CUSTOMIZED-COINS",
       "xref": 21508,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p264-2150801.webp"
     },
     "qf-p264-custom-made-metal-tags": {
       "page": 264,
       "model": "P264-CUSTOM-MADE-METAL-TAGS",
       "xref": 21521,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p264-2152101.webp"
     },
     "qf-p265-customized-ribbon-wristbands": {
       "page": 265,
       "model": "P265-CUSTOMIZED-RIBBON-WRISTBANDS",
       "xref": 21535,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p265-215350.webp"
     },
     "qf-p265-customized-embroidery-patch": {
       "page": 265,
       "model": "P265-CUSTOMIZED-EMBROIDERY-PATCH",
       "xref": 21570,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p265-2157001.webp"
     },
     "qf-p265-custom-made-coated-aluminum-name-badge-for": {
       "page": 265,
       "model": "P265-CUSTOM-MADE-COATED-ALUMINUM-NAME-BADGE-FOR",
       "xref": 21570,
-      "kind": "supplier-outline",
-      "image": "assets/supplier/p265-2157001.webp"
+      "kind": "reference-reconstruction",
+      "image": "assets/supplier/p265-2157001901.webp",
+      "reference": "model on catalogue page"
     },
     "qf-p266-customized-magnets": {
       "page": 266,
       "model": "P266-CUSTOMIZED-MAGNETS",
       "xref": 21604,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p266-2160401.webp"
     },
     "qf-p266-customized-scarf": {
       "page": 266,
       "model": "P266-CUSTOMIZED-SCARF",
       "xref": 21635,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p266-216350.webp"
     },
     "qf-p266-customized-paper-shopping-bag": {
@@ -6775,14 +6893,14 @@
       "page": 267,
       "model": "P267-CUSTOMIZED-ACRYLIC-AWARDS",
       "xref": 21658,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p267-216580.webp"
     },
     "qf-p267-customized-acrylic-puzzle-with-uv-printing": {
       "page": 267,
       "model": "P267-CUSTOMIZED-ACRYLIC-PUZZLE-WITH-UV-PRINTING",
       "xref": 21707,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p267-2170701.webp"
     },
     "qf-p267-custom-made-cutted-acrylics": {
@@ -6796,28 +6914,28 @@
       "page": 268,
       "model": "P268-CUSTOMIZED-TABLE-CALENDARS",
       "xref": 21738,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p268-217380.webp"
     },
     "qf-p268-customized-qr-code-menu": {
       "page": 268,
       "model": "P268-CUSTOMIZED-QR-CODE-MENU",
       "xref": 21773,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p268-217730.webp"
     },
     "qf-p268-customized-tissue-box": {
       "page": 268,
       "model": "P268-CUSTOMIZED-TISSUE-BOX",
       "xref": 21819,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p268-218190.webp"
     },
     "qf-p269-custom-made-instagram-frame": {
       "page": 269,
       "model": "P269-CUSTOM-MADE-INSTAGRAM-FRAME",
       "xref": 21841,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p269-2184101.webp"
     },
     "qf-p269-customized-canvas-printing": {
@@ -6831,28 +6949,28 @@
       "page": 269,
       "model": "P269-CUSTOMIZED-CANVAS-PRINTING-WITH-FRAME",
       "xref": 21865,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p269-2186501.webp"
     },
     "qf-p270-custom-made-boxes": {
       "page": 270,
       "model": "P270-CUSTOM-MADE-BOXES",
       "xref": 21902,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p270-219020.webp"
     },
     "qf-p270-customized-roll-ups": {
       "page": 270,
       "model": "P270-CUSTOMIZED-ROLL-UPS",
       "xref": 21882,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p270-218820.webp"
     },
     "qf-p271-certificate-holder": {
       "page": 271,
       "model": "P271-CERTIFICATE-HOLDER",
       "xref": 21959,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p271-2195901.webp"
     },
     "qf-p271-office-desk-organizer": {
@@ -6873,224 +6991,224 @@
       "page": 271,
       "model": "P271-MENU-COVER-WITH-SCREW",
       "xref": 21962,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p271-2196201.webp"
     },
     "qf-p271-restaurant-bill-folder": {
       "page": 271,
       "model": "P271-RESTAURANT-BILL-FOLDER",
       "xref": 21974,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p271-2197401.webp"
     },
     "qf-p271-leather-tea-coaster": {
       "page": 271,
       "model": "P271-LEATHER-TEA-COASTER",
       "xref": 21968,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p271-2196801.webp"
     },
     "qf-p272-customized-sticky-notes": {
       "page": 272,
       "model": "P272-CUSTOMIZED-STICKY-NOTES",
       "xref": 22054,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p272-220540.webp"
     },
     "qf-p272-customized-notebooks": {
       "page": 272,
       "model": "P272-CUSTOMIZED-NOTEBOOKS",
       "xref": 22093,
-      "kind": "supplier-outline",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p272-220930.webp"
     },
     "qf-p273-b4-brochure": {
       "page": 273,
       "model": "P273-B4-BROCHURE",
       "xref": 22135,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p273-50987.webp"
     },
     "qf-p273-a4-brochure": {
       "page": 273,
       "model": "P273-A4-BROCHURE",
       "xref": 22143,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p273-50988.webp"
     },
     "qf-p273-dl-2ups-brochure": {
       "page": 273,
       "model": "P273-DL-2UPS-BROCHURE",
       "xref": 22135,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p273-50989.webp"
     },
     "qf-p273-dl-4ups-brochure": {
       "page": 273,
       "model": "P273-DL-4UPS-BROCHURE",
       "xref": 22143,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p273-50990.webp"
     },
     "qf-p274-table-mat": {
       "page": 274,
       "model": "P274-TABLE-MAT",
       "xref": 22196,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p274-50991.webp"
     },
     "qf-p274-a4-size-flyer-brochure": {
       "page": 274,
       "model": "P274-A4-SIZE-FLYER-BROCHURE",
       "xref": 22154,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p274-50992.webp"
     },
     "qf-p274-a5-size-flyer": {
       "page": 274,
       "model": "P274-A5-SIZE-FLYER",
       "xref": 22182,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p274-50993.webp"
     },
     "qf-p274-a3-size-flyer-brochure": {
       "page": 274,
       "model": "P274-A3-SIZE-FLYER-BROCHURE",
       "xref": 22168,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p274-50994.webp"
     },
     "qf-p275-b2-posters": {
       "page": 275,
       "model": "P275-B2-POSTERS",
       "xref": 22224,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p275-50995.webp"
     },
     "qf-p275-b3-poster": {
       "page": 275,
       "model": "P275-B3-POSTER",
       "xref": 22250,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p275-50996.webp"
     },
     "qf-p275-a2-posters": {
       "page": 275,
       "model": "P275-A2-POSTERS",
       "xref": 22224,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p275-50997.webp"
     },
     "qf-p275-a3-poster": {
       "page": 275,
       "model": "P275-A3-POSTER",
       "xref": 22250,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p275-50998.webp"
     },
     "qf-sb-104-1": {
       "page": 276,
       "model": "SB-104/1",
       "xref": 22285,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p276-50999.webp"
     },
     "qf-sb-203-1": {
       "page": 276,
       "model": "SB-203/1",
       "xref": 22293,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p276-51000.webp"
     },
     "qf-pb-202-p276": {
       "page": 276,
       "model": "PB-202",
       "xref": 22287,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p276-51001.webp"
     },
     "qf-pb-201": {
       "page": 276,
       "model": "PB-201",
       "xref": 22290,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p276-51002.webp"
     },
     "qf-pb-205": {
       "page": 276,
       "model": "PB-205",
       "xref": 22295,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p276-51003.webp"
     },
     "qf-pb-204": {
       "page": 277,
       "model": "PB-204",
       "xref": 22303,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p277-51004.webp"
     },
     "qf-pb-206": {
       "page": 277,
       "model": "PB-206",
       "xref": 22306,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p277-51005.webp"
     },
     "qf-sb-102": {
       "page": 277,
       "model": "SB-102",
       "xref": 22308,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p277-51006.webp"
     },
     "qf-pb-207": {
       "page": 277,
       "model": "PB-207",
       "xref": 22311,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p277-51007.webp"
     },
     "qf-pb-208": {
       "page": 277,
       "model": "PB-208",
       "xref": 22313,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p277-51008.webp"
     },
     "qf-sb-101": {
       "page": 278,
       "model": "SB-101",
       "xref": 22317,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p278-51009.webp"
     },
     "qf-sb-103": {
       "page": 278,
       "model": "SB-103",
       "xref": 22320,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p278-51010.webp"
     },
     "qf-pb-202-p278": {
       "page": 278,
       "model": "PB-202",
       "xref": 22322,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p278-51011.webp"
     },
     "qf-sb-104": {
       "page": 278,
       "model": "SB-104",
       "xref": 22327,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p278-51012.webp"
     },
     "qf-pb-203": {
       "page": 278,
       "model": "PB-203",
       "xref": 22325,
-      "kind": "material-illustration",
+      "kind": "reference-reconstruction",
       "image": "assets/supplier/p278-51013.webp"
     }
   }

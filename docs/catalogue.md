@@ -36,9 +36,9 @@ Product-card frames in `css/storefront.css` define the square display area. The 
 
 ## Quick-view images
 
-Quick View opens the full-size `image` from `site/assets/catalogue-manifest.json`. When a product has another angle, put the primary image first in its `gallery`, followed by the extra view with a label such as **Inside** or **In use**. Products with a single view need only the primary image.
+Quick View opens the full-size product image. The original collection uses `site/assets/catalogue-manifest.json` for additional angles. When a product has another angle, put the primary image first in its `gallery`, followed by the extra view with a label such as **Inside** or **In use**. The supplier and retail collections use the primary image path returned by the API or Pages data.
 
-For a supplier match or a photo rebuild, look up the image’s repository-relative path in [the source index](../sources/catalogue/photos.json). Each entry records the image’s origin and any available supplier notes. PDF-derived images include the page and embedded image identifier used by `tools/prepare-catalogue-images.py`. Reference copies live in [`sources/catalogue/references/`](../sources/catalogue/references/).
+The [original product photo index](../sources/catalogue/photos.json) records the first 40 products and their [reference images](../sources/catalogue/references/). For products with a QF model number, use the [supplier photo index](../sources/catalogue/supplier-images.json) to find the original catalogue page, image identifier and preparation method. For retail SKUs ALG-041 through ALG-320, the [product descriptions](../sources/catalogue/cleaned_product_image_prompts.json) are the references for the generated studio views.
 
 ## Cart handoff
 

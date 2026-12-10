@@ -39,9 +39,9 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 
 ## Upgrading an existing shop
 
-For a shop that already has the original catalogue, import [the catalogue update](migrations/003_catalogue.sql) once. It adds products by SKU and retains existing orders, reviews and local prices. Fresh installations get the same catalogue through `seed.sql`.
+For an existing shop, import [the catalogue update](migrations/003_catalogue.sql) followed by [the catalogue photo update](migrations/004_catalogue_photos.sql). Shops already on migration 003 only need 004. The photo update updates the bundled retail illustrations and gives supplier variants their own photos. It preserves custom image paths. Fresh installations get both updates through `seed.sql`.
 
-The homepage opens [the original catalogue PDF](site/assets/alqoud-gifts-catalogue.pdf). Supplier images and their small grid versions are checked in under `site/assets/supplier/`. The [image index](sources/catalogue/supplier-images.json) records each supplier model’s PDF page and whether its image is a photograph, silhouette or material illustration. Retail additions use the supplied preview artwork where no supplier photograph was identified.
+The homepage opens [the original catalogue PDF](site/assets/alqoud-gifts-catalogue.pdf). Supplier images are in `site/assets/supplier/`. The [image index](sources/catalogue/supplier-images.json) identifies each model’s source page and how its image was prepared. The 280 retail images in `site/assets/retail/` are generated product views based on the [supplied product descriptions](sources/catalogue/cleaned_product_image_prompts.json). Each product has a 1200 px detail image and 320 px and 640 px card versions.
 
 
 If you already have the cart, orders and reviews on `main`, select the existing `shop` database in phpMyAdmin and import only [the users migration](migrations/001-create-users.sql). It adds the users table without replacing catalogue data, orders or reviews. Keep your existing `api/config.php`.
