@@ -41,7 +41,7 @@ async function run() {
     page.on('response', res => { if (res.status() >= 400) errors.push(res.status() + ' ' + res.url()); });
     await page.goto(origin + prefix);
     await page.locator('#new-grid a').first().waitFor();
-    await page.locator('#brand-grid a').first().waitFor();
+    assert.equal(await page.locator('#brand-grid, [data-brand-list], a[href$="#brands"]').count(), 0);
     const payloads = requests.map(req => new URL(req.url()).pathname).filter(p => p.endsWith('.json'));
     assert.deepEqual([...new Set(payloads)], [prefix + 'site/data/home.json']);
     await page.locator('#cat-grid a').first().click();
@@ -60,14 +60,18 @@ async function run() {
     await page.locator('#related-grid a').first().waitFor();
     assert(await page.locator('#cart-form [type=submit]').isEnabled());
 
+    await page.goto(site + 'product.html?slug=qf-ju-wcp-br#request-quote');
+    await page.locator('#quote-dialog[open]').waitFor();
+    assert.equal(await page.locator('#cart-form').count(), 0);
+    await page.keyboard.press('Escape');
+
     await page.goto(site + 'all-products.html');
     await page.locator('.directory-card').first().waitFor();
     const home = await (await page.request.get(api + 'categories.php')).json();
     assert.equal(await page.locator('.directory-card').count(), home.data.length);
-    const brands = (await (await page.request.get(api + 'brands.php')).json()).data;
     const queries = ['', 'page=2', 'sort=price_asc', 'sort=price_desc', 'search=bamboo', 'search=%25',
-      'new=1', 'brand=' + brands.slice(0, 2).map(b => b.slug).join(','),
-      ...home.data.map(c => 'category=' + c.slug), ...brands.map(b => 'brand=' + b.slug)];
+      'new=1',
+      ...home.data.map(c => 'category=' + c.slug)];
     for (const query of queries) {
       const local = await (await page.request.get(api + 'products.php?' + query)).json();
       const preview = await page.evaluate(async q => (await import('./js/common.js')).api('products.php', new URLSearchParams(q)), query);

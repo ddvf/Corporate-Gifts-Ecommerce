@@ -6,7 +6,7 @@ Serve the repository root using PHP and the MySQL setup in the [setup guide](../
 | --- | --- |
 | Home | `site/index.html` |
 | Category directory | `site/all-products.html` |
-| All products | `site/all-products.html?brand=vantage-mark&sort=price_asc` |
+| All products | `site/all-products.html?sort=price_asc#catalogue` |
 | Category | `site/category.html?slug=technology` |
 | Journal | `site/blog.html` |
 | Article | `site/blog-post.html?slug=welcome-kits-for-new-employees` |
@@ -24,7 +24,7 @@ document.querySelector('#products').append(ProductCard(product, { images }));
 
 Catalogue links open the shared product page by slug. Product details include the gallery, reviews and product options. All storefront pages mount the shared header and footer using `site/js/header.js` and `site/css/header.css`.
 
-The site uses the Alqoud identity and Aqeela’s shared design tokens, with Fraunces headings and Manrope body text bundled under `site/assets/fonts/`. Names, specifications and prices come from the sample product database.
+The site uses the Alqoud identity and Aqeela’s shared design tokens, with Fraunces headings and Manrope body text bundled under `site/assets/fonts/`. The storefront reads prices from the catalogue database. Products without a supplied price open the quote form. Supplier listings link to the matching page in the original PDF.
 
 ## Bundled images
 

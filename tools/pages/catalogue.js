@@ -46,27 +46,25 @@
       return { data: home.arrivals, meta: home.arrivals_meta };
     }
     const category = params.get('category');
-    const brands = [...new Set([...(params.get('brand') || '').split(','), ...params.getAll('brand[]')].filter(Boolean))];
     const selected = home.categories.find(item => item.slug === category || String(item.id) === category);
     if (category && !selected) missing('Category not found.');
-    if (brands.some(slug => !home.brands.some(item => item.slug === slug))) missing('Brand not found.');
     const query = (params.get('search') || '').trim();
     const term = fold(query);
     const sort = params.get('sort') || 'newest';
     const newOnly = params.get('new') === '1';
     const rows = (await file('products.json')).filter(item =>
       (!selected || item.category.slug === selected.slug) &&
-      (!brands.length || brands.includes(item.brand.slug)) &&
       (!newOnly || item.is_new) &&
-      (!term || [item.name, item.short_description, item.sku, item.category.name, item.brand.name]
+      (!term || [item.name, item.short_description, item.sku, item.category.name]
         .some(value => fold(value).includes(term)))
     );
     // The export already has the PHP API's newest-first ordering.
     if (sort === 'price_asc' || sort === 'price_desc') {
       const direction = sort === 'price_asc' ? 1 : -1;
-      rows.sort((a, b) => direction * (Number(a.price) - Number(b.price) || a.id - b.id));
+      rows.sort((a, b) => Number(a.price === null) - Number(b.price === null) ||
+        direction * (Number(a.price) - Number(b.price) || a.id - b.id));
     }
-    return paginate(rows, params, 12, { category, brand: brands, search: query || null, sort, new: newOnly });
+    return paginate(rows, params, 12, { category, brand: [], search: query || null, sort, new: newOnly });
   }
 
   async function detail(folder, params) {
@@ -81,8 +79,8 @@
     switch (endpoint) {
       case 'products.php': result = await products(params); break;
       case 'product.php': result = await detail('products', params); break;
+      case 'catalogue-directory.php': result = { data: await file('directory.json') }; break;
       case 'categories.php': result = { data: (await file('home.json')).categories }; break;
-      case 'brands.php': result = { data: (await file('home.json')).brands }; break;
       case 'blog.php': result = paginate(await file('articles.json'), params, 6); break;
       case 'blog-post.php': result = await detail('articles', params); break;
       case 'cart.php': {

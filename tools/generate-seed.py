@@ -401,6 +401,7 @@ WHERE p.is_active = 1;""")
 lines.append("")
 text = "\n".join(lines)
 seed_path = Path(__file__).resolve().parents[1] / "seed.sql"
+text += "\n" + (seed_path.parent / "migrations/003_catalogue.sql").read_text(encoding="utf-8")
 seed_path.write_text(text, encoding="utf-8")
 print(f"products={len(products)} categories={len(categories)} brands={len(brands)} posts={len(posts)} bytes={len(text.encode('utf-8'))}")
 from collections import Counter

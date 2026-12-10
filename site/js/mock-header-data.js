@@ -10,11 +10,6 @@ window.SITE_HEADER_MOCK = {
     { id: 5, name: 'Apparel and Headwear', slug: 'apparel-and-headwear' },
     { id: 7, name: 'Combination Gift Sets', slug: 'combination-gift-sets' }
   ],
-  brands: [
-    { id: 1, name: 'Alder & Co', slug: 'alder-and-co' },
-    { id: 2, name: 'Vantage Mark', slug: 'vantage-mark' },
-    { id: 3, name: 'Pebble & Pine', slug: 'pebble-and-pine' }
-  ],
   products: [
     { id: 1, name: 'Recycled Cotton Tote', slug: 'recycled-cotton-tote', price: '3.000', currency: 'BHD' },
     { id: 2, name: 'Bamboo Desk Organiser', slug: 'bamboo-desk-organiser', price: '4.250', currency: 'BHD' },

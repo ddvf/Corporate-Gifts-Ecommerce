@@ -51,7 +51,12 @@ async function testProducts(page) {
   const response = await page.request.get(root + '/api/products.php?per_page=48');
   assert.ok(response.ok());
   const { data: products, meta } = await response.json();
-  assert.equal(products.length, meta.total, 'Run with the supplied catalogue seed');
+  for (let number = 2; number <= meta.total_pages; number++) {
+    const next = await page.request.get(root + '/api/products.php?per_page=48&page=' + number);
+    assert.ok(next.ok());
+    products.push(...(await next.json()).data);
+  }
+  assert.equal(products.length, meta.total);
   assert.ok(products.length >= 5);
   for (const product of products) {
     const { slug, category } = product;

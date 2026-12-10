@@ -28,8 +28,7 @@ def pick(row, fields):
 
 def card(row):
     result = pick(row, "id slug name sku short_description image price currency is_new")
-    for key in ("brand", "category"):
-        result[key] = pick(row[key], "name slug")
+    result["category"] = pick(row["category"], "name slug")
     return result
 
 
@@ -88,6 +87,9 @@ def copy_image(site, ref):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
         shutil.copyfile(src, dest)
+    if src.parent == SITE / "assets/supplier" and not src.stem.endswith("-320"):
+        thumb = src.with_name(src.stem + "-320.webp")
+        shutil.copyfile(thumb, dest.with_name(thumb.name))
 
 
 def build(stage, source):
@@ -98,15 +100,13 @@ def build(stage, source):
                 for row in source.listing("blog.php")]
     categories = [pick(row, "id slug name image product_count")
                   for row in source.get("categories.php")["data"]]
-    brands = [pick(row, "slug name logo product_count") for row in source.get("brands.php")["data"]]
-    for key, groups in (("category", categories), ("brand", brands)):
-        counts = Counter(row[key]["slug"] for row in products)
-        if (any(counts[row["slug"]] != row["product_count"] for row in groups)
-                or set(counts) - {row["slug"] for row in groups}):
-            raise ValueError(f"Published product counts disagree with the {key} endpoint")
+    counts = Counter(row["category"]["slug"] for row in products)
+    if (any(counts[row["slug"]] != row["product_count"] for row in categories)
+            or set(counts) - {row["slug"] for row in categories}):
+        raise ValueError("Published product counts disagree with the categories endpoint")
 
     public_slugs = {p["slug"] for p in products}
-    images = {p["image"] for p in products + articles + categories} | {b["logo"] for b in brands}
+    images = {p["image"] for p in products + articles + categories}
     images.update("assets/catalogue/" + slug + ".webp" for slug in HOME_PHOTOS)
     for product in products:
         slug = product["slug"]
@@ -156,21 +156,25 @@ def build(stage, source):
     if latest != [p for p in products if p["is_new"]][:4]:
         raise ValueError("New arrivals disagree with public product list")
     home_images = {x["image"] for x in categories[:8] + latest}
-    put(data / "home.json", {"categories": categories, "brands": brands, "arrivals": latest,
+    put(data / "home.json", {"categories": categories, "arrivals": latest,
                              "arrivals_meta": pick(arrivals["meta"], "page per_page total total_pages"),
                              "images": {k: pick(v, "image preview") for k, v in manifest.items()
                                         if v["image"] in home_images and "preview" in v}})
+    directory = [{**pick(p, "slug name sku image"), "category": p["category"]["slug"]} for p in products]
+    if directory != source.get("catalogue-directory.php")["data"]:
+        raise ValueError("The directory disagrees with the public product listing")
+    put(data / "directory.json", directory)
     put(data / "products.json", products)
     put(data / "articles.json", articles)
     write_sheet(data / "dealer/corporate-gifts.pdf", "Corporate Gifts Catalogue",
-                [f"{p['sku']}  |  {p['name']}  |  {p['currency']} {p['price']}" for p in products])
+                [f"{p['sku']}  |  {p['name']}  |  " + (f"{p['currency']} {p['price']}" if p['price'] is not None else "Price on request") for p in products])
     write_sheet(data / "dealer/branding.pdf", "Custom Branding Catalogue", [
         "Select a gift and use Request a Quote to specify your quantity and branding needs.",
         "Use the Custom Branding page to preview a PNG or JPG logo.", "",
         *[f"{p['name']}  |  {p['short_description']}" for p in products if p['category']['slug'] == 'combination-gift-sets'],
     ])
     copy_storefront(stage)
-    print(f"{len(products)} products, {len(categories)} categories, {len(brands)} brands, "
+    print(f"{len(products)} products, {len(categories)} categories, "
           f"{len(articles)} articles. Public source counts verified.")
 
 
@@ -186,6 +190,7 @@ def copy_storefront(stage):
             shutil.copyfile(src, dest)
     for name in ("mark.svg", "branding.svg", "image-pending.svg"):
         copy_image(site, "assets/" + name)
+    shutil.copyfile(SITE / "assets/alqoud-gifts-catalogue.pdf", site / "assets/alqoud-gifts-catalogue.pdf")
     shutil.copyfile(ROOT / "tools/pages/catalogue.js", site / "js/pages-catalogue.js")
     shutil.copyfile(ROOT / "tools/pages/demo.js", site / "js/pages-demo.js")
     for name in PAGES:

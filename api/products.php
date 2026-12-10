@@ -65,9 +65,8 @@ try {
 
     if ($search !== null) {
         $where[] = "(p.name LIKE ? ESCAPE '\\\\' OR p.short_description LIKE ? ESCAPE '\\\\'
-            OR p.sku LIKE ? ESCAPE '\\\\' OR c.name LIKE ? ESCAPE '\\\\' OR b.name LIKE ? ESCAPE '\\\\')";
+            OR p.sku LIKE ? ESCAPE '\\\\' OR c.name LIKE ? ESCAPE '\\\\')";
         $pattern = like_pattern($search);
-        $params[] = $pattern;
         $params[] = $pattern;
         $params[] = $pattern;
         $params[] = $pattern;

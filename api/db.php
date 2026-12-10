@@ -369,8 +369,8 @@ function product_order_sql(string $sort): string
 {
     $orders = [
         'newest' => 'p.created_at DESC, p.id DESC',
-        'price_asc' => 'p.price ASC, p.id ASC',
-        'price_desc' => 'p.price DESC, p.id DESC',
+        'price_asc' => 'p.price IS NULL, p.price ASC, p.id ASC',
+        'price_desc' => 'p.price IS NULL, p.price DESC, p.id DESC',
     ];
 
     if (!isset($orders[$sort])) {
@@ -480,7 +480,7 @@ function product_card(array $row): array
         'slug' => (string) $row['slug'],
         'sku' => (string) $row['sku'],
         'short_description' => (string) $row['short_description'],
-        'price' => number_format((float) $row['price'], 3, '.', ''),
+        'price' => $row['price'] === null ? null : number_format((float) $row['price'], 3, '.', ''),
         'currency' => 'BHD',
         'is_new' => (int) $row['is_new'] === 1,
         'image' => catalogue_image_path($row['image']),

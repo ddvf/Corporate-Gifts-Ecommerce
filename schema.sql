@@ -67,7 +67,7 @@ CREATE TABLE products (
   short_description VARCHAR(500) NOT NULL,
   description TEXT NOT NULL,
   specifications TEXT NULL,
-  price DECIMAL(10, 3) NOT NULL,
+  price DECIMAL(10, 3) NULL,
   is_new TINYINT(1) NOT NULL DEFAULT 0,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

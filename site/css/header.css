@@ -139,7 +139,7 @@
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
 .sh-nav__item.is-open .sh-mega { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-.sh-mega__inner { display: grid; grid-template-columns: 1fr 1.2fr 1.1fr; gap: 40px; padding-top: 32px; padding-bottom: 36px; }
+.sh-mega__inner { display: grid; grid-template-columns: 1.2fr 1.1fr; gap: 40px; padding-top: 32px; padding-bottom: 36px; }
 .sh-mega__title { margin: 0 0 14px; font-family: var(--f-body, inherit); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sh-muted); }
 .sh-mega__brands li a { display: block; padding: 8px 0; font-weight: 600; }
 .sh-mega__brands li a:hover { color: var(--sh-primary); text-decoration: underline; }

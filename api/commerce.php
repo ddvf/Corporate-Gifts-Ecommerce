@@ -103,7 +103,7 @@ function load_cart(PDO $pdo, string $sessionKey, bool $forUpdate = false): array
                 (SELECT pi.image_path FROM product_images pi WHERE pi.product_id=p.id
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image
          FROM cart_items ci INNER JOIN products p ON p.id=ci.product_id
-         WHERE ci.session_key=? AND p.is_active=1 ORDER BY ci.created_at ASC, ci.id ASC'
+         WHERE ci.session_key=? AND p.is_active=1 AND p.price IS NOT NULL ORDER BY ci.created_at ASC, ci.id ASC'
         . ($forUpdate ? ' FOR UPDATE' : ''), [$sessionKey])->fetchAll();
 
     $subtotal = 0;

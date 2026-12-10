@@ -35,7 +35,7 @@ async function run() {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(home);
     await checkTheme(page, 'Home');
-    for (const selector of ['#cat-grid', '#new-grid', '#brand-grid']) {
+    for (const selector of ['#cat-grid', '#new-grid']) {
       await page.locator(selector + ' a').first().waitFor();
     }
     await page.locator('#cat-grid img,#new-grid img').evaluateAll(images =>
@@ -45,11 +45,11 @@ async function run() {
     await page.locator('#prev').click();
     await page.waitForFunction(() => document.querySelector('#track').scrollLeft === 0);
 
-    const brand = page.locator('#brand-grid a').first();
-    const name = (await brand.locator('img').count()) ? await brand.locator('img').getAttribute('alt') : await brand.innerText();
-    await brand.click();
-    await page.locator('.product-card').first().waitFor();
-    assert((await page.locator('.product-brand').allTextContents()).every(item => item === name));
+    assert.equal(await page.locator('#brand-grid, [data-brand-list], a[href$="#brands"]').count(), 0);
+    const catalogueLink = page.getByRole('link', { name: 'Explore our catalogue' });
+    assert.equal(await catalogueLink.getAttribute('target'), '_blank');
+    const cataloguePdf = await page.request.head(new URL(await catalogueLink.getAttribute('href'), home).href);
+    assert(cataloguePdf.ok());
     await page.goto(home);
     await page.locator('#cat-grid a').first().click();
     await page.locator('.product-card').first().waitFor();

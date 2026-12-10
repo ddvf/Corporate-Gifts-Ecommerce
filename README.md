@@ -39,6 +39,11 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 
 ## Upgrading an existing shop
 
+For a shop that already has the original catalogue, import [the catalogue update](migrations/003_catalogue.sql) once. It adds products by SKU and retains existing orders, reviews and local prices. Fresh installations get the same catalogue through `seed.sql`.
+
+The homepage opens [the original catalogue PDF](site/assets/alqoud-gifts-catalogue.pdf). Supplier images and their small grid versions are checked in under `site/assets/supplier/`. The [image index](sources/catalogue/supplier-images.json) records each supplier model’s PDF page and whether its image is a photograph, silhouette or material illustration. Retail additions use the supplied preview artwork where no supplier photograph was identified.
+
+
 If you already have the cart, orders and reviews on `main`, select the existing `shop` database in phpMyAdmin and import only [the users migration](migrations/001-create-users.sql). It adds the users table without replacing catalogue data, orders or reviews. Keep your existing `api/config.php`.
 
 For older catalogue-only installations, apply [commerce](migrations/001_commerce_tables.sql) and [reviews and cart options](migrations/002_reviews_and_cart_options.sql) first, then import the users migration into `shop`. Back up your database before upgrading.
@@ -58,9 +63,9 @@ The database is named `shop`.
    - `product_options`
    - `blog_posts`
 3. Import `seed.sql` **after** `schema.sql`. It inserts:
-   - 16 categories
-   - 3 fictional brands
-   - 40 sample products
+   - The original storefront and the 280 additional products supplied with prices
+   - Supplier models and custom print items from QF CG V1, available by quote
+   - The full category directory, including packaging, badges, ID supplies and printed stationery
    - 5 published blog posts
 
 **Important:** Importing `schema.sql` drops and recreates the project tables, including carts, orders and reviews. Running `seed.sql` replaces the sample catalogue data. Back up any data you need before importing these files.
@@ -186,7 +191,7 @@ The header, navigation, Reseller Portal mega menu, mobile drawer, footer and flo
 ```
 
 - After adding an item to the cart, update the header count with `document.dispatchEvent(new Event('cart:updated'))` or `window.SiteHeader.refreshCartCount()`.
-- The script calls `api/cart.php`, `api/brands.php`, `api/categories.php`, `api/products.php?search=` and `api/newsletter.php`. If any of them fail, it uses `site/js/mock-header-data.js` and logs a console warning.
+- The header loads the cart count, categories and product search suggestions. Newsletter signups go to `api/newsletter.php` on the PHP site.
 - The company website, contact details and WhatsApp number are constants at the top of `header.js`. On screens narrower than 1360 px the WhatsApp link moves into the header so it stays clear of the shopping controls.
 - Test page: `site/header-demo.html`.
 

@@ -24,7 +24,8 @@ async function checkProducts(page, route, width) {
   await page.locator('.quick-view').first().click();
   const detail = page.locator('dialog .preview-image');
   await detail.evaluate(image => image.decode());
-  assert(await detail.evaluate(image => image.naturalWidth >= 900 && !image.currentSrc.includes('/cards/')));
+  assert(await detail.evaluate(image => !image.currentSrc.includes('/cards/') && !image.currentSrc.endsWith('-320.webp')
+    && (image.currentSrc.endsWith('.svg') || Math.max(image.naturalWidth, image.naturalHeight) >= 900)));
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'detached' });
   console.log(`${route} at ${width}px: ${Math.round(boxes[0].width)} × ${Math.round(boxes[0].height)} thumbnail`);
@@ -42,11 +43,10 @@ async function checkFilterRecovery(page) {
   await page.waitForURL(new URL('all-products.html#catalogue', site).href);
 
   await page.goto(tech.href + '&brand=retired-test-brand');
-  await empty.getByText('Brand not found.').waitFor();
-  await empty.getByRole('button', { name: 'Clear filters' }).click();
   await page.locator('.product-card').first().waitFor();
-  assert.equal(page.url(), tech.href);
-  console.log('Category search and outdated brand links recover to the selected category.');
+  assert(await page.locator('input[value="technology"]').isChecked());
+  assert.equal(await page.locator('#brand-options').count(), 0);
+  console.log('Category search recovers and old brand URLs still open the category.');
 }
 
 async function checkMobileFilterHistory(page) {
@@ -67,8 +67,15 @@ async function checkMobileFilterHistory(page) {
 
 async function checkRelatedProductPreview(page) {
   await page.goto(new URL('product.html?slug=recycled-cotton-tote', site).href);
-  const card = page.locator('#related-grid [data-product-slug="bamboo-desk-organiser"]');
-  assert(await card.locator('.product-media img').getAttribute('srcset'), 'Related cards should use responsive thumbnails');
+  const related = page.locator('#related-grid [data-product-slug]').first();
+  const relatedName = await related.locator('h3 a').textContent();
+  await related.locator('.quick-view').click();
+  assert.equal(await page.locator('dialog .preview-info h2').textContent(), relatedName);
+  await page.keyboard.press('Escape');
+
+  await page.goto(new URL('all-products.html?search=Bamboo+Desk+Organiser#catalogue', site).href);
+  const card = page.locator('.product-card[data-product-slug="bamboo-desk-organiser"]');
+  assert(await card.locator('.product-media img').getAttribute('srcset'), 'Bamboo organiser should use responsive thumbnails');
   await card.getByRole('button', { name: 'Quick view Bamboo Desk Organiser' }).click();
   const dialog = page.getByRole('dialog');
   const picture = dialog.locator('.preview-image');

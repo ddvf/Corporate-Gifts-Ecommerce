@@ -35,12 +35,16 @@ try {
     if ($quantity === false) {
         json_response(['success' => false, 'message' => 'Enter a whole quantity from 50 to 65,535.'], 400);
     }
+    $product = execute_statement($pdo, 'SELECT price FROM products WHERE id=? AND is_active=1', [$productId])->fetch();
+    if (!$product) {
+        json_response(['success' => false, 'message' => 'Product not found.'], 404);
+    }
+    if ($product['price'] === null) {
+        json_response(['success' => false, 'message' => 'Request a quote for this product.'], 422);
+    }
     if ($method === 'PUT') {
         execute_statement($pdo, 'UPDATE cart_items SET quantity=? WHERE session_key=? AND product_id=? AND option_key=?', [$quantity, $sessionKey, $productId, $key]);
         cart_response($pdo, $sessionKey);
-    }
-    if (!execute_statement($pdo, 'SELECT id FROM products WHERE id=? AND is_active=1', [$productId])->fetchColumn()) {
-        json_response(['success' => false, 'message' => 'Product not found.'], 404);
     }
     $labels = [];
     if ($ids) {

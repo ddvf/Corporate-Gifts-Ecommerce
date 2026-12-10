@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const root = (process.env.SHOP_BASE_URL || 'http://127.0.0.1:8080').replace(/\/+$/, '');
-const category = root + '/site/category.html?slug=technology';
+const category = root + '/site/category.html?slug=technology&sort=price_asc';
 const cart = root + '/site/cart.html';
 
 async function run() {

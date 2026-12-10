@@ -44,7 +44,7 @@ One page that sets the look of the whole site. The values live as CSS variables 
 - **Footer**: dark background, four columns
 
 ## Home page structure
-Hero, intro with image carousel, offer banner, top categories, new arrivals, top brands, behind the scenes, request a quote, footer.
+Hero, intro with image carousel, offer banner, top categories, new arrivals, behind the scenes, request a quote, footer.
 
 ## Breakpoints
 - 1024px: grids go to 3 columns
@@ -57,5 +57,5 @@ Hero, intro with image carousel, offer banner, top categories, new arrivals, top
 - Reduced motion is respected
 
 ## Data
-- Categories, products and brands come from the PHP API (`categories.php`, `products.php?new=1`, `brands.php`)
+- Categories and new arrivals come from the PHP API (`categories.php` and `products.php?new=1`) or the public homepage JSON on GitHub Pages.
 - If the API fails, each section shows a short message instead of breaking the page
