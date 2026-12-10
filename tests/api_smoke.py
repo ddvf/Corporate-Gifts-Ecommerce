@@ -32,7 +32,7 @@ expect("categories 200", status == 200 and data["success"] is True)
 categories = {row["slug"]: row["product_count"] for row in data["data"]}
 expect("supplier categories", {"pins-and-badges", "id-solutions", "product-packaging", "printed-stationery"} <= categories.keys())
 total = sum(categories.values())
-expect("retail and supplier catalogue", total > 320 and categories["eco-friendly-and-sustainable-gifts"] >= 20)
+expect("at least 50 published products per seeded category", len(categories) >= 20 and min(categories.values(), default=0) >= 50)
 
 # Existing PHP integrations can still query the historical brand associations.
 status, data = call("/api/brands.php")
