@@ -93,4 +93,3 @@ export function orderArtwork() {
     return new File([bytes], mime === 'image/png' ? 'logo.png' : 'logo.jpg', { type: mime });
   }};
 }
-
