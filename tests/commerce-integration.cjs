@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const shopFromCategory = require('./category-shopping.cjs');
 const { randomUUID } = require('node:crypto');
 const { chromium } = require('playwright');
 
@@ -12,6 +13,9 @@ async function run() {
     const page = await browser.newPage({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    await shopFromCategory(page, root + '/site/');
+    await page.locator('.cart-line .remove').click();
+    await page.getByText('Your cart is empty', { exact: true }).waitFor();
     const email = `integration-${Date.now()}@example.invalid`;
     await page.goto(`${root}/site/custom-branding.html`);
     const logo = page.locator('#quote-form #logo');

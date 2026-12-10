@@ -20,7 +20,7 @@
           <h1>All Products</h1>
           <p>Find branded gifts for your team, clients and events.</p>
           <div class="directory-search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="collection-search" aria-label="Find a category or product" placeholder="Find a category or product"></div>
-          <div id="category-jumps" aria-label="Filter categories" class="category-jumps"></div>
+          <div id="category-jumps" role="group" aria-label="Filter products by category" class="category-jumps"></div>
         </div>
       </div>
       <div class="container directory-body">
@@ -39,7 +39,7 @@
           </aside>
           <button type="button" id="filter-overlay" aria-label="Close filters" hidden></button>
           <div class="results">
-            <div class="section-top"><h1 id="catalogue-heading">All products</h1><p id="result-count" role="status"></p></div>
+            <div class="section-top"><h2 id="catalogue-heading" tabindex="-1">All products</h2><p id="result-count" role="status"></p></div>
             <div class="toolbar">
               <form id="search-form" role="search"><input id="product-search" type="search" maxlength="100" aria-label="Search products" placeholder="Search gifts or SKU"><button type="submit">Search</button></form>
               <button type="button" id="mobile-filters" aria-controls="filter-sidebar" aria-expanded="false">Filters<span id="mobile-filter-count"></span></button>

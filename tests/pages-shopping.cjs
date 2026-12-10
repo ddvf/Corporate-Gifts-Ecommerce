@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const shopFromCategory = require('./category-shopping.cjs');
 
 async function fill(form, values) {
   for (const [name, value] of Object.entries(values)) await form.locator('[name="' + name + '"]').fill(value);
@@ -55,8 +56,7 @@ module.exports = async function checkShopping(page, site, productURL) {
   await page.waitForFunction(() => document.querySelector('.qty')?.value === '75');
   await page.locator('.cart-line .remove').click();
   await page.getByText('Your cart is empty', { exact: true }).waitFor();
-  await go('all-products.html#catalogue');
-  await submit(page.locator('.product-card .add-to-cart').first());
+  await shopFromCategory(page, site);
   await checkout();
   await go('cart.html');
   await page.getByText('Your cart is empty', { exact: true }).waitFor();
