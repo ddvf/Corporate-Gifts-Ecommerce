@@ -1,5 +1,6 @@
 """Refresh the committed card images from the shipped WebPs. Requires Pillow."""
 import json
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -31,3 +32,13 @@ for record in records.values():
         }
 
 manifest.write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+for folder in ("supplier", "retail"):
+    for source in (site / "assets" / folder).glob("*.webp"):
+        if not re.fullmatch(r"p\d+-\d+|alg-\d{3}", source.stem):
+            continue
+        with Image.open(source) as image:
+            for width, quality in ((320, 87), (640, 90)):
+                target = source.with_name(f"{source.stem}-{width}.webp")
+                resized = image.resize((width, width), Image.Resampling.LANCZOS)
+                resized.save(target, "WEBP", quality=quality, method=5)

@@ -1,4 +1,4 @@
-import { $, api, categoryURL, el, imageManifest, money, route, productPage, preview, storeFetch } from './js/common.js';
+import { $, api, cataloguePreview, categoryURL, el, imageManifest, money, route, productPage, preview, storeFetch } from './js/common.js';
 
 const slides = [
   ['choose-gifts', 'A selection of corporate gifts'],
@@ -37,7 +37,7 @@ async function populate(id, title, subtitle, request, render) {
 
 async function renderCards(grid, cards) {
   const photos = await previews;
-  grid.innerHTML = cards.map(card => Card({ ...card, preview: photos.get(card.image) })).join('');
+  grid.innerHTML = cards.map(card => Card({ ...card, preview: photos.get(card.image) || cataloguePreview(card.image) })).join('');
 }
 
 populate('cat', 'Top categories', 'Explore gifts by category.', api('categories.php'), (grid, categories) =>

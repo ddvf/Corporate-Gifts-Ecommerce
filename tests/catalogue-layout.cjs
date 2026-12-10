@@ -111,6 +111,18 @@ async function checkProductRecovery(page) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || undefined });
   try {
+    const retina = await browser.newPage({ viewport: { width: 1059, height: 900 }, deviceScaleFactor: 2 });
+    await retina.goto(new URL('all-products.html?search=2015-A#catalogue', site).href);
+    const clip = retina.locator('[data-product-slug="qf-2015-a"]');
+    const thumbnail = clip.locator('.product-media img');
+    await thumbnail.evaluate(image => image.decode());
+    const selected = await thumbnail.evaluate(image => new URL(image.currentSrc).pathname);
+    assert.match(selected, /\/supplier\/p204-\d+-640\.webp$/, 'High-density cards should load the 640px photograph');
+    await clip.locator('.quick-view').click();
+    const detail = retina.locator('.preview-image');
+    await detail.evaluate(image => image.decode());
+    assert.deepEqual(await detail.evaluate(image => [image.naturalWidth, image.naturalHeight]), [1200, 1200]);
+    await retina.close();
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     for (const width of [390, 768, 1059, 1440]) {
       await page.setViewportSize({ width, height: 900 });

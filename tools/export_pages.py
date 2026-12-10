@@ -87,9 +87,10 @@ def copy_image(site, ref):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
         shutil.copyfile(src, dest)
-    if src.parent == SITE / "assets/supplier" and not src.stem.endswith("-320"):
-        thumb = src.with_name(src.stem + "-320.webp")
-        shutil.copyfile(thumb, dest.with_name(thumb.name))
+    if src.parent in (SITE / "assets/supplier", SITE / "assets/retail") and re.fullmatch(r"p\d+-\d+|alg-\d{3}", src.stem):
+        for width in (320, 640):
+            thumb = src.with_name(f"{src.stem}-{width}.webp")
+            shutil.copyfile(thumb, dest.with_name(thumb.name))
 
 
 def build(stage, source):
