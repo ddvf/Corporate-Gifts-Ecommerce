@@ -71,8 +71,8 @@ async function loadPost() {
   try {
     if (!slug) throw Object.assign(new Error('Choose a story from the journal.'), { status: 404 });
     const [{ data }] = await Promise.all([api('blog-post.php', { slug }), assetsReady]);
-    document.title = data.title + ' | Alqoud Gifts';
-    const title = el('header', { class: 'article-intro' }, el('p', { class: 'eyebrow', text: 'Alqoud Blog' }), el('h1', { text: data.title }), el('p', { class: 'standfirst', text: data.excerpt }), byline(data));
+    document.title = data.title + ' | AlQoud Gifts';
+    const title = el('header', { class: 'article-intro' }, el('p', { class: 'eyebrow', text: 'AlQoud Blog' }), el('h1', { text: data.title }), el('p', { class: 'standfirst', text: data.excerpt }), byline(data));
     const body = el('div', { class: 'article-body' });
     for (const para of data.content.split(/\r?\n\s*\r?\n/).filter(Boolean)) body.append(el('p', { text: para }));
     article.replaceChildren(title, imageNode(asset(data)?.image || data.image, '', 'article-photo', true), body,

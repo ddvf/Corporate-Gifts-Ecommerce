@@ -171,7 +171,7 @@ function renderProduct(product) {
   }
 
   document.getElementById("product-page").hidden = false;
-  document.title = product.name + " | Alqoud Gifts";
+  document.title = product.name + " | AlQoud Gifts";
 }
 
 const TABS = [

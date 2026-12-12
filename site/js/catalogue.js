@@ -40,7 +40,7 @@ function updateView(scroll = false) {
       closeFilters();
       $('#collection-search').focus({ preventScroll: true });
     }
-    document.title = 'All products | Alqoud Gifts';
+    document.title = 'All products | AlQoud Gifts';
     if (directoryMembers) renderDirectory();
     else if (!directoryLoading) loadDirectory();
   }
@@ -82,7 +82,7 @@ function updateControls(state) {
   const category = selectedCategory(state);
   const title = state.category ? category?.name || 'Collection not found' : 'All products';
   $('#catalogue-heading').textContent = title;
-  document.title = `${title} | Alqoud Gifts`;
+  document.title = `${title} | AlQoud Gifts`;
   $('#breadcrumb-current').textContent = title;
   const chips = [];
   const chip = (text, remove) => { const b = button(`${text} ×`, remove, 'filter-chip'); b.setAttribute('aria-label', `Remove ${text} filter`); chips.push(b); };
