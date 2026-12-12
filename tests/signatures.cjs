@@ -77,6 +77,10 @@ async function check(browser, width, height, fallback = false) {
       () =>
         document.querySelector('.choice.all').style.opacity === '1' &&
         Math.abs(
+          document.getElementById('stage').getBoundingClientRect().top -
+            parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+        ) < 2 &&
+        Math.abs(
           document.getElementById('stage').getBoundingClientRect().bottom -
             document.getElementById('journey').getBoundingClientRect().bottom
         ) < 2
@@ -107,7 +111,10 @@ async function check(browser, width, height, fallback = false) {
     ),
     []
   );
-  if (!fallback) await p.emulateMedia({ reducedMotion: 'reduce' });
+  if (!fallback) {
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await p.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
   await opened();
   const cards = p.locator('#grid .product-card');
   for (const cat of [...categories, '']) {

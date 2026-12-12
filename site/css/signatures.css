@@ -927,10 +927,10 @@ html {
     top: 33%;
   }
 }
+.journey.is-quiet {
+  --journey: 32vh;
+}
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --journey: 32vh;
-  }
   #introHint svg {
     animation: none;
   }
