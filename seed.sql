@@ -1,4 +1,4 @@
--- Sample catalogue for the Alqoud Gifts shop.
+-- Sample catalogue for the AlQoud Gifts shop.
 -- 16 categories, 3 fictional brands, 40 products, 5 published blog posts.
 -- Image paths are placeholders. The design team supplies the real files.
 -- Safe to re-run on a database that only contains this catalogue.
@@ -39,7 +39,7 @@ INSERT INTO brands (id, name, slug, description, logo_path, sort_order) VALUES
 (3, 'Pebble & Pine', 'pebble-and-pine', 'Fictional brand for lower-impact materials and active-lifestyle products.', 'images/brands/pebble-and-pine.png', 3);
 
 INSERT INTO products (id, category_id, brand_id, name, slug, sku, short_description, description, specifications, price, is_new, is_active, created_at) VALUES
-(1, 1, 3, 'Recycled Cotton Tote', 'recycled-cotton-tote', 'ALG-001', 'A roomy everyday tote in recycled cotton for events and retail handouts.', 'The Recycled Cotton Tote is built for Alqoud Gifts welcome kits and exhibition bags. It has long handles, a flat base and a large front panel for a one-colour or full-colour logo.', 'Material: Recycled cotton canvas
+(1, 1, 3, 'Recycled Cotton Tote', 'recycled-cotton-tote', 'ALG-001', 'A roomy everyday tote in recycled cotton for events and retail handouts.', 'The Recycled Cotton Tote is built for AlQoud Gifts welcome kits and exhibition bags. It has long handles, a flat base and a large front panel for a one-colour or full-colour logo.', 'Material: Recycled cotton canvas
 Capacity: 18 litres
 Handle drop: 28 cm
 Print area: 25 x 25 cm', 3.000, 1, 1, '2026-10-17 09:00:00'),
@@ -111,7 +111,7 @@ Bag: Included', 18.500, 0, 1, '2026-11-02 09:00:00'),
 Safety: Breakaway clip
 Holder: Clear portrait
 Print: One or both sides', 2.000, 0, 1, '2026-11-03 09:00:00'),
-(19, 7, 1, 'Welcome Desk Set', 'welcome-desk-set', 'ALG-019', 'A notebook, pen and mug packed together for a first-week welcome.', 'The Welcome Desk Set groups three everyday pieces in one box. Alqoud Gifts sample copy on the belly band can be replaced with the client name.', 'Includes: Journal, pen and mug
+(19, 7, 1, 'Welcome Desk Set', 'welcome-desk-set', 'ALG-019', 'A notebook, pen and mug packed together for a first-week welcome.', 'The Welcome Desk Set groups three everyday pieces in one box. AlQoud Gifts sample copy on the belly band can be replaced with the client name.', 'Includes: Journal, pen and mug
 Box: Rigid mailer
 Band: Printed belly band
 Lead time note: Allow time for marking', 11.500, 1, 1, '2026-11-04 09:00:00'),
@@ -386,39 +386,39 @@ INSERT INTO product_options (product_id, option_name, option_value, sort_order) 
 INSERT INTO blog_posts (title, slug, excerpt, content, image_path, author, is_published, published_at) VALUES
 ('How to choose corporate gifts people keep', 'how-to-choose-corporate-gifts-people-keep', 'A short guide to picking gifts that get used after the event, instead of gifts that sit in a drawer.', 'Start with the moment. A conference badge needs to be cheap and light. A client thank-you can cost more and should feel specific.
 
-Then check three things: will the person use it in a normal week, is there a clear place for the logo, and can you deliver the quantity on time? Alqoud Gifts uses those three questions before a quote is built.
+Then check three things: will the person use it in a normal week, is there a clear place for the logo, and can you deliver the quantity on time? AlQoud Gifts uses those three questions before a quote is built.
 
 Useful beats novel. Bottles, notebooks and chargers win because they already have a job. A gift with no job is the one most likely to be left behind.
 
-Finally, match the gift to the relationship. Staff kits can be consistent. Leadership gifts can be fewer and more carefully finished. The same catalogue can serve both if the sets are planned that way.', 'images/blog/choose-gifts.jpg', 'Alqoud Gifts', 1, '2026-11-02 09:00:00'),
+Finally, match the gift to the relationship. Staff kits can be consistent. Leadership gifts can be fewer and more carefully finished. The same catalogue can serve both if the sets are planned that way.', 'images/blog/choose-gifts.jpg', 'AlQoud Gifts', 1, '2026-11-02 09:00:00'),
 ('Planning branded merchandise for a conference', 'planning-branded-merchandise-for-a-conference', 'What to order, when to order it, and what to leave out of a conference merchandise plan.', 'Count the people first. Delegates, speakers, staff and a small spare pile are four different numbers. Ordering one round quantity for all of them usually wastes the expensive items.
 
 Lanyards, badges and a simple giveaway cover almost everyone. Save bottles, notebooks and tech gifts for speakers, sponsors and the staff who are on site all week.
 
 Artwork should be locked before production, not during it. A late logo file is the most common reason a stand opens with plain lanyards.
 
-Pack a small repair kit for the booth: extra badges, spare lanyards and a few unmarked items. Alqoud Gifts recommends that spare pile in every conference quote.', 'images/blog/conference-merchandise.jpg', 'Alqoud Gifts', 1, '2026-11-08 09:00:00'),
+Pack a small repair kit for the booth: extra badges, spare lanyards and a few unmarked items. AlQoud Gifts recommends that spare pile in every conference quote.', 'images/blog/conference-merchandise.jpg', 'AlQoud Gifts', 1, '2026-11-08 09:00:00'),
 ('Sustainable gifting for modern teams', 'sustainable-gifting-for-modern-teams', 'Lower-waste gifting is mostly about choosing items people already need.', 'A recycled tote only helps if someone carries it. A bamboo organiser only helps if it replaces a plastic cup of pens. The material is the second decision, after use.
 
 Ask suppliers what the item is made from, whether a part can be refilled, and how it should be packed. A glass carafe in a huge foam carton can undo the point of the gift.
 
-Alqoud Gifts groups lower-impact products under Eco-friendly and Sustainable Gifts so teams can browse them together. They are still normal catalogue items, with normal logo areas.
+AlQoud Gifts groups lower-impact products under Eco-friendly and Sustainable Gifts so teams can browse them together. They are still normal catalogue items, with normal logo areas.
 
-Be honest on the product page. Say recycled cotton if that is the cloth. Do not stretch a single material claim across a whole gift set.', 'images/blog/sustainable-gifting.jpg', 'Alqoud Gifts', 1, '2026-11-12 09:00:00'),
+Be honest on the product page. Say recycled cotton if that is the cloth. Do not stretch a single material claim across a whole gift set.', 'images/blog/sustainable-gifting.jpg', 'AlQoud Gifts', 1, '2026-11-12 09:00:00'),
 ('A simple guide to logo placement', 'a-simple-guide-to-logo-placement', 'Where a mark should sit on bottles, shirts, notebooks and small giveaways.', 'One clear mark is better than four faint ones. Pick the surface people actually see: the chest of a polo, the front of a notebook, the centre of a bottle.
 
 Leave a margin. Embroidery that runs into a seam, and print that touches a lid thread, both look unfinished. The product page options do not replace a quick mockup.
 
 Small metal items such as pens and keyrings should be laser-marked or debossed. A full-colour print on a tiny barrel usually turns to a blur.
 
-Send the logo as a vector, with the colour values written down. Alqoud Gifts can then keep the same mark consistent across a shirt, a bottle and a box.', 'images/blog/logo-placement.jpg', 'Alqoud Gifts', 1, '2026-11-18 09:00:00'),
+Send the logo as a vector, with the colour values written down. AlQoud Gifts can then keep the same mark consistent across a shirt, a bottle and a box.', 'images/blog/logo-placement.jpg', 'AlQoud Gifts', 1, '2026-11-18 09:00:00'),
 ('Welcome kits for new employees', 'welcome-kits-for-new-employees', 'A practical first-week kit is more welcome than a single novelty item.', 'A new colleague needs something for the desk, something to write with, and something to drink from. That is why the sample Welcome Desk Set pairs a journal, a pen and a mug.
 
 Add the person by name on a card or a band. The products can stay standard while the note makes the kit feel individual.
 
 Order against confirmed start dates, with a small buffer for last-minute joiners. Kits that arrive a week late miss the point.
 
-Keep a stored list of sizes if the kit later grows to include a polo or a jacket. Apparel without a size check is the fastest way to create returns.', 'images/blog/welcome-kits.jpg', 'Alqoud Gifts', 1, '2026-11-22 09:00:00');
+Keep a stored list of sizes if the kit later grows to include a polo or a jacket. Apparel without a size check is the fastest way to create returns.', 'images/blog/welcome-kits.jpg', 'AlQoud Gifts', 1, '2026-11-22 09:00:00');
 
 INSERT INTO reviews (product_id, name, rating, comment, created_at)
 SELECT p.id, t.reviewer, t.stars,
@@ -456,7 +456,7 @@ INSERT INTO categories(name,slug,image_path,sort_order) VALUES
 ('Printed Stationery', 'printed-stationery', 'assets/supplier/p273-50987.webp', '20')
 ON DUPLICATE KEY UPDATE slug=VALUES(slug);
 INSERT INTO brands(name,slug,logo_path,sort_order) VALUES
-('Alqoud Gifts Catalogue','alqoud-catalogue','assets/mark.svg',4)
+('AlQoud Gifts Catalogue','alqoud-catalogue','assets/mark.svg',4)
 ON DUPLICATE KEY UPDATE slug=VALUES(slug);
 INSERT INTO incoming_products VALUES
 ('QF-JU-WCP-BR', 'qf-ju-wcp-br', 'Bamboo Wireless Charger · JU-WCP-BR', 'technology', 'alqoud-catalogue', 'Bamboo Wireless Charger', 'Bamboo Wireless Charger. Compatible with all mobile devices that support QI wireless charging (latest generations of Android and iPhone). Input: 9V / 2A. Wireless output: 10W. Product Size : 90 x 90 x 9 mm, Printing Options : Screen Printing, UV Printing, Laser Engraving', 'Supplier model: JU-WCP-BR
@@ -5320,7 +5320,7 @@ SET p.price = rate.unit_price
 WHERE p.price IS NULL;
 DROP TEMPORARY TABLE catalogue_unit_prices;
 
--- Alqoud house catalogue. Each SKU represents one individually priced item, set or pack.
+-- AlQoud house catalogue. Each SKU represents one individually priced item, set or pack.
 -- Reapplying this migration preserves existing product edits, images and order references.
 USE shop;
 SET NAMES utf8mb4;

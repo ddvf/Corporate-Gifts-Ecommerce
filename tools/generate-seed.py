@@ -52,7 +52,7 @@ brands = [
 products = [
     (1, 1, 3, "Recycled Cotton Tote", "recycled-cotton-tote", "ALG-001",
      "A roomy everyday tote in recycled cotton for events and retail handouts.",
-     "The Recycled Cotton Tote is built for Alqoud Gifts welcome kits and exhibition bags. It has long handles, a flat base and a large front panel for a one-colour or full-colour logo.",
+     "The Recycled Cotton Tote is built for AlQoud Gifts welcome kits and exhibition bags. It has long handles, a flat base and a large front panel for a one-colour or full-colour logo.",
      "Material: Recycled cotton canvas\nCapacity: 18 litres\nHandle drop: 28 cm\nPrint area: 25 x 25 cm",
      "3.000", 1, [("Colour", ["Natural", "Forest", "Charcoal"])]),
     (2, 1, 3, "Bamboo Desk Organiser", "bamboo-desk-organiser", "ALG-002",
@@ -142,7 +142,7 @@ products = [
      "2.000", 0, [("Colour", ["Black", "Royal Blue", "Red"])]),
     (19, 7, 1, "Welcome Desk Set", "welcome-desk-set", "ALG-019",
      "A notebook, pen and mug packed together for a first-week welcome.",
-     "The Welcome Desk Set groups three everyday pieces in one box. Alqoud Gifts sample copy on the belly band can be replaced with the client name.",
+     "The Welcome Desk Set groups three everyday pieces in one box. AlQoud Gifts sample copy on the belly band can be replaced with the client name.",
      "Includes: Journal, pen and mug\nBox: Rigid mailer\nBand: Printed belly band\nLead time note: Allow time for marking",
      "11.500", 1, [("Theme", ["Neutral", "Forest"])]),
     (20, 7, 2, "Traveller Gift Box", "traveller-gift-box", "ALG-020",
@@ -257,7 +257,7 @@ posts = [
      "how-to-choose-corporate-gifts-people-keep",
      "A short guide to picking gifts that get used after the event, instead of gifts that sit in a drawer.",
      "Start with the moment. A conference badge needs to be cheap and light. A client thank-you can cost more and should feel specific.\n\n"
-     "Then check three things: will the person use it in a normal week, is there a clear place for the logo, and can you deliver the quantity on time? Alqoud Gifts uses those three questions before a quote is built.\n\n"
+     "Then check three things: will the person use it in a normal week, is there a clear place for the logo, and can you deliver the quantity on time? AlQoud Gifts uses those three questions before a quote is built.\n\n"
      "Useful beats novel. Bottles, notebooks and chargers win because they already have a job. A gift with no job is the one most likely to be left behind.\n\n"
      "Finally, match the gift to the relationship. Staff kits can be consistent. Leadership gifts can be fewer and more carefully finished. The same catalogue can serve both if the sets are planned that way.",
      "images/blog/choose-gifts.jpg", "2026-11-02 09:00:00"),
@@ -267,14 +267,14 @@ posts = [
      "Count the people first. Delegates, speakers, staff and a small spare pile are four different numbers. Ordering one round quantity for all of them usually wastes the expensive items.\n\n"
      "Lanyards, badges and a simple giveaway cover almost everyone. Save bottles, notebooks and tech gifts for speakers, sponsors and the staff who are on site all week.\n\n"
      "Artwork should be locked before production, not during it. A late logo file is the most common reason a stand opens with plain lanyards.\n\n"
-     "Pack a small repair kit for the booth: extra badges, spare lanyards and a few unmarked items. Alqoud Gifts recommends that spare pile in every conference quote.",
+     "Pack a small repair kit for the booth: extra badges, spare lanyards and a few unmarked items. AlQoud Gifts recommends that spare pile in every conference quote.",
      "images/blog/conference-merchandise.jpg", "2026-11-08 09:00:00"),
     ("Sustainable gifting for modern teams",
      "sustainable-gifting-for-modern-teams",
      "Lower-waste gifting is mostly about choosing items people already need.",
      "A recycled tote only helps if someone carries it. A bamboo organiser only helps if it replaces a plastic cup of pens. The material is the second decision, after use.\n\n"
      "Ask suppliers what the item is made from, whether a part can be refilled, and how it should be packed. A glass carafe in a huge foam carton can undo the point of the gift.\n\n"
-     "Alqoud Gifts groups lower-impact products under Eco-friendly and Sustainable Gifts so teams can browse them together. They are still normal catalogue items, with normal logo areas.\n\n"
+     "AlQoud Gifts groups lower-impact products under Eco-friendly and Sustainable Gifts so teams can browse them together. They are still normal catalogue items, with normal logo areas.\n\n"
      "Be honest on the product page. Say recycled cotton if that is the cloth. Do not stretch a single material claim across a whole gift set.",
      "images/blog/sustainable-gifting.jpg", "2026-11-12 09:00:00"),
     ("A simple guide to logo placement",
@@ -283,7 +283,7 @@ posts = [
      "One clear mark is better than four faint ones. Pick the surface people actually see: the chest of a polo, the front of a notebook, the centre of a bottle.\n\n"
      "Leave a margin. Embroidery that runs into a seam, and print that touches a lid thread, both look unfinished. The product page options do not replace a quick mockup.\n\n"
      "Small metal items such as pens and keyrings should be laser-marked or debossed. A full-colour print on a tiny barrel usually turns to a blur.\n\n"
-     "Send the logo as a vector, with the colour values written down. Alqoud Gifts can then keep the same mark consistent across a shirt, a bottle and a box.",
+     "Send the logo as a vector, with the colour values written down. AlQoud Gifts can then keep the same mark consistent across a shirt, a bottle and a box.",
      "images/blog/logo-placement.jpg", "2026-11-18 09:00:00"),
     ("Welcome kits for new employees",
      "welcome-kits-for-new-employees",
@@ -297,7 +297,7 @@ posts = [
 
 start = datetime(2026, 10, 17, 9, 0, 0)
 lines = []
-lines.append("-- Sample catalogue for the Alqoud Gifts shop.")
+lines.append("-- Sample catalogue for the AlQoud Gifts shop.")
 lines.append("-- 16 categories, 3 fictional brands, 40 products, 5 published blog posts.")
 lines.append("-- Image paths are placeholders. The design team supplies the real files.")
 lines.append("-- Safe to re-run on a database that only contains this catalogue.")
@@ -376,7 +376,7 @@ for title, slug, excerpt, content, image, published in posts:
     post_rows.append(
         "(" + ", ".join([
             sql_str(title), sql_str(slug), sql_str(excerpt), sql_str(content),
-            sql_str(image), sql_str("Alqoud Gifts"), "1", sql_str(published),
+            sql_str(image), sql_str("AlQoud Gifts"), "1", sql_str(published),
         ]) + ")"
     )
 lines.append(",\n".join(post_rows) + ";")

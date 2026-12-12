@@ -17,7 +17,7 @@ INSERT INTO categories(name,slug,image_path,sort_order) VALUES
 ('Printed Stationery', 'printed-stationery', 'assets/supplier/p273-50987.webp', '20')
 ON DUPLICATE KEY UPDATE slug=VALUES(slug);
 INSERT INTO brands(name,slug,logo_path,sort_order) VALUES
-('Alqoud Gifts Catalogue','alqoud-catalogue','assets/mark.svg',4)
+('AlQoud Gifts Catalogue','alqoud-catalogue','assets/mark.svg',4)
 ON DUPLICATE KEY UPDATE slug=VALUES(slug);
 INSERT INTO incoming_products VALUES
 ('QF-JU-WCP-BR', 'qf-ju-wcp-br', 'Bamboo Wireless Charger · JU-WCP-BR', 'technology', 'alqoud-catalogue', 'Bamboo Wireless Charger', 'Bamboo Wireless Charger. Compatible with all mobile devices that support QI wireless charging (latest generations of Android and iPhone). Input: 9V / 2A. Wireless output: 10W. Product Size : 90 x 90 x 9 mm, Printing Options : Screen Printing, UV Printing, Laser Engraving', 'Supplier model: JU-WCP-BR

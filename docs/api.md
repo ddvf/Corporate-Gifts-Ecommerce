@@ -303,7 +303,7 @@ Example response (abridged to one post):
       "slug": "welcome-kits-for-new-employees",
       "excerpt": "A practical first-week kit is more welcome than a single novelty item.",
       "image": "assets/catalogue/hero.webp",
-      "author": "Alqoud Gifts",
+      "author": "AlQoud Gifts",
       "published_at": "2026-11-22 09:00:00"
     }
   ],
@@ -358,7 +358,7 @@ Example response (abridged):
     "excerpt": "Where a mark should sit on bottles, shirts, notebooks and small giveaways.",
     "content": "One clear mark is better than four faint ones.",
     "image": "assets/catalogue/logo-placement.webp",
-    "author": "Alqoud Gifts",
+    "author": "AlQoud Gifts",
     "published_at": "2026-11-18 09:00:00"
   }
 }

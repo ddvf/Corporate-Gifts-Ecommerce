@@ -1,4 +1,4 @@
--- Alqoud Gifts catalogue schema (Sara: database, products API, blog API).
+-- AlQoud Gifts catalogue schema (Sara: database, products API, blog API).
 -- Database name required by the project plan: shop
 --
 -- These six tables are the shared catalogue. Other interns add their own tables

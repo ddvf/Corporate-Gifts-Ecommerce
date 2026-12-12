@@ -1,4 +1,4 @@
-# Alqoud Gifts: Design guide
+# AlQoud Gifts: Design guide
 
 One page that sets the look of the whole site. The values live as CSS variables in `styles.css`. Change them there and every page updates.
 

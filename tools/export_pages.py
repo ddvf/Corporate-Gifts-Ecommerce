@@ -210,9 +210,9 @@ def copy_storefront(stage):
         (site / (name + ".html")).write_text(html, encoding="utf-8")
     (stage / ".nojekyll").touch()
     (stage / "index.html").write_text(
-        '<!doctype html><html lang="en"><meta charset="utf-8"><title>Alqoud Gifts</title>'
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>AlQoud Gifts</title>'
         '<meta http-equiv="refresh" content="0;url=site/index.html">'
-        '<a href="site/index.html">Open Alqoud Gifts</a></html>\n', encoding="utf-8")
+        '<a href="site/index.html">Open AlQoud Gifts</a></html>\n', encoding="utf-8")
 
 
 def publish(artifact, prepare_only):
@@ -234,7 +234,7 @@ def publish(artifact, prepare_only):
         # GitHub Desktop on Windows may check out text as CRLF. Rebuilding the
         # same catalogue should keep the published commit and its existing pin.
         if git("diff", "--cached", "--ignore-cr-at-eol", "--stat", cwd=work):
-            git("commit", "-qm", "Refresh public Alqoud Gifts catalogue", cwd=work)
+            git("commit", "-qm", "Refresh public AlQoud Gifts catalogue", cwd=work)
         snapshot = git("rev-parse", "HEAD", cwd=work)
         source = "refs/heads/feature/sara-backend"
         git("fetch", "-q", "--no-recurse-submodules", "origin", source, cwd=work)

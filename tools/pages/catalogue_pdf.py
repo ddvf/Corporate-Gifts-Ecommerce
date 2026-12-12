@@ -17,7 +17,7 @@ def write_sheet(path, title, paragraphs):
         stream_ref = 5 + number * 2
         objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {stream_ref} 0 R >>".encode())
         stream = b"BT /F1 20 Tf 45 775 Td (" + literal(title) + b") Tj /F1 10 Tf 0 -27 Td 17 TL\n"
-        for line in ["Alqoud Gifts", "", *lines]:
+        for line in ["AlQoud Gifts", "", *lines]:
             stream += b"(" + literal(line) + b") Tj T*\n"
         stream += b"ET\n"
         objects.append(f"<< /Length {len(stream)} >>\nstream\n".encode() + stream + b"endstream")

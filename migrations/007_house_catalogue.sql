@@ -1,4 +1,4 @@
--- Alqoud house catalogue. Each SKU represents one individually priced item, set or pack.
+-- AlQoud house catalogue. Each SKU represents one individually priced item, set or pack.
 -- Reapplying this migration preserves existing product edits, images and order references.
 USE shop;
 SET NAMES utf8mb4;

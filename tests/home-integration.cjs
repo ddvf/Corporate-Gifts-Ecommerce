@@ -23,8 +23,8 @@ async function checkTheme(page, active) {
   for (const family of ['Fraunces', 'Manrope']) assert(theme.loaded.includes(family), family + ' did not load');
   assert(theme.width <= theme.viewport, 'Page overflows horizontally at ' + theme.viewport);
   assert.equal(await page.locator('nav[aria-label="Main"] a[aria-current="page"]').textContent(), active);
-  assert.equal(await page.locator('header .sh-logo').innerText(), 'Alqoud Gifts');
-  assert.equal(await page.locator('footer .sh-logo').innerText(), 'Alqoud Gifts');
+  assert.equal(await page.locator('header .sh-logo').innerText(), 'AlQoud Gifts');
+  assert.equal(await page.locator('footer .sh-logo').innerText(), 'AlQoud Gifts');
 }
 
 async function run() {

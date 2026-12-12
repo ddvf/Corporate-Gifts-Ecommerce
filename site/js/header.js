@@ -16,7 +16,7 @@
   'use strict';
 
   /* ===== Settings: change these in one place ===== */
-  const COMPANY_NAME = 'Alqoud Gifts';
+  const COMPANY_NAME = 'AlQoud Gifts';
   const COMPANY_ABOUT = 'Corporate gifts and branded merchandise for businesses across Bahrain. Add your logo to any product, from 50 units per item.';
   const PROMO_MESSAGE = 'Free logo setup on year-end gift sets. Order before 15 December.';
   const CONTACT_EMAIL = 'Gifts@AlQoud.com';
@@ -238,8 +238,8 @@
     const year = new Date().getFullYear();
     const contactLinks = [
       ['globe', COMPANY_SITE, 'Al Qoud Foundation website'],
-      ['whatsapp', whatsappURL, 'Contact Alqoud Gifts on WhatsApp'],
-      ['mail', 'mailto:' + CONTACT_EMAIL, 'Email Alqoud Gifts']
+      ['whatsapp', whatsappURL, 'Contact AlQoud Gifts on WhatsApp'],
+      ['mail', 'mailto:' + CONTACT_EMAIL, 'Email AlQoud Gifts']
     ].map(([icon, url, label]) =>
       `<li><a href="${esc(url)}"${icon === 'mail' ? '' : ' target="_blank" rel="noopener"'} aria-label="${label}" title="${label}">${ICONS[icon]}</a></li>`).join('');
 

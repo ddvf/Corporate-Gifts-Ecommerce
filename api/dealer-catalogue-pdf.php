@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // These fixed titles contain only ASCII letters and spaces.
 return static function (string $title): string {
-    $stream = "BT /F1 24 Tf 54 730 Td ($title) Tj /F1 12 Tf 0 -32 Td (Alqoud Gifts) Tj 0 -24 Td (Placeholder catalogue for dealer review.) Tj ET\n";
+    $stream = "BT /F1 24 Tf 54 730 Td ($title) Tj /F1 12 Tf 0 -32 Td (AlQoud Gifts) Tj 0 -24 Td (Placeholder catalogue for dealer review.) Tj ET\n";
     $objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',
         '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',

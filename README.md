@@ -1,6 +1,6 @@
-# Alqoud Corporate Gifts
+# AlQoud Corporate Gifts
 
-This repository contains the PHP catalogue API and the Alqoud storefront. Open `site/index.html` through the local web server described below. Home links to the category directory, products and blog.
+This repository contains the PHP catalogue API and the AlQoud storefront. Open `site/index.html` through the local web server described below. Home links to the category directory, products and blog.
 
 ## Where to make changes
 
@@ -39,9 +39,9 @@ This repository contains the PHP catalogue API and the Alqoud storefront. Open `
 
 ## Upgrading an existing shop
 
-Apply outstanding migrations in order: [003 catalogue](migrations/003_catalogue.sql), [004 product photos](migrations/004_catalogue_photos.sql), [005 BHD unit prices](migrations/005_catalogue_prices.sql), [006 private order artwork](migrations/006_order_artwork.sql), [007 house catalogue](migrations/007_house_catalogue.sql), and [008 clip-on work light](migrations/008_clip_on_work_light.sql). A shop already on 007 only needs 008. Fresh installs use `schema.sql` and `seed.sql`.
+Apply outstanding migrations in order: [003 catalogue](migrations/003_catalogue.sql), [004 product photos](migrations/004_catalogue_photos.sql), [005 BHD unit prices](migrations/005_catalogue_prices.sql), [006 private order artwork](migrations/006_order_artwork.sql), [007 house catalogue](migrations/007_house_catalogue.sql), [008 clip-on work light](migrations/008_clip_on_work_light.sql), and [009 AlQoud capitalisation](migrations/009_alqoud_capitalisation.sql). A shop already on 008 only needs 009. Fresh installs use `schema.sql` and `seed.sql`.
 
-The house catalogue adds Alqoud gift sets, original print designs and individual products (ALG-321 through ALG-566, including retired SKUs). Their proposed prices are in BHD per listed unit, set, pack or case. Confirm specifications, pricing and availability with suppliers before accepting live orders.
+The house catalogue adds AlQoud gift sets, original print designs and individual products (ALG-321 through ALG-566, including retired SKUs). Their proposed prices are in BHD per listed unit, set, pack or case. Confirm specifications, pricing and availability with suppliers before accepting live orders.
 
 Migration 005 fills 994 previously unpriced supplier models and preserves existing prices. These are proposed BHD selling prices per catalogue unit for a minimum order of 50. They use comparable priced gifts, product materials, sizes and gift-set contents. Bahrain market references include [Emjay Advertising](https://emjayads.com/corporate-gifting-solutions-bahrain/) and [Gifts Gulf](https://www.giftsgulf.com/locations/bahrain/cities/manama/promotional-products).
 

@@ -24,7 +24,7 @@ document.querySelector('#products').append(ProductCard(product, { images }));
 
 Catalogue links open the shared product page by slug. Product details include the gallery, reviews and product options. All storefront pages mount the shared header and footer using `site/js/header.js` and `site/css/header.css`.
 
-The site uses the Alqoud identity and Aqeela’s shared design tokens, with Fraunces headings and Manrope body text bundled under `site/assets/fonts/`. The storefront reads prices from the catalogue database. All seeded products have BHD unit prices and can be purchased in quantities of 50 or more. Supplier listings link to the matching page in the original PDF.
+The site uses the AlQoud identity and Aqeela’s shared design tokens, with Fraunces headings and Manrope body text bundled under `site/assets/fonts/`. The storefront reads prices from the catalogue database. All seeded products have BHD unit prices and can be purchased in quantities of 50 or more. Supplier listings link to the matching page in the original PDF.
 
 ## Bundled images
 
