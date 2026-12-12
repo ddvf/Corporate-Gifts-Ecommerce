@@ -10,6 +10,7 @@ export function createReveal(groups, choose) {
     spark = $('spark'),
     controls = $('controls');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  journey.classList.toggle('is-quiet', reduce.matches);
   const parts = [];
   const rows = Math.ceil(groups.length / 2);
   chooser.style.setProperty('--rows', rows);
@@ -201,12 +202,17 @@ export function createReveal(groups, choose) {
   sizes.observe($('site-header'));
   reduce.addEventListener('change', () => {
     cancelRide();
-    const at = window.scrollY - journey.offsetTop + layout.bar;
-    const onStage = at > 0 && at <= layout.range + 1;
-    const fullOpen = prev >= 0.88;
+    // Change the sticky distance and compensate the scroll position in the
+    // same frame. Otherwise a media-query reflow can skip past the last row.
+    const before = layout.range;
+    const start = journey.getBoundingClientRect().top + window.scrollY - layout.bar;
+    const offset = window.scrollY - start;
+    journey.classList.toggle('is-quiet', reduce.matches);
     measure();
-    if (onStage && fullOpen) {
-      window.scrollTo({ top: journey.offsetTop - layout.bar + layout.range, behavior: 'instant' });
+    if (offset > 0) {
+      const after =
+        offset >= before - 2 ? layout.range + Math.max(0, offset - before) : (layout.range * offset) / before;
+      window.scrollTo({ top: start + after, behavior: 'instant' });
       draw();
     }
   });
