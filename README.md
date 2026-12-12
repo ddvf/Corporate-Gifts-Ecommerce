@@ -144,6 +144,14 @@ The quote endpoint accepts an optional `logo` upload. It validates the actual PN
 
 Checkout accepts JSON or multipart form data with an optional PNG or JPEG logo (up to 2 MB). PHP stores the logo privately in `order_artwork` with its order. Pages keeps the artwork local to the tab and the public export contains only catalogue data. The Custom Branding form submits its quote request and optional logo as multipart form data. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
 
+## AlQoud Signatures
+
+`site/signatures.html` uses the shared navigation, product cards, Quick View and cart. Only this page loads the 3D box and Three.js 0.160.1 (MIT, bundled in `site/vendor/three`). Browsers without WebGL show a product photo.
+
+The collection includes active products with a `QF-` SKU and a positive `Catalogue page` specification. The PHP site reads `api/signatures.php`. The Pages exporter verifies membership against public product details and writes `site/data/signatures.json`. No database changes are required.
+
+Run `node tests/signatures.cjs` against PHP. Add `--pages` to test the local export or `--hosted` after deployment.
+
 ## GitHub Pages catalogue preview
 
 The [public preview](https://ddvf.github.io/Corporate-Gifts-Ecommerce/) uses a static copy of the published catalogue and blog and simulates shopping in the visitor's tab. The PHP storefront on localhost and the live domain continues to call the PHP API. Its HTML does not include the Pages adapter.

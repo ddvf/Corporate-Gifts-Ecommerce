@@ -277,7 +277,7 @@ html.sh-scroll-lock .sh-whatsapp { visibility: hidden; }
   .sh-footer__links a { display: inline-block; padding-block: 4px; }
   .sh-news__row input { min-width: 0; font-size: 1rem; }
 }
-:is([data-page="catalogue"], [data-page="category"], [data-page="blog"], [data-page="post"]) .sh-topbar { display: none; }
+:is([data-page="signatures"], [data-page="catalogue"], [data-page="category"], [data-page="blog"], [data-page="post"]) .sh-topbar { display: none; }
 
 @media (max-width: 440px) {
   .sh-main__tools a:is([href="login.html"], [href="account.html"]) { display: none; }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AlQoud Signatures | AlQoud Gifts</title>
+    <link rel="modulepreload" href="js/signatures/box.js" />
+    <link rel="modulepreload" href="vendor/three/three.module.min.js" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="components.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/storefront.css" />
+    <link rel="stylesheet" href="css/signatures.css" />
+  </head>
+  <body data-page="signatures">
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="site-header"></div>
+    <main id="main" class="signatures">
+      <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icon-set" aria-hidden="true">
+        <symbol id="outside" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="lens" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </symbol>
+      </svg>
+      <div class="container" id="signature-status" role="status">Loading AlQoud Signatures…</div>
+      <div id="signature-content" hidden>
+        <section id="journey" class="journey" aria-label="Explore AlQoud Signatures">
+          <div class="signature-stage" id="stage">
+            <div id="halo" class="halo"></div>
+            <canvas id="aura" aria-hidden="true"></canvas>
+            <canvas id="spark" aria-hidden="true"></canvas>
+            <canvas id="lines" aria-hidden="true"></canvas>
+            <div class="wrap hero-inner">
+              <div class="copy" id="intro">
+                <h1>AlQoud <em>Signatures</em></h1>
+                <p>Explore every gift in the AlQoud catalogue, from everyday essentials to executive sets.</p>
+                <div class="cta">
+                  <button type="button" class="browse" id="explore">
+                    Explore categories <svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7" /></svg>
+                  </button>
+                  <button type="button" class="textlink" id="showAll">
+                    Shop all gifts <svg><use href="#outside" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="scene" id="boxScene">
+                <canvas
+                  id="viewer"
+                  tabindex="0"
+                  aria-label="Gift set GS-06. Drag or use arrow keys to rotate. Scroll or press Enter to reveal categories."
+                ></canvas>
+                <img class="fallback" id="fallback" hidden alt="GS-06 gift set with a notebook, pen and bottle" />
+              </div>
+              <button type="button" id="introHint">
+                <svg viewBox="0 0 20 26">
+                  <rect x="3.5" y="1" width="13" height="23" rx="6.5" />
+                  <path d="M10 6v4" /></svg
+                >Scroll to open
+              </button>
+              <h2 id="categoryTitle" inert tabindex="-1">Shop by <em>category</em></h2>
+              <div id="chooser" inert role="group" aria-labelledby="categoryTitle" class="chooser">
+                <div id="west" class="wing"></div>
+                <div id="east" class="wing"></div>
+              </div>
+              <div class="controls" id="controls" inert>
+                <span id="dragHint"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M4 15C-2 11 5 7 12 7s12 3 9 7c-2 3-8 4-13 3m3-3-4 3 4 3" /></svg
+                  >Drag to rotate</span
+                >
+                <a id="viewGift" class="textlink" href="product.html?slug=qf-gs-06"
+                  >View gift set <svg><use href="#outside" /></svg
+                ></a>
+                <button type="button" id="closeBox" aria-label="Close box" title="Close box">
+                  <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7m-9 4v10" /></svg>Close
+                  box
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="container catalogue" id="collection" aria-labelledby="selection">
+          <button type="button" id="changeCategory">
+            <svg viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7" /></svg>Choose a category
+          </button>
+          <div class="toolbar">
+            <div class="catalogue-title">
+              <h2 id="selection" tabindex="-1">All Signature gifts</h2>
+              <span id="count" class="count" aria-live="polite"></span>
+            </div>
+            <div class="filters">
+              <label class="search"
+                ><svg><use href="#lens" /></svg
+                ><input
+                  type="search"
+                  id="find"
+                  placeholder="Search gifts or code"
+                  aria-label="Search gifts or code"
+              /></label>
+              <label class="select-wrap"
+                ><select id="kind" aria-label="Category">
+                  <option value="">All categories</option></select
+                ><svg><use href="#down" /></svg
+              ></label>
+              <label class="select-wrap"
+                ><select id="sort" aria-label="Sort by">
+                  <option value="pick">Featured</option>
+                  <option value="number">Catalogue order</option>
+                  <option value="up">Price ↑</option>
+                  <option value="down">Price ↓</option></select
+                ><svg><use href="#down" /></svg
+              ></label>
+            </div>
+          </div>
+          <div class="product-grid" id="grid"></div>
+          <div id="pager"></div>
+        </section>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <noscript
+      >Enable JavaScript to browse Signatures, or
+      <a href="assets/alqoud-gifts-catalogue.pdf">open the catalogue PDF</a>.</noscript
+    >
+    <script src="js/header.js" defer></script>
+    <script type="module" src="js/shell.js"></script>
+    <script type="module" src="js/signatures/index.js"></script>
+  </body>
+</html>

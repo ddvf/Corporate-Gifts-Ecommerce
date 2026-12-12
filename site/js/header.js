@@ -111,6 +111,7 @@
   /* ===== Navigation data ===== */
   const NAV = [
     { href: 'index.html', text: 'Home', pages: ['index.html', ''] },
+    { href: 'signatures.html', text: 'AlQoud Signatures', pages: ['signatures.html'] },
     { href: 'all-products.html', text: 'All Products', pages: ['all-products.html', 'category.html', 'product.html'] },
     { mega: true, text: 'Reseller Portal', pages: ['dealer-portal.html'] },
     { href: 'blog.html', text: 'Blog', pages: ['blog.html', 'blog-post.html'] },
@@ -262,6 +263,7 @@
         <div>
           <h2 class="sh-footer__title">Quick links</h2>
           <ul class="sh-footer__links">
+            <li>${link('signatures.html', 'AlQoud Signatures')}</li>
             <li>${link('all-products.html', 'All Products')}</li>
             <li>${link('custom-branding.html', 'Custom Branding')}</li>
             <li>${link('blog.html', 'Blog')}</li>

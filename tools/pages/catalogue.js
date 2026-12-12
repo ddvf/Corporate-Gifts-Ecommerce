@@ -78,6 +78,7 @@
     let result;
     switch (endpoint) {
       case 'products.php': result = await products(params); break;
+      case 'signatures.php': result = { data: await file('signatures.json') }; break;
       case 'product.php': result = await detail('products', params); break;
       case 'catalogue-directory.php': result = { data: await file('directory.json') }; break;
       case 'categories.php': result = { data: (await file('home.json')).categories }; break;

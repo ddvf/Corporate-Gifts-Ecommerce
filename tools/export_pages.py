@@ -16,7 +16,7 @@ SITE = ROOT / "site"
 OUTPUT = ROOT.parent / (ROOT.name + "-pages-preview")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 PHOTO = re.compile(r"(?:assets|images)/[\w./-]+\.(?:webp|png|jpe?g|svg)", re.I)
-PAGES = ("index all-products category product blog blog-post custom-branding cart "
+PAGES = ("index signatures all-products category product blog blog-post custom-branding cart "
          "checkout login account dealer-portal contactus").split()
 HOME_PHOTOS = {"hero", "choose-gifts", "choose-gifts-768", "sustainable-gifting", "logo-placement",
                "conference-merchandise"}
@@ -107,11 +107,16 @@ def build(stage, source):
         raise ValueError("Published product counts disagree with the categories endpoint")
 
     public_slugs = {p["slug"] for p in products}
+    signatures = []
     images = {p["image"] for p in products + articles + categories}
     images.update("assets/catalogue/" + slug + ".webp" for slug in HOME_PHOTOS)
     for product in products:
         slug = product["slug"]
         row = source.get("product.php", slug=slug)["data"]
+        page = next((v["value"] for v in row["specification_items"] if v["label"] == "Catalogue page"), None)
+        if product["sku"].startswith("QF-") and page and int(page) > 0:
+            signatures.append({**pick(product, "id slug name sku image price currency category"),
+                               "catalogue_page": int(page)})
         if card(row) != product:
             raise ValueError(f"Public product changed during export: {slug}")
         detail = {**product, "description": row["description"],
@@ -165,6 +170,10 @@ def build(stage, source):
     if directory != source.get("catalogue-directory.php")["data"]:
         raise ValueError("The directory disagrees with the public product listing")
     put(data / "directory.json", directory)
+    # Check the live collection against the public product details before publishing.
+    if sorted(signatures, key=lambda item: item["id"]) != source.get("signatures.php")["data"]:
+        raise ValueError("Signature gifts differ from the public catalogue")
+    put(data / "signatures.json", signatures)
     put(data / "products.json", products)
     put(data / "articles.json", articles)
     write_sheet(data / "dealer/corporate-gifts.pdf", "Corporate Gifts Catalogue",
@@ -182,7 +191,8 @@ def build(stage, source):
 def copy_storefront(stage):
     site = stage / "site"
     # Copy frontend code and design assets only. Images were selected from the public API above.
-    for pattern in ("*.css", "*.js", "js/*.js", "css/*.css", "assets/fonts/*.woff2"):
+    for pattern in ("*.css", "*.js", "js/*.js", "js/signatures/*.js", "css/*.css", "assets/fonts/*.woff2",
+                    "vendor/three/three.module.min.js", "vendor/three/LICENSE"):
         for src in SITE.glob(pattern):
             if src.name == "mock-header-data.js":
                 continue
