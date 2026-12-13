@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/commerce.css">
     <script defer src="js/header.js"></script>
     <script type="module" src="js/shell.js"></script>
-    <script src="site.js" defer></script>
+    <script type="module" src="site.js"></script>
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script src="js/pages-catalogue.js"></script>
 </head>
@@ -69,7 +69,7 @@
       <div class="layout">
         <section>
           <h2 class="section-heading">Request a quote</h2>
-          <p class="muted">Upload a PNG or JPG to preview your logo on all six gifts. We’ll confirm the final artwork and pricing with you.</p>
+          <p class="muted">Upload a PNG or JPG to preview your logo on all six gifts. We’ll confirm the final artwork and quote with you.</p>
         </section>
         <form id="quote-form" method="post" action="../api/quotes.php" class="card form-grid" enctype="multipart/form-data">
           <div class="field">
@@ -85,8 +85,20 @@
             <input id="company" name="company" maxlength="160" required>
           </div>
           <div class="field">
-            <label for="quantity">Quantity</label>
-            <input id="quantity" name="quantity" type="number" min="1" max="1000000" value="100" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+          </div>
+          <div class="field">
+            <label for="delivery-location">Delivery location</label>
+            <input id="delivery-location" name="delivery_location" placeholder="City or area" maxlength="255" required>
+          </div>
+          <div class="field">
+            <label for="required-date">Needed by <span class="muted">(optional)</span></label>
+            <input id="required-date" name="required_date" type="date">
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity (minimum 50)</label>
+            <input id="quantity" name="quantity" type="number" min="50" max="1000000" value="100" required>
           </div>
           <div class="field">
             <label for="product">Product</label>

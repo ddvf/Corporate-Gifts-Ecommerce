@@ -59,10 +59,13 @@
         .some(value => fold(value).includes(term)))
     );
     // The export already has the PHP API's newest-first ordering.
-    if (sort === 'price_asc' || sort === 'price_desc') {
-      const direction = sort === 'price_asc' ? 1 : -1;
-      rows.sort((a, b) => Number(a.price === null) - Number(b.price === null) ||
-        direction * (Number(a.price) - Number(b.price) || a.id - b.id));
+    if (sort === 'name_asc' || sort === 'name_desc') {
+      const direction = sort === 'name_asc' ? 1 : -1;
+      // Match the PHP catalogue's binary ordering, including punctuation in model numbers.
+      rows.sort((a, b) => {
+        const x = a.name.toLowerCase(), y = b.name.toLowerCase();
+        return direction * (x === y ? a.id - b.id : x < y ? -1 : 1);
+      });
     }
     return paginate(rows, params, 12, { category, brand: [], search: query || null, sort, new: newOnly });
   }

@@ -18,7 +18,7 @@
   /* ===== Settings: change these in one place ===== */
   const COMPANY_NAME = 'AlQoud Gifts';
   const COMPANY_ABOUT = 'Corporate gifts and branded merchandise for businesses across Bahrain. Add your logo to any product, from 50 units per item.';
-  const PROMO_MESSAGE = 'Free logo setup on year-end gift sets. Order before 15 December.';
+  const PROMO_MESSAGE = 'Custom corporate gifts · From 50 units per item';
   const CONTACT_EMAIL = 'Gifts@AlQoud.com';
   const CONTACT_PHONE = '+973 1760 0090';
   const CONTACT_ADDRESS = 'Manama, Kingdom of Bahrain';
@@ -205,7 +205,7 @@
           <div class="sh-main__tools">
             <button class="sh-icon-btn sh-search-btn" type="button" aria-label="Search products" aria-controls="sh-drawer">${ICONS.search}</button>
             <a class="sh-tool" href="account.html">${ICONS.user}<span class="sh-tool__label">Account</span></a>
-            <a class="sh-tool sh-cart" href="cart.html" aria-label="Cart">${ICONS.cart}<span class="sh-tool__label">Cart</span><span class="sh-cart__count" data-cart-count aria-hidden="true">0</span></a>
+            <a class="sh-tool sh-cart" href="cart.html" aria-label="Quote basket">${ICONS.cart}<span class="sh-tool__label">Quote basket</span><span class="sh-cart__count" data-cart-count aria-hidden="true">0</span></a>
           </div>
         </div>
       </div>
@@ -227,7 +227,7 @@
       </nav>
       <ul class="sh-drawer__extra">
         <li>${link('account.html', 'Account')}</li>
-        <li><a href="cart.html">Cart (<span data-cart-count>0</span>)</a></li>
+        <li><a href="cart.html">Quote basket (<span data-cart-count>0</span>)</a></li>
         <li>${link('contactus.html', 'Contact Us')}</li>
         <li><a href="${esc(whatsappURL)}" target="_blank" rel="noopener">WhatsApp us</a></li>
       </ul>
@@ -292,7 +292,6 @@
       <div class="sh-footer__bottom">
         <div class="sh-container sh-footer__bottom-row">
           <p>&copy; ${year} ${esc(COMPANY_NAME)}. All rights reserved.</p>
-          <ul class="sh-payments" aria-label="Payment methods we accept"><li class="sh-pay">${ICONS.cash} Pay on delivery</li></ul>
         </div>
       </div>
     </footer>
@@ -304,10 +303,10 @@
   function countFromCart(data) {
     if (data == null) return 0;
     if (typeof data === 'number') return data;
+    if (Array.isArray(data.items)) return data.items.length;
     for (const key of ['count', 'item_count', 'items_count', 'total_items']) {
       if (Number.isFinite(Number(data[key])) && data[key] !== null && data[key] !== '') return Number(data[key]);
     }
-    if (Array.isArray(data.items)) return data.items.length;
     if (Array.isArray(data)) return data.length;
     return 0;
   }
@@ -325,7 +324,7 @@
       node.classList.add('is-bumped');
     });
     const cart = document.querySelector('.sh-cart');
-    if (cart) cart.setAttribute('aria-label', 'Cart, ' + count + (count === 1 ? ' item' : ' items'));
+    if (cart) cart.setAttribute('aria-label', 'Quote basket, ' + count + (count === 1 ? ' item' : ' items'));
     return count;
   }
 
@@ -415,7 +414,6 @@
           const a = el('a', { class: 'sh-suggest__item', role: 'option', id: input.id + '-opt-' + i, 'aria-selected': 'false',
             href: 'product.html?slug=' + encodeURIComponent(p.slug), tabindex: '-1' });
           a.append(highlighted(String(p.name || ''), term));
-          if (p.price) a.append(el('span', { class: 'sh-suggest__price', text: (p.currency || 'BHD') + ' ' + p.price }));
           return a;
         });
         const all = el('a', { class: 'sh-suggest__all', href: 'all-products.html?search=' + encodeURIComponent(term), tabindex: '-1',

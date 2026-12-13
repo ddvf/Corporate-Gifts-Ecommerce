@@ -101,10 +101,6 @@ export function dateLabel(value) {
   const date = new Date(String(value || '').replace(' ', 'T'));
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
-export function money(value, currency = 'BHD') {
-  if (value == null) return 'Currently unavailable';
-  return `${currency} ${Number(value).toLocaleString('en-BH', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}`;
-}
 export function openModal(dialog, opener) {
   dialog.showModal();
   dialog.addEventListener('close', () => opener?.focus(), { once: true });

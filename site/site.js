@@ -1,248 +1,219 @@
-const API_BASE = '../api';
+import { storeFetch, el } from './js/common.js';
+import { orderArtwork } from './js/order-artwork.js';
 
-async function apiRequest(endpoint, options = {}) {
-  const { storeFetch } = await import('./js/common.js');
-  const response = await storeFetch(`${API_BASE}/${endpoint}`, {
-    credentials: 'same-origin',
-    ...options,
-    headers: options.body instanceof FormData ? options.headers : {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
+const form = document.querySelector('#quote-form');
+const submit = form.querySelector('[type=submit]');
+const status = document.querySelector('#status');
+const list = document.querySelector('#cart-items');
+const artwork = orderArtwork();
+let cart;
+let pending = Promise.resolve();
+
+async function request(endpoint, options = {}) {
+  const response = await storeFetch('../api/' + endpoint, { credentials: 'same-origin', ...options });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload.success) {
-    const error = new Error(payload.message || 'Something went wrong. Please try again.');
-    error.status = response.status;
-    throw error;
+    throw new Error(payload.message || 'Something went wrong. Check your connection and try again.');
   }
   return payload.data;
 }
 
-function showStatus(element, message, isError = false) {
-  element.textContent = message;
-  element.classList.toggle('error', isError);
-  element.hidden = !message;
+function errorMessage(message) {
+  status.textContent = message;
+  status.hidden = !message;
+  status.classList.add('error');
+  if (message) status.scrollIntoView({ block: 'nearest' });
 }
 
-function formatBHD(amount) {
-  return `${Number(amount).toFixed(3)} BHD`;
-}
-
-function renderCart(element, cart) {
-  element.innerHTML = cart.items.length ? cart.items.map(item => `
-    <article class="cart-line" data-product-id="${item.product_id}" data-options="${escapeHtml(JSON.stringify(item.option_ids))}">
-      <div class="cart-product">
-        <img width="72" height="72" loading="lazy" alt="" src="${escapeHtml(item.image || 'assets/image-pending.svg')}">
-        <div>
-          <a class="product-name" href="product.html?slug=${encodeURIComponent(item.slug)}">${escapeHtml(item.name)}</a>
-          ${item.option_label ? `<div class="muted">${escapeHtml(item.option_label)}</div>` : ''}
-          <div class="muted">${escapeHtml(item.sku)} · ${formatBHD(item.price)} each</div>
-        </div>
-      </div>
-      <div class="line-tools">
-        <label>Qty <input class="qty" type="number" inputmode="numeric" required min="50" max="65535"
-          value="${item.quantity}" aria-label="Quantity for ${escapeHtml(item.name)}"></label>
-        <strong>${formatBHD(item.line_total)}</strong>
-        <button class="text-button remove" type="button">Remove</button>
-      </div>
-    </article>`).join('') : `<div class="empty"><h2>Your cart is empty</h2><p class="muted">Add something useful for your next team event.</p><a class="button" href="all-products.html">Browse all products</a></div>`;
-  renderTotals(cart);
-}
-
-function renderTotals(cart) {
-  document.querySelector('main a[href="checkout.html"]').hidden = !cart.items.length;
-  document.querySelector('#subtotal').textContent = formatBHD(cart.subtotal);
-  document.querySelector('#item-count').textContent = `${cart.item_count} item${cart.item_count === 1 ? '' : 's'}`;
-}
-
-// Another tab may have changed a different line. Reconcile the full response,
-// preserving any edits still in progress when the products haven't changed.
-function syncCart(list, cart) {
-  const rows = list.querySelectorAll('.cart-line');
-  const sameLines = rows.length === cart.items.length && cart.items.every((item, index) =>
-    Number(rows[index].dataset.productId) === item.product_id &&
-    rows[index].dataset.options === JSON.stringify(item.option_ids));
-  if (!rows.length || !sameLines) {
-    renderCart(list, cart);
-    return;
+function summary() {
+  const empty = !cart.items.length;
+  document.querySelector('#item-count').textContent = empty ? '' : cart.item_count.toLocaleString('en') + ' units';
+  document.querySelector('#quote-details').hidden = empty;
+  submit.disabled = empty;
+  if (empty) {
+    list.replaceChildren(el('p', { class: 'muted', text: 'Your quote basket is empty. Choose a gift to get started.' }));
   }
-  cart.items.forEach((item, index) => {
-    const row = rows[index];
-    const input = row.querySelector('.qty');
-    if (input.value === input.defaultValue) input.value = item.quantity;
-    input.defaultValue = item.quantity;
-    row.querySelector('strong').textContent = formatBHD(item.line_total);
-  });
-  renderTotals(cart);
+  document.querySelector('.add-gifts').textContent = empty ? 'Browse all products →' : '+ Add more gifts';
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function lineKey(item) {
+  return item.product_id + ':' + item.option_ids.join(',');
 }
 
-function showLoadError(element, retry) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'button';
-  button.textContent = 'Try again';
-  button.addEventListener('click', retry, { once: true });
-  element.replaceChildren(button);
-}
-
-function initCartPage() {
-  const list = document.querySelector('#cart-items');
-  const status = document.querySelector('#status');
-  const checkout = document.querySelector('main a[href="checkout.html"]');
-  const refresh = async () => {
-    showStatus(status, '');
-    list.textContent = 'Loading your cart…';
-    try { renderCart(list, await apiRequest('cart.php')); }
-    catch (error) {
-      showStatus(status, error.message, true);
-      showLoadError(list, refresh);
-    }
-  };
-
-  // Keep edits in order and leave other inputs intact while the customer is typing.
-  let pending = Promise.resolve();
-  function update(row, method) {
-    const input = row.querySelector('.qty');
-    const product_id = Number(row.dataset.productId);
-    const option_ids = JSON.parse(row.dataset.options);
-    const quantity = input.valueAsNumber;
-    pending = pending.then(async () => {
-      if (!row.isConnected) return;
-      const cart = await apiRequest('cart.php', {
-        method, body: JSON.stringify({ product_id, option_ids, quantity }),
+// Serialize changes so a quick series of edits cannot submit an older quantity.
+// Keep the other rows mounted, including their file inputs.
+function update(row, method) {
+  const qty = row.querySelector('.qty');
+  if (method === 'PUT' && !qty.reportValidity()) return;
+  const quantity = qty.valueAsNumber;
+  const removing = method === 'DELETE';
+  if (removing) row.inert = true;
+  pending = pending.then(async () => {
+    const item = cart.items.find(item => lineKey(item) === row.dataset.key);
+    if (!item || (!removing && quantity === item.quantity)) return;
+    try {
+      const next = await request('cart.php', {
+        method, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: item.product_id, option_ids: item.option_ids, quantity })
       });
+      const expected = cart.items.filter(line => !removing || line !== item);
+      if (expected.length !== next.items.length || expected.some((line, i) =>
+        lineKey(line) !== lineKey(next.items[i]) || next.items[i].quantity !== (line === item ? quantity : line.quantity))) {
+        throw new Error('Your selection changed in another tab. Refresh to review it.');
+      }
+      cart = next;
+      if (removing) row.remove();
+      summary();
+      errorMessage('');
       document.dispatchEvent(new Event('cart:updated'));
-      if (method === 'DELETE') row.remove();
-      syncCart(list, cart);
-      showStatus(status, method === 'DELETE' ? 'Item removed.' : 'Cart updated.');
-    }).catch(error => {
-      showStatus(status, error.message, true);
-      checkout.hidden = true;
-      document.querySelector('#subtotal').textContent = '—';
-      document.querySelector('#item-count').textContent = '';
-      showLoadError(list, refresh);
+    } catch (error) {
+      row.inert = false;
+      errorMessage(error.message);
+    }
+  });
+}
+
+function renderItem(item) {
+  const row = el('article', { class: 'cart-line', 'data-key': lineKey(item) });
+  const info = el('div', {}, el('a', { class: 'product-name', text: item.name,
+    href: 'product.html?slug=' + encodeURIComponent(item.slug) }),
+    el('div', { class: 'muted', text: [item.sku, item.option_label].filter(Boolean).join(' · ') }));
+  row.append(el('div', { class: 'cart-product' },
+    el('img', { width: 84, height: 84, loading: 'lazy', alt: '', src: item.image || 'assets/image-pending.svg' }), info));
+
+  const qty = el('input', { class: 'qty', type: 'number', inputmode: 'numeric', required: true,
+    min: 50, max: 65535, value: item.quantity, 'aria-label': 'Quantity for ' + item.name });
+  const step = delta => {
+    const button = el('button', { type: 'button', text: delta < 0 ? '−' : '+',
+      'aria-label': (delta < 0 ? 'Decrease' : 'Increase') + ' quantity for ' + item.name });
+    button.addEventListener('click', () => {
+      qty.value = Math.max(50, Math.min(65535, (qty.valueAsNumber || 50) + delta));
+      update(row, 'PUT');
     });
-  }
+    return button;
+  };
+  qty.addEventListener('change', () => update(row, 'PUT'));
+  const remove = el('button', { type: 'button', class: 'text-button remove', text: 'Remove' });
+  remove.addEventListener('click', () => update(row, 'DELETE'));
+  row.append(el('div', { class: 'line-tools' },
+    el('div', { class: 'quote-stepper' }, step(-1), qty, step(1)), remove));
 
-  list.addEventListener('change', event => {
-    if (!event.target.matches('.qty')) return;
-    if (!event.target.reportValidity()) {
-      showStatus(status, 'Enter a whole quantity from 50 to 65,535.', true);
-      return;
+  const mode = el('select', { class: 'logo-mode', 'aria-label': 'Logo for ' + item.name },
+    new Option('Use shared logo if added', 'shared'), new Option('Upload a different logo', 'custom'),
+    new Option('No logo', 'none'));
+  const file = el('input', { class: 'item-logo', type: 'file', accept: 'image/png,image/jpeg',
+    'aria-label': 'Custom logo for ' + item.name });
+  file.addEventListener('change', () => errorMessage(''));
+  const upload = el('div', { class: 'field full', hidden: true }, file,
+    el('small', { class: 'muted', text: 'PNG or JPG up to 2 MB' }));
+  mode.addEventListener('change', () => {
+    const custom = mode.value === 'custom';
+    upload.hidden = !custom;
+    file.required = custom;
+    if (!custom) file.value = '';
+  });
+  row.append(el('div', { class: 'line-options form-grid' },
+    el('div', { class: 'field' }, el('label', { text: 'Logo' }), mode),
+    el('div', { class: 'field' }, el('label', { text: 'Instructions (optional)' }),
+      el('input', { class: 'instructions', maxlength: 600, 'aria-label': 'Instructions for ' + item.name,
+        placeholder: 'Colour, placement, finish…' })), upload));
+  return row;
+}
+
+async function loadBasket() {
+  try {
+    cart = await request('cart.php');
+    list.replaceChildren(...cart.items.map(renderItem));
+    summary();
+  } catch (error) {
+    const retry = el('button', { type: 'button', class: 'button', text: 'Try again' });
+    retry.addEventListener('click', loadBasket);
+    list.replaceChildren(el('p', { class: 'error notice', text: error.message }), retry);
+  }
+}
+
+async function attachItems(data) {
+  const rows = [...list.querySelectorAll('.cart-line')];
+  const items = [];
+  for (const [index, row] of rows.entries()) {
+    const item = cart.items[index];
+    if (!item || lineKey(item) !== row.dataset.key || item.quantity !== row.querySelector('.qty').valueAsNumber) {
+      throw new Error('A quantity was not saved. Check your selection and try again.');
     }
-    update(event.target.closest('.cart-line'), 'PUT');
-  });
-  list.addEventListener('click', event => {
-    if (event.target.matches('.remove')) update(event.target.closest('.cart-line'), 'DELETE');
-  });
-  checkout.addEventListener('click', async event => {
-    event.preventDefault();
+    const mode = row.querySelector('.logo-mode').value;
+    if (mode === 'custom') {
+      const file = row.querySelector('.item-logo').files[0];
+      const error = new Error('Choose a valid PNG or JPG up to 2 MB for ' + item.name + '.');
+      if (!file || !['image/png', 'image/jpeg'].includes(file.type) || file.size > 2097152) throw error;
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+      } catch { throw error; }
+      finally { URL.revokeObjectURL(url); }
+      data.set('logo_' + index, file);
+    }
+    items.push({ mode, instructions: row.querySelector('.instructions').value });
+  }
+  data.set('cart_version', cart.version);
+  data.set('items', JSON.stringify(items));
+}
+
+function confirmation(reference) {
+  const receipt = el('section', { class: 'quote-receipt card', tabindex: '-1', role: 'status' },
+    el('span', { class: 'receipt-check', text: '✓', 'aria-hidden': 'true' }),
+    el('h1', { class: 'page-title', text: window.AlqoudPages ? 'Quote preview complete' : 'Quote request received' }),
+    el('p', { text: window.AlqoudPages
+      ? 'This preview saved your request in this tab only. Nothing was sent to AlQoud Gifts.'
+      : 'Thank you. Our team will be in touch shortly to discuss your quote.' }),
+    el('p', { class: 'quote-reference', text: 'Reference ' + reference }),
+    el('a', { class: 'button', href: 'all-products.html', text: 'Explore more gifts' }));
+  document.querySelector('main').replaceChildren(receipt);
+  document.title = receipt.querySelector('h1').textContent + ' | AlQoud Gifts';
+  receipt.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+form.querySelector('[name=required_date]').min = new Intl.DateTimeFormat('sv-SE',
+  { timeZone: 'Asia/Bahrain' }).format(new Date());
+
+let sending = false;
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (sending || submit.disabled) return;
+  sending = true;
+  const active = document.activeElement;
+  if (active?.matches('.qty')) active.blur();
+  form.inert = true;
+  submit.textContent = 'Sending…';
+  errorMessage('');
+  try {
     await pending;
-    if (checkout.hidden) return;
-    for (const input of list.querySelectorAll('.qty')) {
-      if (!input.reportValidity() || input.valueAsNumber !== Number(input.defaultValue)) {
-        input.focus();
-        return;
-      }
+    if (list && !cart.items.length) return;
+    const data = new FormData(form);
+    const logo = await artwork.file();
+    data.delete('logo');
+    if (logo) {
+      data.set('logo', logo);
+      data.set('has_logo', '1');
     }
-    location.assign(checkout.href);
-  });
-  refresh();
-}
-
-async function initCheckoutPage() {
-  const { orderArtwork } = await import('./js/order-artwork.js');
-  const artwork = orderArtwork();
-  const form = document.querySelector('#checkout-form');
-  const status = document.querySelector('#status');
-  const summary = document.querySelector('#checkout-summary');
-  const button = form.querySelector('button[type="submit"]');
-  let version;
-  async function refresh() {
-    button.disabled = true;
-    summary.textContent = 'Loading order summary…';
-    try {
-      const cart = await apiRequest('cart.php');
-      version = cart.version;
-      summary.innerHTML = cart.items.length
-        ? `${cart.items.map(item => `<div class="summary-row"><span>${escapeHtml(item.name)} ${escapeHtml(item.option_label)} × ${item.quantity}</span><span>${formatBHD(item.line_total)}</span></div>`).join('')}
-           <div class="summary-row summary-total"><span>Total</span><span>${formatBHD(cart.subtotal)}</span></div>
-           ${window.AlqoudPages ? '' : '<p class="muted">Payment on delivery. Delivery cost will be confirmed by our team.</p>'}`
-        : '<p class="muted">Your cart is empty.</p>';
-      button.disabled = !cart.items.length;
-    } catch (error) {
-      showStatus(status, error.message, true);
-      showLoadError(summary, () => {
-        showStatus(status, '');
-        refresh();
-      });
-    }
+    if (list) await attachItems(data);
+    const result = await request('quotes.php', { method: 'POST', body: data });
+    if (!result?.reference) throw new Error('No reference was returned. Please check with our team.');
+    artwork.clear();
+    form.reset();
+    confirmation(result.reference);
+    document.dispatchEvent(new Event('cart:updated'));
+  } catch (error) {
+    errorMessage(error.message);
+  } finally {
+    sending = false;
+    form.inert = false;
+    submit.textContent = 'Send quote request';
   }
-  refresh();
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (button.disabled) return;
-    button.disabled = true;
-    try {
-      const logo = await artwork.file();
-      const data = new FormData(form);
-      data.delete('logo');
-      data.set('cart_version', version);
-      if (logo) data.set('logo', logo);
-      const order = await apiRequest('orders.php', {method:'POST', body:data});
-      artwork.clear();
-      summary.innerHTML = `<div class="notice"><strong>Order received.</strong><br>Order ${escapeHtml(order.order_number)} · ${formatBHD(order.subtotal)}${window.AlqoudPages ? '' : ' · Pay on delivery'}</div>`;
-      document.dispatchEvent(new Event('cart:updated'));
-      form.reset(); showStatus(status, window.AlqoudPages ? 'Checkout complete.' : 'We will contact you to confirm delivery.');
-    } catch (error) {
-      showStatus(status, error.message, true);
-      if (error.status === 409) {
-        await refresh();
-        summary.scrollIntoView({ block: 'nearest' });
-      } else {
-        button.disabled = false;
-      }
-    }
-  });
-}
-
-async function initBrandingPage() {
-  const { orderArtwork } = await import('./js/order-artwork.js');
-  const artwork = orderArtwork();
-  const form = document.querySelector('#quote-form');
-  const status = document.querySelector('#status');
-  const button = form.querySelector('[type="submit"]');
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (button.disabled) return;
-    button.disabled = true;
-    showStatus(status, '');
-    try {
-      const data = new FormData(form);
-      const logo = await artwork.file();
-      if (logo) data.set('logo', logo);
-      else data.delete('logo');
-      const quote = await apiRequest('quotes.php', {method:'POST', body:data});
-      form.reset();
-      artwork.clear();
-      showStatus(status, window.AlqoudPages ? 'Quote reference: ' + quote.request_id
-        : 'Quote request ' + quote.request_id + ' received. We will be in touch.');
-    } catch (error) {
-      showStatus(status, error.message, true);
-    } finally {
-      button.disabled = false;
-    }
-  });
-  button.disabled = false;
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  if (document.body.dataset.page === 'branding') initBrandingPage();
-  if (document.body.dataset.page === 'cart') initCartPage();
-  if (document.body.dataset.page === 'checkout') initCheckoutPage();
 });
+
+if (list) loadBasket();
+else submit.disabled = false;
+window.addEventListener('pageshow', e => { if (e.persisted && list && form.isConnected) loadBasket(); });

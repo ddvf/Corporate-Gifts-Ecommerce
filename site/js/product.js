@@ -131,7 +131,7 @@ function setupCart(product, options) {
 
       if (!response.ok || (result && result.success !== true)) {
         throw new Error(
-          (result && result.message) || "The cart could not add this item.",
+          (result && result.message) || "The quote basket could not add this item.",
         );
       }
       location.assign("cart.html");
@@ -150,18 +150,12 @@ function renderProduct(product) {
     "category.html?slug=" + encodeURIComponent(product.category.slug);
   document.getElementById("product-breadcrumb-name").textContent = product.name;
   document.getElementById("product-title").textContent = product.name;
-  document.getElementById("product-price").textContent =
-    product.price === null ? "Currently unavailable" : Number(product.price).toFixed(3) + " " + product.currency;
   document.getElementById("product-summary").textContent =
     product.short_description;
 
   const options = renderOptions(product);
   renderGallery(product);
-  if (product.price === null) {
-    document.getElementById("cart-form").remove();
-  } else {
-    setupCart(product, options);
-  }
+  setupCart(product, options);
   const sourcePage = product.specification_items.find(item => item.label === "Catalogue page");
   if (sourcePage && /^[1-9][0-9]*$/.test(sourcePage.value)) {
     document.getElementById("product-summary").after(el("a", {

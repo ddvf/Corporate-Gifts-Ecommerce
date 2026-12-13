@@ -3,45 +3,77 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Review your AlQoud Gifts order.">
-    <title>Your cart | AlQoud Gifts</title>
+    <meta name="description" content="Choose your quantities and request a personalised quote from AlQoud Gifts.">
+    <title>Request a quote | AlQoud Gifts</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="components.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/commerce.css">
     <script defer src="js/header.js"></script>
     <script type="module" src="js/shell.js"></script>
-    <script src="site.js" defer></script>
+    <script type="module" src="site.js"></script>
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script src="js/pages-catalogue.js"></script>
 </head>
   <body data-page="cart">
     <div id="site-header"></div>
     <main class="page shell commerce">
-      <span class="eyebrow">Your selection</span>
-      <h1 class="page-title">Shopping cart</h1>
-      <p class="lede">Review quantities before you continue. Our team confirms delivery details after checkout.</p>
-      <div id="status" class="notice status" role="status" hidden></div>
-      <div class="layout">
-        <section class="card">
+      <span class="eyebrow">Your quote basket</span>
+      <h1 class="page-title">Request a quote</h1>
+      <p class="lede">Choose at least 50 units of each gift. We’ll review your requirements and get in touch with a personalised quote.</p>
+      <form id="quote-form" class="layout quote-layout" method="post" action="../api/quotes.php" enctype="multipart/form-data">
+        <section class="card" aria-labelledby="gifts-title">
           <div class="summary-row">
-            <h2 class="section-heading">Items</h2>
-            <span id="item-count" class="muted"></span>
+            <h2 id="gifts-title" class="section-heading">Your gifts</h2>
+            <span id="item-count" class="muted" aria-live="polite"></span>
           </div>
-          <div id="cart-items" aria-live="polite">
-            <p class="muted">Loading your cart…</p>
+          <div id="cart-items"><p class="muted">Loading your selection…</p></div>
+          <a class="add-gifts" href="all-products.html#catalogue">+ Add more gifts</a>
+        </section>
+        <section id="quote-details" class="card form-grid" hidden aria-labelledby="details-title">
+          <h2 class="section-heading full" id="details-title">Your details</h2>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" maxlength="160" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+          </div>
+          <div class="field">
+            <label for="delivery-location">Delivery location</label>
+            <input id="delivery-location" name="delivery_location" placeholder="City or area" maxlength="255" required>
+          </div>
+          <div class="field">
+            <label for="required-date">Needed by <span class="muted">(optional)</span></label>
+            <input id="required-date" name="required_date" type="date">
+          </div>
+          <div class="field full artwork-field">
+            <label for="logo">Shared logo <span class="muted">(optional)</span></label>
+            <small class="muted">PNG or JPG up to 2 MB. You can use a different logo or skip branding for any gift.</small>
+            <input id="logo" name="logo" type="file" accept="image/png,image/jpeg" aria-describedby="logo-status">
+            <div id="artwork-selection" hidden><img id="artwork-thumb" alt="Selected logo"><button type="button" id="remove-logo" class="text-button">Remove logo</button></div>
+            <span id="logo-status" role="status"></span>
+            <button id="discard-file" class="text-button" type="button" hidden>Discard invalid file</button>
+          </div>
+          <div class="field full">
+            <label for="message">Message <span class="muted">(optional)</span></label>
+            <textarea id="message" name="message" maxlength="3000" placeholder="Tell us about your event, preferred colours or timeline."></textarea>
+          </div>
+          <div class="field full">
+            <div id="status" class="notice status" role="status" hidden></div>
+            <button type="submit" disabled>Send quote request</button>
           </div>
         </section>
-        <aside class="card">
-          <h2 class="section-heading">Order summary</h2>
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <strong id="subtotal">—</strong>
-          </div>
-          <p class="muted">Delivery and final branding costs are confirmed by our team.</p>
-          <a class="button" href="checkout.html" hidden>Continue to checkout</a>
-        </aside>
-      </div>
+      </form>
     </main>
     <div id="site-footer"></div>
   </body>
