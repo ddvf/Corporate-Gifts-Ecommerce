@@ -12,7 +12,7 @@ try {
     $row = execute_statement(
         $pdo,
         'SELECT p.id, p.name, p.slug, p.sku, p.short_description, p.description, p.specifications,
-                p.price, p.is_new, p.created_at, p.category_id,
+                p.is_new, p.created_at, p.category_id,
                 c.name AS category_name, c.slug AS category_slug,
                 b.name AS brand_name, b.slug AS brand_slug,
                 (
@@ -88,7 +88,7 @@ try {
     [$first, $second] = $pairings[$row['category_slug']] ?? [null, null];
     $relatedRows = execute_statement(
         $pdo,
-        'SELECT p.id, p.name, p.slug, p.sku, p.short_description, p.price,
+        'SELECT p.id, p.name, p.slug, p.sku, p.short_description,
                 p.is_new, p.created_at,
                 c.name AS category_name, c.slug AS category_slug,
                 b.name AS brand_name, b.slug AS brand_slug,

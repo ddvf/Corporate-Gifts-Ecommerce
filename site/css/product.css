@@ -297,12 +297,6 @@ main a.review-signin:hover {
     transform: scale(2);
 }
 
-#product-price {
-    font: 700 1.3rem/1.4 var(--f-body);
-    color: var(--c-primary);
-    margin: 10px 0;
-}
-
 .product-quote {
     margin: var(--s2) 0;
 }

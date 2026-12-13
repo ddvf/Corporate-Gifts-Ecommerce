@@ -73,7 +73,7 @@ async function testProducts(page) {
     const matches = products.filter(item => item.slug !== slug && item.category.slug === category.slug);
     assert.ok(suggestions.slice(0, matches.length).every(s => matches.some(item => item.slug === s)),
       slug + ' should prioritize the current category');
-    assert(Number(data.price) > 0, slug + ' must have a positive unit price');
+    assert(!('price' in data) && !('currency' in data), slug + ' must be quote only');
     const layout = category.slug;
     if (!rendered.has(layout)) {
       await page.goto(root + '/site/product.html?slug=' + encodeURIComponent(slug));
@@ -123,7 +123,7 @@ async function run() {
     await testLayout(page);
     assert.deepEqual(errors, []);
     console.log('Passed three delayed forms, ' + products + ' product responses, ' + layouts
-      + ' category and pricing layouts, six viewport widths and footer contacts.');
+      + ' category and quote layouts, six viewport widths and footer contacts.');
   } finally {
     await browser.close();
   }

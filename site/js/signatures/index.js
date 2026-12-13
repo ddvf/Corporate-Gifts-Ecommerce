@@ -56,7 +56,7 @@ function browse(products) {
   byId('signature-content').hidden = false;
   let page = 1;
   const reveal = createReveal(groups, choose);
-  // The catalogue and checkout stay usable even if WebGL or the 3D module is unavailable.
+  // The catalogue and quote basket stay usable even if WebGL or the 3D module is unavailable.
   async function showBox() {
     try {
       const { presentation } = await import('./box.js');
@@ -94,8 +94,7 @@ function browse(products) {
     }
     rows.sort((a, b) => {
       if (sort.value === 'up' || sort.value === 'down') {
-        if ((a.price == null) !== (b.price == null)) return a.price == null ? 1 : -1;
-        const order = (Number(a.price) - Number(b.price)) * (sort.value === 'up' ? 1 : -1);
+        const order = a.name.localeCompare(b.name, 'en') * (sort.value === 'up' ? 1 : -1);
         if (order) return order;
       }
       if (sort.value === 'pick' && rank(a) !== rank(b)) return rank(a) - rank(b);

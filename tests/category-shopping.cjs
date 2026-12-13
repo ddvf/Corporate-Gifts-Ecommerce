@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 
-// Leave the item in the cart so the caller can continue to checkout.
+// Leave the item in the cart so the caller can request a quote.
 module.exports = async function shopFromCategory(page, site) {
   await page.goto(new URL('all-products.html', site).href);
   const chips = page.getByRole('group', { name: 'Filter products by category' });
@@ -26,7 +26,7 @@ module.exports = async function shopFromCategory(page, site) {
   const card = cards.first();
   const name = await card.locator('h3 a').textContent();
   await card.locator('input[name=quantity]').fill('75');
-  await card.getByRole('button', { name: 'Add to cart' }).click();
+  await card.getByRole('button', { name: 'Add to quote' }).click();
   const line = page.locator('.cart-line').filter({ hasText: name }).first();
   await line.waitFor();
   assert.equal(await line.locator('.qty').inputValue(), '75');

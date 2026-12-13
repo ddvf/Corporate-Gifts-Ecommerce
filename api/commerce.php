@@ -95,37 +95,33 @@ function start_commerce_session(): string
     return $_SESSION['cart_key'] ??= hash('sha256', session_id());
 }
 
-/** @return array{items:list<array<string,mixed>>,subtotal:string,item_count:int,version:string} */
+/** @return array{items:list<array<string,mixed>>,item_count:int,version:string} */
 function load_cart(PDO $pdo, string $sessionKey, bool $forUpdate = false): array
 {
     $rows = execute_statement($pdo,
-        'SELECT ci.product_id, ci.quantity, ci.option_label, ci.option_key, p.name, p.slug, p.sku, p.price,
+        'SELECT ci.product_id, ci.quantity, ci.option_label, ci.option_key, p.name, p.slug, p.sku,
                 (SELECT pi.image_path FROM product_images pi WHERE pi.product_id=p.id
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image
          FROM cart_items ci INNER JOIN products p ON p.id=ci.product_id
-         WHERE ci.session_key=? AND p.is_active=1 AND p.price IS NOT NULL ORDER BY ci.created_at ASC, ci.id ASC'
+         WHERE ci.session_key=? AND p.is_active=1 ORDER BY ci.created_at ASC, ci.id ASC'
         . ($forUpdate ? ' FOR UPDATE' : ''), [$sessionKey])->fetchAll();
 
-    $subtotal = 0;
     $itemCount = 0;
     $items = [];
     foreach ($rows as $row) {
         $quantity = (int) $row['quantity'];
-        $lineTotal = (int) round((float) $row['price'] * 1000) * $quantity;
-        $subtotal += $lineTotal;
         $itemCount += $quantity;
         $items[] = [
             'product_id' => (int) $row['product_id'], 'name' => (string) $row['name'],
             'slug' => (string) $row['slug'], 'sku' => (string) $row['sku'],
-            'price' => number_format((float) $row['price'], 3, '.', ''),
             'option_ids' => $row['option_key'] === '' ? [] : array_map('intval', explode(',', $row['option_key'])),
             'option_label' => $row['option_label'],
-            'quantity' => $quantity, 'line_total' => amount_from_fils($lineTotal),
+            'quantity' => $quantity,
             'image' => catalogue_image_path($row['image']),
         ];
     }
     return [
-        'items' => $items, 'subtotal' => amount_from_fils($subtotal), 'item_count' => $itemCount,
+        'items' => $items, 'item_count' => $itemCount,
         'version' => hash('sha256', json_encode($items, JSON_THROW_ON_ERROR)),
     ];
 }
@@ -133,10 +129,5 @@ function load_cart(PDO $pdo, string $sessionKey, bool $forUpdate = false): array
 function cart_response(PDO $pdo, string $sessionKey): void
 {
     $cart = load_cart($pdo, $sessionKey);
-    json_response(['success' => true, 'message' => 'OK', 'data' => $cart + ['currency' => 'BHD']]);
-}
-
-function amount_from_fils(int $amount): string
-{
-    return number_format($amount / 1000, 3, '.', '');
+    json_response(['success' => true, 'message' => 'OK', 'data' => $cart]);
 }

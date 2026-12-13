@@ -19,11 +19,11 @@
 .account-pages .card h2 { margin: 0 0 1rem; font-size: clamp(1.25rem, 3vw, 1.6rem); }
 .account-pages address { line-height: 1.9; }
 .account-pages address a, #catalogue-links a { color: var(--c-primary); text-underline-offset: 3px; }
-#catalogue-links, #orders { list-style: none; padding: 0; margin: 0; }
+#catalogue-links, #quotes { list-style: none; padding: 0; margin: 0; }
 #catalogue-links a { display: block; padding-block: .8rem; }
-#dealer-faq details, #catalogue-links li + li, #orders li + li { border-top: 1px solid var(--c-line); }
+#dealer-faq details, #catalogue-links li + li, #quotes li + li { border-top: 1px solid var(--c-line); }
 #dealer-faq details { margin: 0; }
-#dealer-faq summary, #orders li { padding-block: .85rem; }
+#dealer-faq summary, #quotes li { padding-block: .85rem; }
 #dealer-faq p { color: var(--c-muted); margin: 0 0 1rem; }
 .dealer-apply { margin-top: 1.5rem; }
 .contact-map {

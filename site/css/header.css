@@ -112,7 +112,6 @@
 .sh-suggest__item { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--sh-alt); }
 .sh-suggest__item:hover, .sh-suggest__item[aria-selected="true"] { background: var(--sh-alt); color: var(--sh-primary); }
 .sh-suggest__name { font-weight: 600; }
-.sh-suggest__price { color: var(--sh-muted); font-size: .875rem; white-space: nowrap; }
 .sh-suggest__all { display: block; padding: 11px 18px; font-size: .875rem; font-weight: 700; color: var(--sh-primary) !important; }
 .sh-suggest__all:hover { background: var(--sh-alt); text-decoration: underline !important; }
 .sh-suggest__empty { margin: 0; padding: 14px 18px; color: var(--sh-muted); font-size: .9rem; }

@@ -49,7 +49,7 @@ function readState() {
   const params = new URLSearchParams(location.search);
   const page = Number(params.get('page') || 1);
   return { category: (isCategoryPage ? params.get('slug') : params.get('category')) || '',
-    search: (params.get('search') || '').slice(0, 100), sort: ['price_asc', 'price_desc', 'newest'].includes(params.get('sort')) ? params.get('sort') : 'newest',
+    search: (params.get('search') || '').slice(0, 100), sort: ['name_asc', 'name_desc', 'newest'].includes(params.get('sort')) ? params.get('sort') : 'newest',
     page: Number.isInteger(page) && page > 0 && page <= 10000 ? page : 1, new: params.get('new') === '1' };
 }
 function setState(changes, { replace = false, scroll = false } = {}) {

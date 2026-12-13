@@ -27,7 +27,7 @@ def pick(row, fields):
 
 
 def card(row):
-    result = pick(row, "id slug name sku short_description image price currency is_new")
+    result = pick(row, "id slug name sku short_description image is_new")
     result["category"] = pick(row["category"], "name slug")
     return result
 
@@ -115,7 +115,7 @@ def build(stage, source):
         row = source.get("product.php", slug=slug)["data"]
         page = next((v["value"] for v in row["specification_items"] if v["label"] == "Catalogue page"), None)
         if product["sku"].startswith("QF-") and page and int(page) > 0:
-            signatures.append({**pick(product, "id slug name sku image price currency category"),
+            signatures.append({**pick(product, "id slug name sku image category"),
                                "catalogue_page": int(page)})
         if card(row) != product:
             raise ValueError(f"Public product changed during export: {slug}")
@@ -177,9 +177,9 @@ def build(stage, source):
     put(data / "products.json", products)
     put(data / "articles.json", articles)
     write_sheet(data / "dealer/corporate-gifts.pdf", "Corporate Gifts Catalogue",
-                [f"{p['sku']}  |  {p['name']}  |  " + (f"{p['currency']} {p['price']}" if p['price'] is not None else "Currently unavailable") for p in products])
+                [f"{p['sku']}  |  {p['name']}" for p in products])
     write_sheet(data / "dealer/branding.pdf", "Custom Branding Catalogue", [
-        "Choose your gift and quantity, then add the artwork to your order at checkout.",
+        "Choose your gift and quantity, then add the artwork to your quote request.",
         "Use the Custom Branding page to preview a PNG or JPG logo.", "",
         *[f"{p['name']}  |  {p['short_description']}" for p in products if p['category']['slug'] == 'combination-gift-sets'],
     ])
@@ -213,10 +213,6 @@ def copy_storefront(stage):
                                 '<button type="button" class="btn" data-sample-role="customer">Try a customer account</button> '
                                 '<button type="button" class="btn" data-sample-role="dealer">Try a dealer account</button></p>'
                                 '<p id="login-status"')
-        if name == "checkout":
-            html = html.replace("Place your order with payment on delivery. Our team will contact you to confirm delivery and any final details.",
-                                "Review your items and enter delivery details to place your order.")
-            html = html.replace("Place order · pay on delivery", "Place order")
         (site / (name + ".html")).write_text(html, encoding="utf-8")
     (stage / ".nojekyll").touch()
     (stage / "index.html").write_text(

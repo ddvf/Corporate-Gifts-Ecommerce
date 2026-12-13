@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const root = (process.env.SHOP_BASE_URL || 'http://127.0.0.1:8080').replace(/\/+$/, '');
-const category = root + '/site/category.html?slug=technology&sort=price_asc';
+const category = root + '/site/category.html?slug=technology&sort=name_asc';
 const cart = root + '/site/cart.html';
 
 async function run() {
@@ -25,7 +25,7 @@ async function run() {
     const field = card.getByRole('spinbutton');
     const minus = card.getByRole('button', { name: /^Decrease quantity/ });
     const plus = card.getByRole('button', { name: /^Increase quantity/ });
-    const add = card.getByRole('button', { name: 'Add to cart', exact: true });
+    const add = card.getByRole('button', { name: 'Add to quote', exact: true });
     const dialog = page.locator('dialog.product-dialog');
     const slug = await card.getAttribute('data-product-slug');
     const product = await (await page.request.get(root + '/api/product.php', { params: { slug } })).json();
@@ -48,7 +48,7 @@ async function run() {
     await plus.click();
     assert.equal(await field.inputValue(), '1201');
     await add.click();
-    await page.getByText('The cart is coming soon.', { exact: true }).waitFor();
+    await page.getByText('The quote basket is coming soon.', { exact: true }).waitFor();
     assert.deepEqual(requests, []);
 
     await card.getByRole('button', { name: /Quick view/ }).click();
@@ -61,7 +61,7 @@ async function run() {
     await dialog.getByRole('button', { name: /^Increase quantity/ }).press('Space');
     assert.equal(await modalField.inputValue(), '3501');
     await modalField.press('Enter');
-    await dialog.getByText('The cart is coming soon.', { exact: true }).waitFor();
+    await dialog.getByText('The quote basket is coming soon.', { exact: true }).waitFor();
     assert.equal(page.url(), category);
     assert.deepEqual(requests, [{ product_id: product.data.id, quantity: 3501 }]);
     await page.keyboard.press('Escape');
@@ -77,11 +77,11 @@ async function run() {
     assert.equal(await modalField.inputValue(), '50');
     assert(await dialog.getByRole('button', { name: /^Decrease quantity/ }).isDisabled());
     await modalField.fill('49');
-    await dialog.getByRole('button', { name: 'Add to cart' }).click();
+    await dialog.getByRole('button', { name: 'Add to quote' }).click();
     assert(await modalField.evaluate(input => input.validity.rangeUnderflow));
     assert.equal(requests.length, 2);
     await modalField.fill('50');
-    await Promise.all([page.waitForURL(cart), dialog.getByRole('button', { name: 'Add to cart' }).click()]);
+    await Promise.all([page.waitForURL(cart), dialog.getByRole('button', { name: 'Add to quote' }).click()]);
     assert.deepEqual(requests[2], { product_id: product.data.id, quantity: 50 });
 
     await page.goto(category);

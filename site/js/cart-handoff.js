@@ -2,7 +2,7 @@ import { el, storeFetch } from './common.js';
 
 export const cartPage = 'cart.html';
 const minimumQuantity = 50;
-const comingSoon = 'The cart is coming soon.';
+const comingSoon = 'The quote basket is coming soon.';
 
 function notify(control, message) {
   const host = control.closest('dialog') || document.body;
@@ -16,7 +16,7 @@ function notify(control, message) {
   notice.hideTimer = setTimeout(() => notice.remove(), 4500);
 }
 
-async function pageReady(control, path = cartPage, label = 'The cart') {
+async function pageReady(control, path = cartPage, label = 'The quote basket') {
   try {
     let response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
     if (response.status === 405 || response.status === 501) {
@@ -40,9 +40,6 @@ export async function openTeamPage(link) {
 }
 
 export function addToCartForm(product, cardQuantity, selectedOptions) {
-  if (product.price === null) {
-    return el('span', { class: 'muted', text: 'Currently unavailable' });
-  }
   const quantity = el('input', {
     type: 'number', name: 'quantity', min: minimumQuantity, max: 65535, step: 1, required: true,
     inputmode: 'numeric', value: cardQuantity?.validity.valid ? cardQuantity.value : minimumQuantity,
@@ -72,7 +69,7 @@ export function addToCartForm(product, cardQuantity, selectedOptions) {
   });
   const picker = el('fieldset', { class: 'quantity-picker' }, el('legend', { text: `Qty (min. ${minimumQuantity})` }),
     el('div', { class: 'quantity-stepper' }, decrease, quantity, increase));
-  const control = el('button', { type: 'submit', class: 'btn buy-button', text: 'Add to cart' });
+  const control = el('button', { type: 'submit', class: 'btn buy-button', text: 'Add to quote' });
   const form = el('form', { class: 'add-to-cart' }, picker, control);
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -98,10 +95,10 @@ export function addToCartForm(product, cardQuantity, selectedOptions) {
       if (response.ok && (response.status === 204 || result?.success === true)) {
         location.assign(cartPage);
       } else {
-        notify(control, result?.message || 'The cart could not add this item.');
+        notify(control, result?.message || 'The quote basket could not add this item.');
       }
     } catch {
-      notify(control, 'Couldn’t confirm the item was added. Check your cart before trying again.');
+      notify(control, 'Couldn’t confirm the item was added. Check your quote basket before trying again.');
     } finally {
       control.disabled = false;
       picker.disabled = false;

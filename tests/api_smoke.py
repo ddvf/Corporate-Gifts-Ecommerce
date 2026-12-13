@@ -67,13 +67,14 @@ expect("search percent is literal", status == 200 and data["meta"]["total"] < to
 status, data = call("/api/products.php?search=" + urllib.parse.quote("pad' OR 1=1 --"))
 expect("injection search safe", status == 200 and data["meta"]["total"] == 0, data.get("meta", data))
 
-status, data = call("/api/products.php?sort=price_asc&per_page=48")
-prices = [float(p["price"]) for p in data["data"]] if status == 200 else []
-expect("price asc", status == 200 and prices == sorted(prices) and len(prices) == 48, prices[:3])
+for direction in ("asc", "desc"):
+    status, data = call("/api/products.php?sort=name_" + direction + "&per_page=48")
+    products = data.get("data", [])
+    names = [item["name"].casefold() for item in products]
+    expect("name " + direction, status == 200 and len(names) == 48
+           and names == sorted(names, reverse=direction == "desc"), names[:3])
+    expect("no public pricing", all("price" not in item and "currency" not in item for item in products), len(products))
 
-status, data = call("/api/products.php?sort=price-high-to-low&per_page=5")
-prices = [float(p["price"]) for p in data["data"]] if status == 200 else []
-expect("price desc alias", status == 200 and prices == sorted(prices, reverse=True), prices)
 
 status, data = call("/api/products.php?sort=nope")
 expect("bad sort 400", status == 400 and data["success"] is False)

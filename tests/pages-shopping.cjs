@@ -8,40 +8,40 @@ const submit = form => form.locator('[type=submit]').click();
 
 module.exports = async function checkShopping(page, site, productURL) {
   const go = route => page.goto(new URL(route, site).href);
-  async function checkout() {
-    await page.locator('main a[href="checkout.html"]').click();
-    const form = page.locator('#checkout-form');
-    await fill(form, { name: 'Test Visitor', phone: '5550100', address: 'Example Street 10' });
+  async function sendQuote() {
+    const form = page.locator('#quote-form');
+    await fill(form, { name: 'Test Visitor', phone: '5550100', email:'visitor@example.test',
+      company:'Visitor Co', delivery_location: 'Example Street 10' });
     await submit(form);
-    await page.locator('#checkout-summary .notice').waitFor();
-    return (await page.locator('#checkout-summary').innerText()).match(/DEMO-[A-F0-9]+/)[0];
+    await page.locator('.quote-reference').waitFor();
+    return (await page.locator('.quote-reference').innerText()).match(/AQ-[A-F0-9]+/)[0];
   }
 
   // Simulate a tab with an item from an earlier version of the catalogue.
   const retired = await page.evaluate(async () => {
     const { respond } = await import('./js/pages-demo.js');
-    const key = 'alqoud-gifts:pages:v1';
+    const key = 'alqoud-gifts:pages:v2';
     const saved = sessionStorage.getItem(key);
     try {
-      const active = { product_id: 2, sku: 'CURRENT', slug: 'current', price: '3.200', quantity: 50 };
+      const active = { product_id: 2, sku: 'CURRENT', slug: 'current', quantity: 50 };
       sessionStorage.setItem(key, JSON.stringify({ version: 1, lines: [
         { ...active, product_id: 1, sku: 'RETIRED', slug: 'retired' }, active
-      ], orders: [] }));
+      ], quotes: [] }));
       const file = async path => {
-        if (path === 'products/current.json') return { id: 2, sku: active.sku, price: active.price };
+        if (path === 'products/current.json') return { id: 2, sku: active.sku };
         throw Object.assign(new Error('Unavailable'), { status: 404 });
       };
-      const order = await respond('orders.php', { method: 'POST', body: JSON.stringify({
-        name: 'Test Visitor', phone: '5550100', address: 'Example Street', cart_version: '1'
+      const order = await respond('quotes.php', { method: 'POST', body: JSON.stringify({
+        name: 'Test Visitor', phone: '5550100', delivery_location: 'Example Street', company: 'Visitor', email: 'test@example.test', cart_version: '1'
       }) }, file);
       const { data } = await (await respond('cart.php', {}, file)).json();
-      return [order.status, data.version, data.subtotal, data.items.map(item => item.sku)];
+      return [order.status, data.version, 'subtotal' in data, data.items.map(item => item.sku)];
     } finally {
       if (saved === null) sessionStorage.removeItem(key);
       else sessionStorage.setItem(key, saved);
     }
   });
-  assert.deepEqual(retired, [409, '2', '160.000', ['CURRENT']]);
+  assert.deepEqual(retired, [409, '2', false, ['CURRENT']]);
 
   await go('all-products.html#catalogue');
   const card = page.locator('.product-card').first();
@@ -51,15 +51,15 @@ module.exports = async function checkShopping(page, site, productURL) {
   assert.equal(await page.locator('.qty').inputValue(), '50');
   await page.locator('.qty').fill('75');
   await page.locator('.qty').press('Tab');
-  await page.waitForFunction(() => document.querySelector('#item-count')?.textContent === '75 items');
+  await page.waitForFunction(() => document.querySelector('#item-count')?.textContent === '75 units');
   await page.reload();
   await page.waitForFunction(() => document.querySelector('.qty')?.value === '75');
   await page.locator('.cart-line .remove').click();
-  await page.getByText('Your cart is empty', { exact: true }).waitFor();
+  await page.getByText('Your quote basket is empty. Choose a gift to get started.', { exact: true }).waitFor();
   await shopFromCategory(page, site);
-  await checkout();
+  await sendQuote();
   await go('cart.html');
-  await page.getByText('Your cart is empty', { exact: true }).waitFor();
+  await page.getByText('Your quote basket is empty. Choose a gift to get started.', { exact: true }).waitFor();
 
   const email = 'shopper@example.test';
   const password = 'OnlyForTesting123';
@@ -74,7 +74,7 @@ module.exports = async function checkShopping(page, site, productURL) {
   await fill(page.locator('#sign-in'), { email, password });
   await submit(page.locator('#sign-in'));
   await page.locator('#profile-name').getByText('Test Shopper').waitFor();
-  assert.equal(await page.locator('#orders li').count(), 0);
+  assert.equal(await page.locator('#quotes li').count(), 0);
   await go(productURL);
   await page.locator('#product-page:visible').waitFor();
   const selects = page.locator('#product-options select');
@@ -83,9 +83,9 @@ module.exports = async function checkShopping(page, site, productURL) {
   await submit(page.locator('#cart-form'));
   await page.locator('.cart-line').waitFor();
   assert.equal(await page.locator('.qty').inputValue(), '90');
-  const ref = await checkout();
+  const ref = await sendQuote();
   await go('account.html');
-  await page.locator('#orders li').getByText(ref, { exact: false }).waitFor();
+  await page.locator('#quotes li').getByText(ref, { exact: false }).waitFor();
 
   await go(productURL);
   await page.getByRole('tab', { name: 'Reviews' }).click();
@@ -109,18 +109,18 @@ module.exports = async function checkShopping(page, site, productURL) {
   await go('all-products.html?search=Glass+Tower+Trophy#catalogue');
   await page.getByRole('link', {name: 'Glass Tower Trophy', exact: true}).last().click();
   await page.locator('#product-title').getByText('Glass Tower Trophy').waitFor();
-  assert.match(await page.locator('#product-price').innerText(), /24\.000/);
+  assert.doesNotMatch(await page.locator('main').innerText(), /BHD|subtotal|checkout/i);
   await submit(page.locator('#cart-form'));
   await page.locator('.cart-line').waitFor();
-  assert.match(await page.locator('#subtotal').innerText(), /1200\.000/);
-  await checkout();
+  assert.doesNotMatch(await page.locator('main').innerText(), /BHD|subtotal|checkout/i);
+  await sendQuote();
   await go('custom-branding.html');
   assert.equal(await page.locator('.mockup.has-logo').count(), 0);
   assert(await page.locator('#remove-logo').isHidden());
   const quote = page.locator('#quote-form');
-  await fill(quote, { name:'Test Shopper', email, company:'Example Co' });
+  await fill(quote, { name:'Test Shopper', email, company:'Example Co', phone:'5550100', delivery_location:'Manama' });
   await submit(quote);
-  await page.locator('#status').getByText(/Quote reference: /).waitFor();
+  await page.locator('.quote-reference').waitFor();
   await go('contactus.html?topic=reseller');
   await fill(page.locator('#contact'), { name: 'Test Shopper', email });
   await submit(page.locator('#contact'));
@@ -145,7 +145,7 @@ module.exports = async function checkShopping(page, site, productURL) {
   await page.locator('#log-out').click();
   await page.getByRole('button', { name: 'Try a customer account' }).click();
   await page.locator('#profile-name').getByText('Sample Customer').waitFor();
-  assert.equal(await page.locator('#orders li').count(), 0);
+  assert.equal(await page.locator('#quotes li').count(), 0);
   const stored = await page.evaluate(() => JSON.stringify(sessionStorage));
   for (const privateValue of [password, '5550100', 'Example Street 10', 'data:image/png']) assert(!stored.includes(privateValue));
 };

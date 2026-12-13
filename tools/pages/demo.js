@@ -1,5 +1,5 @@
 // Included only in the GitHub Pages build. Browser requests to the shop API end here.
-const storageKey = 'alqoud-gifts:pages:v1';
+const storageKey = 'alqoud-gifts:pages:v2';
 const fixtures = [
   { id: 'customer', name: 'Sample Customer', email: 'customer@example.com', role: 'customer' },
   { id: 'dealer', name: 'Sample Dealer', email: 'dealer@example.com', role: 'dealer' },
@@ -8,7 +8,7 @@ const fixtures = [
 function readState() {
   const value = sessionStorage.getItem(storageKey);
   return value ? JSON.parse(value) : {
-    lines: [], version: 0, accounts: [], signedIn: null, orders: [], reviews: [], subscriptions: [], receipts: [],
+    lines: [], version: 0, accounts: [], signedIn: null, quotes: [], reviews: [], subscriptions: [], receipts: [],
   };
 }
 function requireValue(ok, message, status = 400) {
@@ -49,14 +49,8 @@ function profile(user) {
 }
 
 function cart(state) {
-  let total = 0, count = 0;
-  const items = state.lines.map(line => {
-    const fils = Math.round(Number(line.price) * 1000) * line.quantity;
-    total += fils;
-    count += line.quantity;
-    return { ...line, line_total: (fils / 1000).toFixed(3) };
-  });
-  return { items, subtotal: (total / 1000).toFixed(3), item_count: count, version: String(state.version) };
+  const count = state.lines.reduce((sum, item) => sum + item.quantity, 0);
+  return { items: state.lines, item_count: count, version: String(state.version) };
 }
 
 // A saved cart can outlive a catalogue update. Check its own product pages
@@ -65,7 +59,7 @@ async function removeRetiredLines(state, file) {
   const available = await Promise.all(state.lines.map(async line => {
     try {
       const product = await file('products/' + encodeURIComponent(line.slug) + '.json');
-      return product.id === line.product_id && product.sku === line.sku && product.price !== null;
+      return product.id === line.product_id && product.sku === line.sku;
     } catch (error) {
       if (error.status === 404) return false;
       throw error;
@@ -89,14 +83,13 @@ async function editCart(state, method, data, file) {
   } else {
     const qty = integer(data.quantity, 50, 65535, 'Enter a whole quantity from 50 to 65,535.');
     if (method === 'PUT') {
-      requireValue(line, 'This item is no longer in your cart.', 409);
+      requireValue(line, 'This item is no longer in your quote basket.', 409);
       line.quantity = qty;
     } else if (line) {
-      line.quantity = integer(line.quantity + qty, 50, 65535, 'A cart line can contain up to 65,535 units.');
+      line.quantity = integer(line.quantity + qty, 50, 65535, 'A quote item can contain up to 65,535 units.');
     } else {
       const item = (await file('products.json')).find(product => product.id === id);
       requireValue(item, 'Product not found.', 404);
-      requireValue(item.price !== null, 'This product is currently unavailable.', 422);
       const labels = [];
       if (ids.length) {
         const detail = await file('products/' + item.slug + '.json');
@@ -108,29 +101,53 @@ async function editCart(state, method, data, file) {
         requireValue(labels.length === ids.length, 'Choose valid product options.');
       }
       state.lines.push({ product_id: id, name: item.name, slug: item.slug, sku: item.sku, image: item.image,
-        price: item.price, quantity: qty, option_ids: ids, option_label: labels.join(' · ') });
+        quantity: qty, option_ids: ids, option_label: labels.join(' · ') });
     }
   }
   state.version++;
   return cart(state);
 }
 
-function orders(state, method, data, params) {
+function checkLogo(file) {
+  requireValue(file instanceof File && file.size > 0 && file.size <= 2097152 &&
+    ['image/png', 'image/jpeg'].includes(file.type), 'Choose a PNG or JPG logo up to 2 MB.');
+}
+
+function quotes(state, method, data) {
   if (method === 'GET') {
-    requireValue(params.get('mine') === '1', 'Choose an order history.');
     const user = signedIn(state);
-    return state.orders.filter(order => order.owner === user.id);
+    return state.quotes.filter(quote => quote.owner === user.id);
   }
-  for (const [key, max] of [['name', 120], ['phone', 40], ['address', 2000]]) field(data, key, max);
-  requireValue(String(state.version) === data.cart_version, 'Your cart changed. Review the updated order.', 409);
-  requireValue(state.lines.length, 'Your cart is empty.', 409);
-  const order = { order_number: reference('DEMO'), owner: state.signedIn, subtotal: cart(state).subtotal,
-    created_at: new Date().toISOString().slice(0, 10), status: 'Placed', has_artwork: Boolean(data.logo) };
-  // Order history needs a reference and a total. Leave delivery and payment details out of storage.
-  state.orders.unshift(order);
-  state.lines = [];
-  state.version++;
-  return order;
+  emailOf(data);
+  for (const [key, max] of [['name', 120], ['company', 160], ['phone', 40], ['delivery_location', 255]]) field(data, key, max);
+  if (data.required_date) {
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Bahrain' }).format(new Date());
+    requireValue(data.required_date >= today && new Date(data.required_date).toISOString().slice(0,10) === data.required_date,
+      'Choose today or a later date.');
+  }
+  if (data.has_logo || data.logo?.size) checkLogo(data.logo);
+  if (data.cart_version !== undefined) {
+    requireValue(state.lines.length && data.cart_version === String(state.version),
+      'Your selection changed. Refresh and review your gifts.', 409);
+    const items = JSON.parse(data.items || '[]');
+    requireValue(items.length === state.lines.length, 'Check your gift selection.', 409);
+    items.forEach(({ mode, instructions }, index) => {
+      requireValue(['shared', 'custom', 'none'].includes(mode) && (instructions || '').length <= 600,
+        'Check your branding instructions.');
+      if (mode === 'custom') checkLogo(data['logo_' + index]);
+      integer(state.lines[index].quantity, 50, 65535, 'Choose at least 50 units per gift.');
+    });
+    state.lines = [];
+    state.version++;
+  } else {
+    field(data, 'product', 200);
+    integer(data.quantity, 50, 1000000, 'Choose at least 50 units.');
+  }
+  // Keep only receipt metadata in this tab. No contact details, artwork or notes.
+  const receipt = { reference: reference('AQ'), owner: state.signedIn,
+    created_at: new Date().toISOString().slice(0, 10), status: 'Preview' };
+  state.quotes.unshift(receipt);
+  return receipt;
 }
 
 function reviews(state, method, data, params) {
@@ -147,9 +164,9 @@ function reviews(state, method, data, params) {
 }
 
 const methods = {
-  'cart.php': ['GET', 'POST', 'PUT', 'DELETE'], 'orders.php': ['GET', 'POST'], 'reviews.php': ['GET', 'POST'],
+  'cart.php': ['GET', 'POST', 'PUT', 'DELETE'], 'reviews.php': ['GET', 'POST'],
   'register.php': ['POST'], 'login.php': ['POST'], 'sample-login': ['POST'], 'logout.php': ['POST'], 'me.php': ['GET'],
-  'dealer.php': ['GET'], 'quotes.php': ['POST'], 'contact.php': ['POST'], 'newsletter.php': ['POST'],
+  'dealer.php': ['GET'], 'quotes.php': ['GET', 'POST'], 'contact.php': ['POST'], 'newsletter.php': ['POST'],
 };
 
 async function processRequest(path, options, file) {
@@ -159,20 +176,12 @@ async function processRequest(path, options, file) {
   requireValue(methods[name]?.includes(method), 'This action is unavailable.', 405);
   const data = options.body instanceof FormData ? Object.fromEntries(options.body) : JSON.parse(options.body || '{}');
   const state = readState();
-  if (state.lines.length && (name === 'cart.php' || (name === 'orders.php' && method === 'POST'))) {
+  if (state.lines.length && (name === 'cart.php' || (name === 'quotes.php' && method === 'POST'))) {
     await removeRetiredLines(state, file);
   }
   let result, message = 'OK';
   switch (name) {
     case 'cart.php': result = await editCart(state, method, data, file); break;
-    case 'orders.php': {
-      if (data.logo) {
-        requireValue(data.logo instanceof File && ['image/png', 'image/jpeg'].includes(data.logo.type)
-          && data.logo.size > 0 && data.logo.size <= 2 * 1024 * 1024, 'Choose a valid PNG or JPG logo no larger than 2 MB.');
-      }
-      result = orders(state, method, data, url.searchParams);
-      break;
-    }
     case 'reviews.php': result = reviews(state, method, data, url.searchParams); break;
     case 'register.php': {
       const email = emailOf(data);
@@ -204,16 +213,10 @@ async function processRequest(path, options, file) {
     case 'dealer.php':
       requireValue(signedIn(state).role === 'dealer', 'Sign in with a dealer account.', 403);
       result = { catalogues: { 'corporate-gifts': 'Corporate Gifts Catalogue', branding: 'Custom Branding Catalogue' },
-        faq: [{ question: 'Where can I see bulk prices?', answer: 'Open a gift to see its unit price. Add 50 or more to your cart to see the total.' },
+        faq: [{ question: 'How do I request a quote?', answer: 'Add at least 50 units per gift and send your details from the quote basket.' },
           { question: 'Where can I try my logo?', answer: 'Open Custom Branding and select a PNG or JPG file.' }] };
       break;
-    case 'quotes.php':
-      field(data, 'name', 120); emailOf(data); field(data, 'company', 160); field(data, 'product', 200);
-      integer(data.quantity, 1, 1000000, 'Enter a positive whole quantity.');
-      if (data.logo?.size) requireValue(data.logo.size <= 2097152 && ['image/png', 'image/jpeg'].includes(data.logo.type), 'Choose a PNG or JPG file no larger than 2 MB.');
-      result = { request_id: reference('Q') };
-      state.receipts.push({ reference: result.request_id, product: data.product, quantity: Number(data.quantity) });
-      break;
+    case 'quotes.php': result = quotes(state, method, data); break;
     case 'contact.php':
       field(data, 'name', 120); emailOf(data); field(data, 'message', 5000);
       result = { reference: reference('C') };

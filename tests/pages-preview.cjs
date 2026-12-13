@@ -63,13 +63,14 @@ async function run() {
     await page.goto(site + 'product.html?slug=qf-ju-wcp-br');
     await page.locator('#product-title').getByText(/JU-WCP-BR/).waitFor();
     assert(await page.locator('#cart-form').isVisible());
-    assert.match(await page.locator('#product-price').innerText(), /5\.500/);
+    assert.equal(await page.locator('#product-price').count(), 0);
+    assert.equal(await page.locator('#cart-form button[type=submit]').innerText(), 'Add to quote');
 
     await page.goto(site + 'all-products.html');
     await page.locator('.directory-card').first().waitFor();
     const home = await (await page.request.get(api + 'categories.php')).json();
     assert.equal(await page.locator('.directory-card').count(), home.data.length);
-    const queries = ['', 'page=2', 'sort=price_asc', 'sort=price_desc', 'search=bamboo', 'search=%25',
+    const queries = ['', 'page=2', 'sort=name_asc', 'sort=name_desc', 'search=bamboo', 'search=%25',
       'new=1',
       ...home.data.map(c => 'category=' + c.slug)];
     for (const query of queries) {
@@ -86,8 +87,8 @@ async function run() {
     assert.equal(await page.locator('#product-search').inputValue(), 'bamboo');
     await page.goto(site + 'all-products.html?page=2#catalogue');
     await page.waitForFunction(() => document.querySelector('#result-count')?.textContent.includes('Showing'));
-    await page.locator('#sort').selectOption('price_desc');
-    await page.waitForFunction(() => new URL(location.href).searchParams.get('sort') === 'price_desc');
+    await page.locator('#sort').selectOption('name_desc');
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('sort') === 'name_desc');
     await page.goto(site + 'blog.html');
     await page.locator('.story-card h3 a').first().click();
     await page.locator('.article-body p').first().waitFor();

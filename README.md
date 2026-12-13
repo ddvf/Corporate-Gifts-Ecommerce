@@ -39,16 +39,14 @@ This repository contains the PHP catalogue API and the AlQoud storefront. Open `
 
 ## Upgrading an existing shop
 
-Apply outstanding migrations in order: [003 catalogue](migrations/003_catalogue.sql), [004 product photos](migrations/004_catalogue_photos.sql), [005 BHD unit prices](migrations/005_catalogue_prices.sql), [006 private order artwork](migrations/006_order_artwork.sql), [007 house catalogue](migrations/007_house_catalogue.sql), [008 clip-on work light](migrations/008_clip_on_work_light.sql), and [009 AlQoud capitalisation](migrations/009_alqoud_capitalisation.sql). A shop already on 008 only needs 009. Fresh installs use `schema.sql` and `seed.sql`.
+Apply outstanding migrations in order: [003 catalogue](migrations/003_catalogue.sql), [004 product photos](migrations/004_catalogue_photos.sql), [005 BHD unit prices](migrations/005_catalogue_prices.sql), [006 private order artwork](migrations/006_order_artwork.sql), [007 house catalogue](migrations/007_house_catalogue.sql), [008 clip-on work light](migrations/008_clip_on_work_light.sql), [009 AlQoud capitalisation](migrations/009_alqoud_capitalisation.sql) and [010 quote basket](migrations/010_quote_basket.sql). **If your database already has 009, import only 010 into the existing shop database.** Fresh installs use `schema.sql` and `seed.sql`.
 
-The house catalogue adds AlQoud gift sets, original print designs and individual products (ALG-321 through ALG-566, including retired SKUs). Their proposed prices are in BHD per listed unit, set, pack or case. Confirm specifications, pricing and availability with suppliers before accepting live orders.
-
-Migration 005 fills 994 previously unpriced supplier models and preserves existing prices. These are proposed BHD selling prices per catalogue unit for a minimum order of 50. They use comparable priced gifts, product materials, sizes and gift-set contents. Bahrain market references include [Emjay Advertising](https://emjayads.com/corporate-gifting-solutions-bahrain/) and [Gifts Gulf](https://www.giftsgulf.com/locations/bahrain/cities/manama/promotional-products).
+The house catalogue adds AlQoud gift sets, original print designs and individual products (ALG-321 through ALG-566, including retired SKUs). The storefront now accepts quote requests only. Legacy monetary fields and old order records remain in MySQL for backwards compatibility. The public APIs, Pages data and shopping flow do not use them.
 
 The homepage opens [the original catalogue PDF](site/assets/alqoud-gifts-catalogue.pdf). Supplier images are in `site/assets/supplier/`. The [image index](sources/catalogue/supplier-images.json) identifies each model’s source page and how its image was prepared. The 280 retail images in `site/assets/retail/` are generated product views based on the [supplied product descriptions](sources/catalogue/cleaned_product_image_prompts.json). Each product has a 1200 px detail image and 320 px and 640 px card versions.
 
 
-If you already have the cart, orders and reviews on `main`, select the existing `shop` database in phpMyAdmin and import only [the users migration](migrations/001-create-users.sql). It adds the users table without replacing catalogue data, orders or reviews. Keep your existing `api/config.php`.
+If your installation is missing the users table, select the existing `shop` database in phpMyAdmin and import only [the users migration](migrations/001-create-users.sql). It adds the users table without replacing catalogue data, orders or reviews. Keep your existing `api/config.php`.
 
 For older catalogue-only installations, apply [commerce](migrations/001_commerce_tables.sql) and [reviews and cart options](migrations/002_reviews_and_cart_options.sql) first, then import the users migration into `shop`. Back up your database before upgrading.
 
@@ -67,8 +65,8 @@ The database is named `shop`.
    - `product_options`
    - `blog_posts`
 3. Import `seed.sql` **after** `schema.sql`. It inserts:
-   - The original storefront and the 280 additional products supplied with prices
-   - Supplier models and custom print items from QF CG V1 with BHD unit prices
+   - The original storefront and the 280 additional products
+   - Supplier models and custom print items from QF CG V1
    - The full category directory, including packaging, badges, ID supplies and printed stationery
    - 5 published blog posts
 
@@ -114,17 +112,24 @@ mysql -u root -p shop < seed.sql
 
 The commerce APIs use PHP sessions for the visitor identity and store cart lines in MySQL. They use the same `api/config.php` PDO connection as the catalogue endpoints.
 
-For a new local database, import `schema.sql` followed by `seed.sql` as described above. The schema creates the catalogue tables, users, product reviews and the commerce tables (`cart_items`, `orders`, `order_items`, `quote_requests`, `contact_messages`, and `newsletter_subscribers`). **Importing `schema.sql` drops and recreates the project tables**, so use it only for a fresh development database or after backing up data. For an existing shop, follow the [upgrade instructions](#upgrading-an-existing-shop). The second adds product reviews and saves selected options on cart and order lines.
+For a new local database, import `schema.sql` followed by `seed.sql` as described above. The schema creates the catalogue tables, users, product reviews and the commerce tables (`cart_items`, `quote_requests`, `quote_details`, `quote_items`, `contact_messages`, and `newsletter_subscribers`). **Importing `schema.sql` drops and recreates the project tables**, so use it only for a fresh development database or after backing up data. For an existing shop, follow the [upgrade instructions](#upgrading-an-existing-shop).
 
 Open the pages through Apache, not by double-clicking the HTML files:
 
 ```text
 http://localhost/Corporate-Gifts-Ecommerce/site/cart.html
-http://localhost/Corporate-Gifts-Ecommerce/site/checkout.html
 http://localhost/Corporate-Gifts-Ecommerce/site/custom-branding.html
 ```
 
-The quote endpoint accepts an optional `logo` upload. It validates the actual PNG/JPG MIME type, image contents, and 2 MB limit, then stores a randomized filename under `api/uploads/logos/`. The upload directory denies script execution. Set PHP's `post_max_size` to at least `3M` so a 2 MB file plus multipart form fields can reach the endpoint.
+### Quote requests
+
+Guests and signed-in customers can add gifts and choose quantities in the quote basket. Each line requires 50–65,535 units. A shared logo is optional. Each gift can use that logo, carry its own logo or stay unbranded. The separate Custom Branding form submits a single request without clearing the basket.
+
+The server saves contact details, the requested delivery date and location, product snapshots, options, artwork and instructions in one transaction. It returns an AQ reference after committing. To find a request, join `quote_requests.id` to `quote_details.request_id` and `quote_items.request_id` and filter by `quote_details.reference`. The shared PNG or JPEG is in `quote_details.logo`. For lines marked `custom`, use `quote_items.logo`. These are private binary fields. Keep them out of the public site and exports.
+
+Each file can be up to 2 MB. Set PHP’s `upload_max_filesize` to at least 2M. Size `post_max_size` and `max_file_uploads` for the largest set of logos you expect. For example, 24M and 11 files accommodate a shared logo plus ten overrides. Allow room in the web server request limit and MySQL packet size.
+
+To enable sales notifications later, configure PHP’s mail transport and set the server environment variable `ALQOUD_QUOTE_EMAIL` to the sales inbox. Until then, staff should check the database. A missing address or failed mail handoff leaves `notified_at` empty. Enabling the address affects new requests only. A notification includes the reference, contact information and line summary. Artwork stays in MySQL.
 
 ### Commerce endpoints
 
@@ -132,17 +137,16 @@ The quote endpoint accepts an optional `logo` upload. It validates the actual PN
 |---|---|---|
 | `GET` | `api/reviews.php?product_id=8` | Read public reviews, count, average rating and the current reviewer’s display name if signed in. |
 | `POST` | `api/reviews.php` | Submit JSON with `product_id`, `rating` and `comment`. The server uses the signed-in customer’s name. |
-| `GET` | `api/cart.php` | Read the session cart, server-calculated BHD totals and the cart `version` |
+| `GET` | `api/cart.php` | Read the quote basket, total units and the basket `version` |
 | `POST` | `api/cart.php` | Add `{ "product_id": 8, "quantity": 50 }` |
 | `PUT` | `api/cart.php` | Replace a line quantity (50–65,535). Pass the same `option_ids` for configured lines. |
 | `DELETE` | `api/cart.php` | Remove a product using `{ "product_id": 8 }` |
-| `POST` | `api/orders.php` | Send `name`, `phone`, `address`, optional `notes` and the reviewed `cart_version`. If the cart changed, HTTP 409 leaves it intact. Reload the summary and ask the customer to confirm again. Older clients can omit the version but then lose this check. |
-| `GET` | `api/orders.php?mine=1` | List orders for the signed-in `$_SESSION['user_id']` (provided by the account API) |
-| `POST` | `api/quotes.php` | Accept quote fields; supports `multipart/form-data` with optional PNG/JPG `logo` |
+| `GET` | `api/quotes.php?mine=1` | List quote references for the signed-in customer |
+| `POST` | `api/quotes.php` | Send a basket or Custom Branding request as multipart form data with optional artwork |
 | `POST` | `api/contact.php` | Save `{ "name", "email", "phone", "message" }` |
 | `POST` | `api/newsletter.php` | Subscribe `{ "email" }`; repeated email submissions are idempotent |
 
-Checkout accepts JSON or multipart form data with an optional PNG or JPEG logo (up to 2 MB). PHP stores the logo privately in `order_artwork` with its order. Pages keeps the artwork local to the tab and the public export contains only catalogue data. The Custom Branding form submits its quote request and optional logo as multipart form data. API responses use `{ "success", "message", "data" }`; invalid input returns 400, missing products 404, empty checkout 422, and unauthenticated order history 401.
+Both forms send `name`, `email`, `phone`, `company`, `delivery_location`, optional `required_date` and `message`, and an optional shared `logo`. The basket sends its reviewed `cart_version` and a JSON `items` array of `mode` and `instructions`, with optional `logo_0`, `logo_1` and so on for custom uploads. A stale basket returns HTTP 409. The single-item form supplies `product` and `quantity`. The former checkout URL redirects to the basket and the orders endpoint returns HTTP 410.
 
 ## AlQoud Signatures
 
@@ -168,7 +172,7 @@ Pages builds from `feature/sara-backend` at the repository root. The `_preview` 
 
 For GitHub Desktop, run `python tools/export_pages.py --prepare-branch` from `main`, then push `gh-pages` first and `feature/sara-backend` second. Switch back to `main` afterwards. Omit both flags to build locally. With the browser-test dependencies installed, `node tests/pages-preview.cjs` checks the local artifact against PHP. Add `--hosted` to check the published site against the same source database.
 
-Only visitor-facing catalogue and blog data are exported. The homepage loads a small summary. The preview keeps carts, accounts, orders, reviews and form confirmations in browser session storage. Checkout accepts guest and signed-in orders. The sign-in page also offers sample customer and dealer accounts. Dealer downloads use the public catalogue. Closing the tab ends the demo session. Orders, contact details, uploaded logos and credentials are never sent to the shop by the preview.
+Only visitor-facing catalogue and blog data are exported. The homepage loads a small summary. The preview keeps quote baskets, accounts, reviews and form confirmations in browser session storage. Quote submission is simulated and keeps only receipt metadata in the tab. The sign-in page also offers sample customer and dealer accounts. Dealer downloads use the public catalogue. Closing the tab ends the demo session. Quote requests, contact details, uploaded logos and credentials are never sent to the shop by the preview.
 
 ## Run the checks
 
@@ -184,7 +188,7 @@ pnpm test
 
 Use `pnpm run test:storefront` from `tests/` with `SHOP_BASE_URL` pointing to the seeded site with account pages. This checks the four forms while JavaScript loads, suggested gifts on every product, mobile product tabs and footer links.
 
-With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, quote with a logo, order, review, order artwork and newsletter signup. It also checks that checkout waits for pending edits and rejects an outdated order summary.
+With a disposable seeded database, set `SHOP_BASE_URL` to its local storefront and run `pnpm run test:commerce` from `tests/`. The full test needs the account pages, registration and login APIs, and the users table. It creates a test customer, quotes with artwork, review and newsletter signup. It checks pending edits and rejects a stale basket. Run `node tests/quote-basket.cjs` from the repository root for mobile and desktop multi-item tests. Add `--pages` to test the generated artifact or `--hosted` to test the published preview.
 
 The browser tests follow links from Home to the catalogue and blog, verify the shared fonts and mobile menu, check image sizes at four viewport widths, open a full-resolution Quick View, and exercise quantity selection and cart navigation with a simulated cart endpoint. They use the same `SHOP_BASE_URL` as the API check. Set `CHROME_EXECUTABLE` to use an existing Chrome installation.
 
@@ -214,12 +218,12 @@ accounts without rerunning the catalogue schema or deleting orders. Fresh
 installs get the users table from `schema.sql`.
 
 Open `site/login.html` to create a customer account and sign in. The account
-page shows orders placed while signed in. An authorised database operator
+page shows quote requests submitted while signed in. An authorised database operator
 can promote an existing account to `dealer` by updating its `users.role`.
 New registrations are always customers. Both the reseller portal and its PDF
 downloads check the current role on the server. The PDFs are placeholders.
 
-The account API uses the same PHP session as checkout. `register.php`, `login.php`
+The account API uses the same PHP session as the quote basket. `register.php`, `login.php`
 and `logout.php` accept POST JSON, and `me.php` and `dealer.php` accept GET.
 Authentication responses use the existing `success`, `message`, and `data`
 format. Contact messages submitted through `site/contactus.html` use the

@@ -11,14 +11,14 @@ window.SITE_HEADER_MOCK = {
     { id: 7, name: 'Combination Gift Sets', slug: 'combination-gift-sets' }
   ],
   products: [
-    { id: 1, name: 'Recycled Cotton Tote', slug: 'recycled-cotton-tote', price: '3.000', currency: 'BHD' },
-    { id: 2, name: 'Bamboo Desk Organiser', slug: 'bamboo-desk-organiser', price: '4.250', currency: 'BHD' },
-    { id: 8, name: 'Matte Steel Bottle', slug: 'matte-steel-bottle', price: '5.500', currency: 'BHD' },
-    { id: 9, name: 'Ceramic Mug', slug: 'ceramic-mug', price: '2.750', currency: 'BHD' },
-    { id: 10, name: 'Brass Ballpoint Pen', slug: 'brass-ballpoint-pen', price: '1.900', currency: 'BHD' },
-    { id: 11, name: 'Cork Notebook Set', slug: 'cork-notebook-set', price: '3.600', currency: 'BHD' },
-    { id: 12, name: 'Cotton Cap', slug: 'cotton-cap', price: '2.400', currency: 'BHD' },
-    { id: 13, name: 'Classic Polo Shirt', slug: 'classic-polo-shirt', price: '6.800', currency: 'BHD' }
+    { id: 1, name: 'Recycled Cotton Tote', slug: 'recycled-cotton-tote' },
+    { id: 2, name: 'Bamboo Desk Organiser', slug: 'bamboo-desk-organiser' },
+    { id: 8, name: 'Matte Steel Bottle', slug: 'matte-steel-bottle' },
+    { id: 9, name: 'Ceramic Mug', slug: 'ceramic-mug' },
+    { id: 10, name: 'Brass Ballpoint Pen', slug: 'brass-ballpoint-pen' },
+    { id: 11, name: 'Cork Notebook Set', slug: 'cork-notebook-set' },
+    { id: 12, name: 'Cotton Cap', slug: 'cotton-cap' },
+    { id: 13, name: 'Classic Polo Shirt', slug: 'classic-polo-shirt' }
   ],
   cart: { items: [], count: 0 }
 };

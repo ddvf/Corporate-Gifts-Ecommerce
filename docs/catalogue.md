@@ -6,7 +6,7 @@ Serve the repository root using PHP and the MySQL setup in the [setup guide](../
 | --- | --- |
 | Home | `site/index.html` |
 | Category directory | `site/all-products.html` |
-| All products | `site/all-products.html?sort=price_asc#catalogue` |
+| All products | `site/all-products.html?sort=name_asc#catalogue` |
 | Category | `site/category.html?slug=technology` |
 | Journal | `site/blog.html` |
 | Article | `site/blog-post.html?slug=welcome-kits-for-new-employees` |
@@ -40,8 +40,8 @@ Quick View opens the full-size product image. The original collection uses `site
 
 The [original product photo index](../sources/catalogue/photos.json) records the first 40 products and their [reference images](../sources/catalogue/references/). For products with a QF model number, use the [supplier photo index](../sources/catalogue/supplier-images.json) to find the original catalogue page, image identifier and preparation method. For retail SKUs ALG-041 through ALG-320, the [product descriptions](../sources/catalogue/cleaned_product_image_prompts.json) are the references for the generated studio views.
 
-## Cart handoff
+## Quote basket
 
-Product cards and Quick View use `site/js/cart-handoff.js`. Each product starts at 50 units. Shoppers can type any whole quantity of 50 or more or adjust it one unit at a time. **Add to cart** checks that `site/cart.html` is available and posts JSON to `api/cart.php` using the visitor’s PHP session. Choosing 75 units of product 12 sends `{"product_id": 12, "quantity": 75}`. A successful HTTP response with `{"success": true}` or a 204 response opens the cart. The header **Cart** link opens the page directly.
+Product cards and Quick View use `site/js/cart-handoff.js`. Each product starts at 50 units. Shoppers can type any whole quantity of 50 or more or adjust it one unit at a time. **Add to quote** checks that `site/cart.html` is available and posts JSON to `api/cart.php` using the visitor’s PHP session. Choosing 75 units of product 12 sends `{"product_id": 12, "quantity": 75}`. A successful HTTP response with `{"success": true}` or a 204 response opens the quote basket. The header **Quote basket** link opens the page directly.
 
-The cart API accepts whole quantities of 50–65,535 per line. Product details pass selected option IDs. The cart and checkout display those selections and preserve them on the order. The header count refreshes after cart edits and checkout.
+The cart API accepts whole quantities of 50–65,535 per line. Product details pass selected option IDs. The basket displays those selections and preserves them with the quote. Its header badge shows the number of lines. The basket itself shows total units. See [quote requests](../README.md#quote-requests) for artwork, storage and email setup.

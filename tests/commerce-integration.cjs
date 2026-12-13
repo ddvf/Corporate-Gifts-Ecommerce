@@ -3,7 +3,7 @@ const shopFromCategory = require('./category-shopping.cjs');
 const { randomUUID } = require('node:crypto');
 const { chromium } = require('playwright');
 
-// This suite creates a customer, a quote with a logo, an order, a review, order artwork and a newsletter signup in the test database.
+// This suite creates a customer, a quote with a logo, a basket quote, a review and a newsletter signup in the test database.
 const root = process.env.SHOP_BASE_URL?.replace(/\/$/, '');
 if (!root) throw new Error('Set SHOP_BASE_URL to a storefront using a disposable seeded database.');
 
@@ -15,7 +15,7 @@ async function run() {
     page.on('pageerror', e => errors.push(e.message));
     await shopFromCategory(page, root + '/site/');
     await page.locator('.cart-line .remove').click();
-    await page.getByText('Your cart is empty', { exact: true }).waitFor();
+    await page.getByText('Your quote basket is empty. Choose a gift to get started.', { exact: true }).waitFor();
     const email = `integration-${Date.now()}@example.invalid`;
     await page.goto(`${root}/site/custom-branding.html`);
     const logo = page.locator('#quote-form #logo');
@@ -41,8 +41,11 @@ async function run() {
     await quote.getByLabel('Name', {exact:true}).fill('Test Shopper');
     await quote.getByLabel('Work email').fill(email);
     await quote.getByLabel('Company').fill('Test Company');
+    await quote.locator('#phone').fill('5550100');
+    await quote.locator('#delivery-location').fill('Manama');
     await quote.getByRole('button', {name:'Send quote request'}).click();
-    await page.locator('#status').getByText(/Quote request \d+ received/).waitFor();
+    await page.locator('.quote-reference').waitFor();
+    await page.goto(root + '/site/custom-branding.html');
     assert(await page.locator('#remove-logo').isHidden());
     await logo.setInputFiles(png);
     await removeLogo.waitFor();
@@ -97,76 +100,76 @@ async function run() {
       await page.locator('.product-options select').first().selectOption({ index });
       const purchase = page.locator('#cart-form');
       await purchase.getByRole('spinbutton').fill(index ? '50' : '1200');
-      await purchase.getByRole('button', { name: 'Add to cart' }).click();
+      await purchase.getByRole('button', { name: 'Add to quote' }).click();
       await page.waitForURL(`${root}/site/cart.html`);
       await page.locator('.cart-line').nth(index).waitFor();
     }
     const rows = page.locator('.cart-line');
-    const selected = await rows.first().getAttribute('data-options');
-    assert.notEqual(selected, await rows.nth(1).getAttribute('data-options'));
+    const selected = await rows.first().evaluate(row => row.dataset.key.split(':')[1].split(',').map(Number));
+    assert.notDeepEqual(selected, await rows.nth(1).evaluate(row => row.dataset.key.split(':')[1].split(',').map(Number)));
     const update = await page.request.put(`${root}/api/cart.php`, {
-      data: { product_id: product.id, quantity: 49, option_ids: JSON.parse(selected) }
+      data: { product_id: product.id, quantity: 49, option_ids: selected }
     });
     assert.equal(update.status(), 400);
     await rows.first().getByRole('spinbutton').fill('1500');
     await rows.first().getByRole('spinbutton').press('Tab');
-    await page.getByText('Cart updated.', { exact: true }).waitFor();
+    await page.locator('#item-count').getByText('1,550 units').waitFor();
     assert.equal(await rows.nth(1).getByRole('spinbutton').inputValue(), '50');
     await rows.nth(1).getByRole('button', { name: 'Remove' }).click();
-    await page.getByText('Item removed.', { exact: true }).waitFor();
+    await rows.nth(1).waitFor({ state: 'detached' });
     const line = (await (await page.request.get(`${root}/api/cart.php`)).json()).data.items[0];
     assert.equal(line.quantity, 1500);
-    assert.deepEqual(line.option_ids, JSON.parse(selected));
-    assert.equal(line.line_total, (1500 * Number(product.price)).toFixed(3));
-    // Hold the save until the checkout click has been dispatched.
-    let release;
-    const saved = new Promise(resolve => { release = resolve; });
-    const delaySave = async route => {
-      if (route.request().method() === 'PUT') await saved;
-      await route.continue();
-    };
-    await page.route('**/api/cart.php', delaySave);
-    const checkout = page.getByRole('link', { name: 'Continue to checkout' });
-    await rows.first().getByRole('spinbutton').fill('1550');
-    try {
-      await checkout.click();
-      assert.equal(page.url(), `${root}/site/cart.html`);
-    } finally {
-      release();
+    assert.deepEqual(line.option_ids, selected);
+    assert(!('price' in line) && !('line_total' in line));
+    assert.equal((await page.request.post(root + '/api/orders.php')).status(), 410);
+    async function details() {
+      await page.locator('#name').fill('Integration Test');
+      await page.locator('#email').fill(email);
+      await page.locator('#company').fill('Test Company');
+      await page.locator('#phone').fill('5550100');
+      await page.locator('#delivery-location').fill('Manama');
     }
-    const summary = page.locator('#checkout-summary');
-    await summary.getByText(`${line.option_label} × 1550`, { exact: false }).waitFor();
-    await page.unroute('**/api/cart.php', delaySave);
-    await page.getByLabel('Full name').fill('Integration Test');
-    await page.getByLabel('Phone').fill('00000000');
-    await page.getByLabel('Delivery address').fill('Test database only');
-
-    // Another tab changes the cart after the customer has reviewed the total.
-    const change = await page.request.put(`${root}/api/cart.php`, {
-      data: { product_id: product.id, quantity: 1500, option_ids: line.option_ids }
+    await details();
+    const send = page.getByRole('button', { name: 'Send quote request' });
+    // Another tab changes the selection without the customer's knowledge.
+    const change = await page.request.put(root + '/api/cart.php', {
+      data: { product_id: product.id, quantity: 1600, option_ids: line.option_ids }
     });
     assert.equal(change.status(), 200);
-    assert(await page.locator('#artwork-thumb').isVisible());
-    const place = page.getByRole('button', { name: /Place order/ });
-    const conflict = page.waitForResponse('**/api/orders.php');
-    await place.click();
+    const conflict = page.waitForResponse('**/api/quotes.php');
+    await send.click();
     assert.equal((await conflict).status(), 409);
-    await summary.getByText(/× 1500/).waitFor();
-    assert.equal(await page.getByLabel('Full name').inputValue(), 'Integration Test');
-    await place.click();
-    await page.getByText('Order received.', { exact: true }).waitFor();
-    assert((await page.locator('#checkout-summary').innerText()).includes(line.line_total));
-    assert.equal((await (await page.request.get(`${root}/api/cart.php`)).json()).data.item_count, 0);
-    await page.goto(`${root}/site/cart.html`);
-    await page.getByText('Your cart is empty', { exact: true }).waitFor();
-    assert.equal(await checkout.isVisible(), false);
+    await page.locator('#status').getByText(/selection changed/).waitFor();
+    assert.equal(await page.locator('#name').inputValue(), 'Integration Test');
+    await page.reload();
+    await details();
+    assert(await page.locator('#artwork-thumb').isVisible());
+    let release;
+    const saved = new Promise(resolve => { release = resolve; });
+    await page.route('**/api/cart.php', async route => {
+      if (route.request().method() === 'PUT') await saved;
+      await route.continue();
+    });
+    await rows.first().getByRole('spinbutton').fill('1550');
+    try {
+      await send.click();
+      assert(await page.locator('#quote-form').isVisible());
+    } finally { release(); }
+    await page.locator('.quote-reference').waitFor();
+    const ref = (await page.locator('.quote-reference').innerText()).split(' ')[1];
+    assert.equal((await (await page.request.get(root + '/api/cart.php')).json()).data.item_count, 0);
+    await page.goto(root + '/site/account.html');
+    await page.locator('#quotes li').getByText(ref, { exact:false }).waitFor();
+    await page.goto(root + '/site/cart.html');
+    await page.locator('#cart-items .muted').getByText(/empty/).waitFor();
+    assert(await send.isHidden());
 
     const signup = page.locator('[data-newsletter]');
     await signup.locator('input').fill(email);
     await signup.getByRole('button', { name: 'Subscribe' }).click();
     await signup.getByText('Thanks, you are subscribed.').waitFor();
     assert.deepEqual(errors, []);
-    console.log('Passed branding quotes with artwork, search, product zoom and reviews, bulk cart options, checkout with artwork and newsletter.');
+    console.log('Passed branding quotes with artwork, search, product zoom and reviews, bulk cart options, quote submission with artwork and newsletter.');
   } finally {
     await browser.close();
   }

@@ -1,4 +1,4 @@
-import { el, imageNode, safeImage, route, money, api, button, openModal } from './common.js';
+import { el, imageNode, safeImage, route, api, button, openModal } from './common.js';
 import { addToCartForm } from './cart-handoff.js';
 
 /** Reusable product card for catalogue, category and home pages. */
@@ -13,7 +13,7 @@ export function ProductCard(product, { images = {}, onQuickView = showProductPre
   const quickView = button('Quick view', () => onQuickView(product, images, quickView, purchase.elements?.quantity), 'quick-view');
   quickView.setAttribute('aria-label', `Quick view ${product.name}`);
   media.append(quickView);
-  card.append(media, el('div', { class: 'product-info card__body' }, el('h3', {}, el('a', { href, text: product.name })), el('p', { class: 'product-price', text: money(product.price, product.currency) }), purchase));
+  card.append(media, el('div', { class: 'product-info card__body' }, el('h3', {}, el('a', { href, text: product.name })), purchase));
   return card;
 }
 export default ProductCard;
@@ -28,7 +28,7 @@ export async function showProductPreview(product, images, opener, cardQuantity) 
   try {
     const { data } = await api('product.php', { slug: product.slug });
     if (!dialog.isConnected) return;
-    const info = el('div', { class: 'preview-info' }, el('h2', { text: data.name }), el('p', { class: 'preview-price', text: money(data.price, data.currency) }), el('p', { text: data.short_description }), el('p', { class: 'preview-description', text: data.description }));
+    const info = el('div', { class: 'preview-info' }, el('h2', { text: data.name }), el('p', { text: data.short_description }), el('p', { class: 'preview-description', text: data.description }));
     const list = el('dl', { class: 'specifications' });
     (data.specification_items || []).forEach(item => list.append(el('dt', { text: item.label }), el('dd', { text: item.value })));
     const record = images[data.slug];

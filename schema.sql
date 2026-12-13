@@ -18,6 +18,8 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS order_artwork;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS cart_items;
+DROP TABLE IF EXISTS quote_items;
+DROP TABLE IF EXISTS quote_details;
 DROP TABLE IF EXISTS quote_requests;
 DROP TABLE IF EXISTS contact_messages;
 DROP TABLE IF EXISTS newsletter_subscribers;
@@ -229,6 +231,35 @@ CREATE TABLE quote_requests (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id), KEY idx_quote_requests_created (created_at),
   CONSTRAINT chk_quote_requests_quantity CHECK (quantity >= 1)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS quote_details (
+  request_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  reference VARCHAR(32) NOT NULL UNIQUE,
+  customer_user_id INT UNSIGNED NULL,
+  phone VARCHAR(40) NOT NULL,
+  delivery_location VARCHAR(255) NOT NULL,
+  required_date DATE NULL,
+  logo MEDIUMBLOB NULL,
+  notified_at DATETIME NULL,
+  KEY idx_quote_customer (customer_user_id, request_id),
+  FOREIGN KEY (request_id) REFERENCES quote_requests (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS quote_items (
+  request_id BIGINT UNSIGNED NOT NULL,
+  line_number INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NULL,
+  sku VARCHAR(64) NULL,
+  product_name VARCHAR(200) NOT NULL,
+  option_label VARCHAR(600) NULL,
+  quantity INT UNSIGNED NOT NULL,
+  logo_mode ENUM('shared','custom','none') NOT NULL,
+  logo MEDIUMBLOB NULL,
+  instructions VARCHAR(600) NULL,
+  PRIMARY KEY (request_id, line_number),
+  FOREIGN KEY (request_id) REFERENCES quote_requests (id) ON DELETE CASCADE,
+  CHECK (quantity >= 50)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE contact_messages (

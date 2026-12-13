@@ -116,22 +116,21 @@ async function loadAccount() {
   });
 
   try {
-    const data = await request('orders.php?mine=1');
-    const orders = data.data;
-    if (!Array.isArray(orders)) throw new Error('Order history is temporarily unavailable.');
-    showStatus('orders-status', orders.length ? '' : 'You have no orders yet.');
-    byId('orders').replaceChildren(...orders.map((order) => {
+    const data = await request('quotes.php?mine=1');
+    const quotes = data.data;
+    if (!Array.isArray(quotes)) throw new Error('Quote history is temporarily unavailable.');
+    showStatus('quotes-status', quotes.length ? '' : 'You have no quote requests yet.');
+    byId('quotes').replaceChildren(...quotes.map((quote) => {
       const row = document.createElement('li');
       row.textContent = [
-        `Order #${order.order_number ?? order.id ?? '—'}`,
-        order.created_at,
-        order.status,
-        order.subtotal != null ? 'BHD ' + order.subtotal : null,
+        `${quote.reference ?? quote.id ?? '—'}`,
+        quote.created_at,
+        quote.status,
       ].filter(Boolean).join(' · ');
       return row;
     }));
   } catch (error) {
-    showStatus('orders-status', error.message, true);
+    showStatus('quotes-status', error.message, true);
   }
 }
 

@@ -15,7 +15,7 @@
    - `404` – Resource not found, including an out-of-range page.
    - `405` – Method not allowed.
    - `500` – Server or database configuration error.
-- Prices are returned as strings with three decimal places, and the currency is `BHD`.
+- The public catalogue has no price or currency fields. Use the [quote basket](../README.md#quote-requests) to request a quote.
 - The JSON responses below are illustrative examples. Actual IDs, product counts, and returned records may vary depending on the database contents.
 
 ## Endpoints
@@ -97,7 +97,7 @@ Returns products with support for filtering, searching, sorting, and pagination.
 | `category` | None | Category ID or slug; unknown values return 404 |
 | `brand` | None | Brand slug, comma-separated slugs, or repeated `brand[]=` values (maximum 10) |
 | `search` | None | Up to 100 characters; matches name, short description, SKU, category name, and brand name |
-| `sort` | `newest` | `newest` / `new`, `price_asc`, `price_desc`, and common hyphenated aliases |
+| `sort` | `newest` | `newest` / `new`, `name_asc`, `name_desc` |
 | `page` | 1 | Integer from 1 to 10000; a page after the last page returns 404 |
 | `per_page` | 12 | Integer from 1 to 48 |
 | `new` | Absent | `1` for new arrivals only; `0` or absent for all products |
@@ -105,7 +105,7 @@ Returns products with support for filtering, searching, sorting, and pagination.
 **Example URLs:**
 
 ```text
-http://localhost/Corporate-Gifts-Ecommerce/api/products.php?category=technology&sort=price_asc&page=1&per_page=12
+http://localhost/Corporate-Gifts-Ecommerce/api/products.php?category=technology&sort=name_asc&page=1&per_page=12
 
 http://localhost/Corporate-Gifts-Ecommerce/api/products.php?brand=alder-and-co,vantage-mark&search=pad&new=1
 
@@ -125,8 +125,6 @@ Example successful response (abridged to one product):
       "slug": "matte-steel-bottle",
       "sku": "ALG-008",
       "short_description": "A double-wall steel bottle for daily use in the office or on the move.",
-      "price": "5.500",
-      "currency": "BHD",
       "is_new": true,
       "image": "assets/catalogue/matte-steel-bottle.webp",
       "category": {
@@ -213,8 +211,6 @@ Example response (abridged):
     "slug": "matte-steel-bottle",
     "sku": "ALG-008",
     "short_description": "A double-wall steel bottle for daily use in the office or on the move.",
-    "price": "5.500",
-    "currency": "BHD",
     "is_new": true,
     "image": "assets/catalogue/matte-steel-bottle.webp",
     "category": {

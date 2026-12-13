@@ -1,4 +1,4 @@
-import { $, api, cataloguePreview, categoryURL, el, imageManifest, money, route, productPage, preview, storeFetch } from './js/common.js';
+import { $, api, cataloguePreview, categoryURL, el, imageManifest, route, productPage, preview, storeFetch } from './js/common.js';
 
 const slides = [
   ['choose-gifts', 'Tan notebook, cork pen and matching card holder in a black presentation box'],
@@ -47,7 +47,7 @@ populate('cat', 'Top categories', 'Explore gifts by category.', api('categories.
   renderCards(grid, categories.slice(0, 8).map(c => ({ title: c.name, image: c.image, href: categoryURL(c.slug) }))));
 
 populate('new', 'New arrivals', 'Just added to the shop.', api('products.php', { new: 1, per_page: 4 }), (grid, products) =>
-  renderCards(grid, products.map(p => ({ title: p.name, image: p.image, subtitle: money(p.price, p.currency),
+  renderCards(grid, products.map(p => ({ title: p.name, image: p.image, subtitle: 'View gift',
     href: route(productPage, { slug: p.slug }) }))));
 
 $('#sub-form').addEventListener('submit', async event => {

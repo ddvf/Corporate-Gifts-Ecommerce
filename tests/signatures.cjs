@@ -142,12 +142,9 @@ async function check(browser, width, height, fallback = false) {
   await click(pager.getByRole('button', { name: String(Math.ceil(items.length / 12)), exact: true }));
   assert.equal(await cards.count(), items.length % 12 || 12);
   await p.locator('#sort').selectOption('up');
-  const prices = await cards.locator('.product-price').allTextContents();
-  const values = prices.map((x) => parseFloat(x.replace(/[^\d.]/g, '')));
-  assert.deepEqual(
-    values,
-    [...values].sort((a, b) => a - b)
-  );
+  const names = await cards.locator('h3 a').allTextContents();
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en')));
+  assert.equal(await cards.locator('.product-price').count(), 0);
   await p.locator('#find').fill('QF-GS-06');
   const card = cards.first();
   assert.equal(await card.getAttribute('data-product-slug'), 'qf-gs-06');

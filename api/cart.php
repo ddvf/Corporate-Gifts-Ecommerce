@@ -35,12 +35,9 @@ try {
     if ($quantity === false) {
         json_response(['success' => false, 'message' => 'Enter a whole quantity from 50 to 65,535.'], 400);
     }
-    $product = execute_statement($pdo, 'SELECT price FROM products WHERE id=? AND is_active=1', [$productId])->fetch();
+    $product = execute_statement($pdo, 'SELECT id FROM products WHERE id=? AND is_active=1', [$productId])->fetch();
     if (!$product) {
         json_response(['success' => false, 'message' => 'Product not found.'], 404);
-    }
-    if ($product['price'] === null) {
-        json_response(['success' => false, 'message' => 'This product is currently unavailable.'], 422);
     }
     if ($method === 'PUT') {
         execute_statement($pdo, 'UPDATE cart_items SET quantity=? WHERE session_key=? AND product_id=? AND option_key=?', [$quantity, $sessionKey, $productId, $key]);
@@ -67,7 +64,7 @@ try {
         $total = (int) $current['quantity'] + $quantity;
         if ($total > 65535) {
             $pdo->rollBack();
-            json_response(['success' => false, 'message' => 'A cart line can contain up to 65,535 units.'], 400);
+            json_response(['success' => false, 'message' => 'A quote item can contain up to 65,535 units.'], 400);
         }
         execute_statement($pdo, 'UPDATE cart_items SET quantity=? WHERE id=?', [$total, (int) $current['id']]);
     } else {
@@ -79,5 +76,5 @@ try {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    api_error($exception, 'The cart could not be updated.');
+    api_error($exception, 'The quote basket could not be updated.');
 }

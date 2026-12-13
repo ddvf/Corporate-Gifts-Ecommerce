@@ -1,4 +1,4 @@
-// Artwork stays in this tab until checkout. It is never part of the public catalogue.
+// Artwork stays in this tab until submission. It is never part of the public catalogue.
 const storageKey = 'alqoud-order-artwork-v1';
 const limit = 2 * 1024 * 1024;
 const allowed = ['image/png', 'image/jpeg'];
@@ -29,6 +29,7 @@ export function orderArtwork() {
 
   function paint() {
     selection.hidden = !dataUrl;
+    input.hidden = Boolean(dataUrl);
     discard.hidden = !invalid;
     const images = [thumb, ...document.querySelectorAll('.preview-logo')];
     for (const image of images) {
@@ -67,8 +68,8 @@ export function orderArtwork() {
           status.textContent = 'Logo selected.';
         } catch {
           status.textContent = document.body.dataset.page === 'branding'
-            ? 'Preview ready. Select your file again at checkout because this tab could not save it.'
-            : 'Logo selected for this order.';
+            ? 'Preview ready. Select your file again in your quote basket because this tab could not save it.'
+            : 'Logo selected for this request.';
         }
       } catch {
         if (current !== sequence) return;
